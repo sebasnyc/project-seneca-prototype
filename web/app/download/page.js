@@ -64,6 +64,9 @@ export default async function Download() {
           ? <>{stable ? 'Latest stable release' : 'Desktop preview'}: <strong>{stable ? release.tag_name : previewVersion}</strong>. Everything you need runs locally on your laptop—no Python, Node, or sign-in required.</>
           : <>Everything you need runs locally on your laptop—no Python, Node, or sign-in required. Open GitHub Releases for the latest installers.</>}
       </p>
+      {stable && <p className="asset-meta">
+        Upgrading from Seneca 0.16.5 or earlier? Install this release once to switch your app to the new update source.
+      </p>}
     </div>
 
     {packages.length > 0 ? <div className="download-grid">
