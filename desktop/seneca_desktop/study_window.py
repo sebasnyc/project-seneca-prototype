@@ -351,6 +351,12 @@ class StudyWindow(QDialog):
         return [(user['content'], tutor['content']) for user, tutor in zip(messages[::2], messages[1::2])
                 if user.get('role') == 'user' and tutor.get('role') == 'assistant']
 
+    def review_training_examples(self):
+        from .training_window import TrainingWindow
+        dialog = TrainingWindow(self)
+        dialog.exec()
+        dialog.deleteLater()
+
     def choose_reply_for_review(self):
         pairs = list(reversed(self.completed_exchanges()))
         if not pairs:
