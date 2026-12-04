@@ -13,6 +13,6 @@ export default function Layout({ children }) {
       <div><Link href="/download">Download</Link><Link href="/account">Account</Link></div>
     </nav></header>
     <main id="main">{children}</main>
-    <footer><span>Seneca by Sebastian Canales</span><Link href="/privacy">Privacy policy</Link></footer>
+    <footer><span>Seneca</span><Link href="/privacy">Privacy policy</Link></footer>
   </body></html>;
 }
