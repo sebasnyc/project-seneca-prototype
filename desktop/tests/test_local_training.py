@@ -18,6 +18,8 @@ class LocalTrainingTests(unittest.TestCase):
         }})
         library.create('New conversation', {'messages':
                        pair('Newer question', 'Private school word') + pair('Missing question', None)})
+        for record in library.records:
+            record['updated'] = '2026-12-04T15:00:00+00:00'
         self.assertEqual(list(eligible_examples(library.records, ['Private school'])), [
             ('Newer question', '[PRIVATE] word'), ('Standalone question', 'Email [PRIVATE EMAIL]'),
         ])

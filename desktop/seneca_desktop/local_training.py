@@ -29,7 +29,8 @@ def clean_example(question, answer, terms=()):
 def eligible_examples(records, terms=()):
     """Return recent, complete standalone turns. Source excerpts are never read."""
     seen = set()
-    for record in sorted(records, key=lambda row: row['updated'], reverse=True):
+    # Coarse system clocks can give newly saved conversations the same timestamp.
+    for record in sorted(reversed(records), key=lambda row: row['updated'], reverse=True):
         state = record['state']
         messages = state.get('messages')
         if not isinstance(messages, list):

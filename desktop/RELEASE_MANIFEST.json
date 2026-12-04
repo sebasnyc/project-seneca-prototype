@@ -3012,8 +3012,8 @@
       "sha256": "a2920da463a17d7eb15188b38cabf6ef8fa0d271a62eeb01a7c1376eff2ca352"
     },
     "seneca_desktop/local_training.py": {
-      "bytes": 3798,
-      "sha256": "3d63d70c7e8bf51c10881d65f4de5c404701ae71d4d59944feae4236f179ac1e"
+      "bytes": 3890,
+      "sha256": "275e62cf58f81b453a573cea48cbef2d7f981e6f394c5c1434e7da6e60c1027a"
     },
     "seneca_desktop/mac_hotkey.py": {
       "bytes": 2475,
@@ -3500,8 +3500,8 @@
       "sha256": "a30a24ddde2c410d74240f6b6aab7e0718742e3dd6d5e6c1bbaca3b928d8756a"
     },
     "tests/test_local_training.py": {
-      "bytes": 1963,
-      "sha256": "5848d88d79cd86f07442c03c81e6f333237c477f8ea399a9dd8b3eeda5fa5de6"
+      "bytes": 2062,
+      "sha256": "2e082dee983432c90d5dfeb885e742845681aadb8f4f03fa5924febd2a507ee4"
     },
     "tests/test_mac_support.py": {
       "bytes": 4347,
