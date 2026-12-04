@@ -1,10 +1,12 @@
 const releases = 'https://github.com/sebasnyc/project-seneca-downloads/releases';
 const releaseApi = 'https://api.github.com/repos/sebasnyc/project-seneca-downloads/releases';
+const previewRelease = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases/tags/desktop-preview-0.16.3';
+const previewPage = 'https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.3';
 export const metadata = { title: 'Download' };
 
-async function getRelease(path) {
+async function getRelease(url) {
   try {
-    const response = await fetch(releaseApi + path, {
+    const response = await fetch(url, {
       headers: { Accept: 'application/vnd.github+json' },
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(4500),
@@ -17,7 +19,7 @@ async function getRelease(path) {
 }
 
 export default async function Download() {
-  const [release, preview] = await Promise.all([getRelease('/latest'), getRelease('/tags/v0.16.3')]);
+  const [release, preview] = await Promise.all([getRelease(releaseApi + '/latest'), getRelease(previewRelease)]);
   const showPreview = preview?.prerelease && !preview.draft && preview.assets?.length > 0;
   const packages = (release?.assets ?? []).filter(({ name, browser_download_url }) =>
     /\.(exe|dmg|zip|7z|pkg)$/i.test(name) && browser_download_url.startsWith(releases + '/download/'));
@@ -31,8 +33,8 @@ export default async function Download() {
     </> : <p>Installer details are available on the releases page.</p>}
     {showPreview && <section className="panel framed">
       <h2>Cloud Study desktop preview</h2>
-      <p>Use this build to open your synced notes and assignments on desktop.</p>
-      <a className="button" href={releases + '/tag/v0.16.3'}>Download the Cloud Study preview</a>
+      <p>Use this build on Windows x64 or Apple Silicon to open your synced notes and assignments.</p>
+      <a className="button" href={previewPage}>Download the Cloud Study preview</a>
     </section>}
     <a className="button" href={releases + '/latest'}>Open the latest stable release on GitHub</a>
   </section>;
