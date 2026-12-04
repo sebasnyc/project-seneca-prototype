@@ -520,3 +520,5 @@ textarea { display: block; width: 100%; margin-top: .25rem; resize: vertical; }
 @media (max-width: 63rem) {
   .landing-shell .features { grid-template-columns: 1fr; }
 }
+
+body:has(.study-shell) header nav div > a { display: none; }
