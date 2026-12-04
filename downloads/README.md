@@ -20,6 +20,8 @@ Choose the file for your device under **Assets**.
 
 Installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
+**Preview:** [Seneca 0.16.3](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.3) adds Opportunities and Cloud Study for Windows x64 and Apple Silicon. [Release notes](release-notes/0.16.3.md)
+
 [All releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
 
 **Windows 11 x64.** Choose Setup.exe to install or the complete Portable.zip to run without installing.
