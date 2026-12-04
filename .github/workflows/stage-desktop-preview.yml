@@ -1,0 +1,58 @@
+name: Stage desktop preview
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful Seneca desktop packages run ID
+        required: true
+        type: string
+      version:
+        description: Desktop version to stage
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SENECA_BUILD_RUN: ${{ inputs.build_run }}
+      SENECA_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Verify package run
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SENECA_BUILD_RUN" =~ ^[0-9]+$ ]]
+          [[ "$SENECA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" |
+            jq -e '.path == ".github/workflows/windows-package.yml" and .head_branch == "main" and .conclusion == "success"'
+      - name: Download verified desktop packages
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          pattern: Seneca-*
+          path: packages
+      - name: Stage installer files as a draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          windows=packages/Seneca-Windows-x64
+          tag="desktop-preview-$SENECA_VERSION"
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" --jq .head_sha)
+          jq -e --arg version "$SENECA_VERSION" --arg sha "$sha" '.version == $version and .commit == $sha' "$windows/build-info.json"
+          (cd "$windows" && sha256sum --check SHA256SUMS.txt)
+          assets=("$windows"/Seneca-"$SENECA_VERSION"-Windows-* "$windows/SHA256SUMS.txt" "$windows/build-info.json")
+          for arch in arm64 x86_64; do
+            archive="Seneca-$SENECA_VERSION-macOS-$arch.zip"
+            mac="packages/Seneca-macOS-$arch"
+            unzip -tq "$mac/$archive"
+            (cd "$mac" && sha256sum "$archive") > "SHA256SUMS-macOS-$arch.txt"
+            assets+=("$mac/$archive" "SHA256SUMS-macOS-$arch.txt")
+          done
+          gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft --prerelease \
+            --title "Seneca $SENECA_VERSION desktop preview" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."
