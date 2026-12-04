@@ -3076,8 +3076,8 @@
       "sha256": "03e05e739ec9ad74ad75caf5897b33eefab1fadc491bba1e458ffd44d0d2b7e6"
     },
     "seneca_desktop/opportunity_page.py": {
-      "bytes": 23168,
-      "sha256": "ed31f1346152c0240afeb84ad212fad77176c2ce6b3482bad75003d3df4ee7dd"
+      "bytes": 23680,
+      "sha256": "1d5cde77dd77f9653820ea8a403eb3cbeffa2362c3f4c7b0bb14c12cbcba80ba"
     },
     "seneca_desktop/package_smoke.py": {
       "bytes": 7938,
@@ -3532,8 +3532,8 @@
       "sha256": "7b2c4526394b3c77e4857f6a3ac54c7bed13ee34d263ec3618268d10e2d23f9b"
     },
     "tests/test_opportunities.py": {
-      "bytes": 26743,
-      "sha256": "405dcc5d1d19699fd735e318b8231a1bd5afd5d0d36a3bac549a7be8319a8cd9"
+      "bytes": 27043,
+      "sha256": "f358cb2abd4b0733dac8127772d5439f49be9d78c2802751da29b78250052dd4"
     },
     "tests/test_perching.py": {
       "bytes": 1593,

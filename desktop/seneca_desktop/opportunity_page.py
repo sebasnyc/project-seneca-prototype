@@ -358,6 +358,7 @@ class OpportunitiesPage(QWidget):
         narrow = self.width() < 700
         self.split.setDirection(QBoxLayout.Direction.TopToBottom if narrow else QBoxLayout.Direction.LeftToRight)
         self.list.setMaximumHeight(150 if narrow else 16777215)
+        self.find_actions.setDirection(QBoxLayout.Direction.TopToBottom if narrow else QBoxLayout.Direction.LeftToRight)
 
     def open_posting(self):
         try:
@@ -439,7 +440,8 @@ class OpportunitiesPage(QWidget):
         self.preview.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.preview.setAccessibleName('Address your browser will open')
         layout.addWidget(self.preview)
-        actions = QHBoxLayout()
+        # Stacks vertically in narrow windows (see resizeEvent).
+        self.find_actions = actions = QHBoxLayout()
         self.search_button = PrimaryButton('Search in browser')
         self.search_button.clicked.connect(self.search)
         actions.addWidget(self.search_button)
@@ -461,7 +463,13 @@ class OpportunitiesPage(QWidget):
         self.keywords.textChanged.connect(lambda *_: self.update_preview())
         self.location.textChanged.connect(lambda *_: self.update_preview())
         self.fill_sources()
-        return page
+        # Scrolls instead of setting the page's minimum width.
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        scroll.setWidget(page)
+        return scroll
 
     def fill_sources(self, *_):
         self.sources.clear()

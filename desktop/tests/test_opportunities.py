@@ -360,11 +360,15 @@ assert [r['title'] for r in core.records(model.data)] == ['STEM award'] and page
 assert page.list.count() == 1 and page.detail_title.text() == 'New opportunity'
 
 # Narrow windows stack the list above the details.
+# The page must be able to shrink below the breakpoint to stack at all.
+assert page.minimumSizeHint().width() < 560, page.minimumSizeHint()
 page.resize(560, 520); app.processEvents()
 assert page.width() == 560, page.width()
 assert page.split.direction() == page.split.Direction.TopToBottom
+assert page.find_actions.direction() == page.find_actions.Direction.TopToBottom
 page.resize(900, 640); app.processEvents()
 assert page.split.direction() == page.split.Direction.LeftToRight
+assert page.find_actions.direction() == page.find_actions.Direction.LeftToRight
 print('OPPORTUNITIES PAGE OK')
 '''
         result = subprocess.run([sys.executable, '-c', textwrap.dedent(script)],
