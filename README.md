@@ -6,7 +6,7 @@ Seneca is a desktop study companion that helps students turn their own class mat
 
 ![Seneca Home showing the next study action, deadlines, and a review queue](downloads/images/home.jpg)
 
-[Challenge guide](docs/challenge/README.md) · [Demo and pitch](docs/challenge/DEMO.md) · [Install Seneca](downloads/README.md) · [Architecture](desktop/docs/architecture/ARCHITECTURE.md)
+[Challenge guide](docs/challenge/README.md) · [Demo and pitch](docs/challenge/DEMO.md) · [Install Seneca](https://github.com/sebasnyc/project-seneca-downloads/releases/latest) · [Architecture](desktop/docs/architecture/ARCHITECTURE.md)
 
 ## Try the student flow
 
@@ -14,7 +14,7 @@ Seneca is a desktop study companion that helps students turn their own class mat
 2. Open **Ask your notes**, find a passage, and inspect the exact text. An AI connection is optional and configured by the student. Cloud requests show the outgoing text and require approval.
 3. In **Chat**, choose a reply language and prepare a hint or step check. Try short topic practice and inspect the reviewed attempts behind the mastery estimate.
 
-The [stable 0.16.2 release](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.16.2) includes the draggable Second Brain graph, local graphs and the note switcher alongside Guided Tutor and the six Appearance themes for Windows x64, Apple Silicon, and Intel Mac. See [installer links and checksums](downloads/README.md). This challenge source also includes **Opportunities** and an **Accounts** prototype. Account features require a configured Supabase project. The study workflow works without an account.
+The [stable desktop release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest) includes the draggable Second Brain graph, local graphs and the note switcher alongside Guided Tutor and the six Appearance themes for Windows x64, Apple Silicon, and Intel Mac. See [installer links and checksums](downloads/README.md). This challenge source also includes **Opportunities** and an **Accounts** prototype. Account features require a configured Supabase project. The study workflow works without an account.
 
 ## Repository map
 

@@ -9,7 +9,7 @@ async function getRelease(path) {
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(4500),
     });
-    if (response.ok) return response.json();
+    if (response.ok) return await response.json();
   } catch {
     return null;
   }
@@ -34,6 +34,6 @@ export default async function Download() {
       <p>Use this build to open your synced notes and assignments on desktop.</p>
       <a className="button" href={releases + '/tag/v0.16.3'}>Download the Cloud Study preview</a>
     </section>}
-    <a className="button" href={releases}>View releases on GitHub</a>
+    <a className="button" href={releases + '/latest'}>Open the latest stable release on GitHub</a>
   </section>;
 }
