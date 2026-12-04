@@ -43,9 +43,9 @@ class CloudStudyWindow(QDialog):
         self.body = QPlainTextEdit()
         self.due = QLineEdit()
         self.due.setPlaceholderText('YYYY-MM-DD')
-        self.done = QCheckBox('Completed')
+        self.completed_box = QCheckBox('Completed')
         for label, widget in [('Type', self.kind), ('Title', self.title), ('Text', self.body),
-                              ('Due date', self.due), ('', self.done)]:
+                              ('Due date', self.due), ('', self.completed_box)]:
             form.addRow(label, widget)
         layout.addLayout(form)
         actions = QHBoxLayout()
@@ -66,7 +66,7 @@ class CloudStudyWindow(QDialog):
     def kind_changed(self):
         task = self.kind.currentData() == 'task'
         self.due.setEnabled(task)
-        self.done.setEnabled(task)
+        self.completed_box.setEnabled(task)
 
     def refresh(self):
         self.account.sync()
@@ -102,7 +102,7 @@ class CloudStudyWindow(QDialog):
         self.title.setText(values.get('title', ''))
         self.body.setPlainText(values.get('body', ''))
         self.due.setText(values.get('due', ''))
-        self.done.setChecked(values.get('done', False))
+        self.completed_box.setChecked(values.get('done', False))
         self.kind_changed()
 
     def new(self):
@@ -113,7 +113,7 @@ class CloudStudyWindow(QDialog):
         before = self.current or {}
         try:
             value = content(kind, self.title.text(), self.body.toPlainText(),
-                            self.done.isChecked(), self.due.text().strip())
+                            self.completed_box.isChecked(), self.due.text().strip())
             self.write(before, kind, value)
         except ValueError as error:
             self.status.setText(str(error))
@@ -168,5 +168,5 @@ class CloudStudyWindow(QDialog):
         self.title.setText(title[:120])
         self.body.setPlainText(body)
         self.due.setText(due)
-        self.done.setChecked(done)
+        self.completed_box.setChecked(done)
         self.status.setText('Review this copy and click Save to sync it. Attachments stay in the original note.')
