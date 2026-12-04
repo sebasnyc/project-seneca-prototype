@@ -1,0 +1,98 @@
+name: Android package
+
+on:
+  push:
+    branches: [main, android-apk]
+    paths: [mobile/**, packages/**, .github/workflows/android-package.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.SENECA_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SENECA_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ vars.SENECA_GOOGLE_WEB_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            packages/core/package-lock.json
+            mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Core tests
+        working-directory: packages/core
+        run: npm ci && npm test && npm run typecheck
+
+      - name: Install app
+        working-directory: mobile
+        run: npm ci && npx tsc --noEmit
+
+      - name: Generate native project
+        working-directory: mobile
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.SENECA_ANDROID_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.SENECA_ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SENECA_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SENECA_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            {
+              echo "SENECA_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.jks"
+              echo "SENECA_UPLOAD_STORE_PASSWORD=$STORE_PASSWORD"
+              echo "SENECA_UPLOAD_KEY_ALIAS=$KEY_ALIAS"
+              echo "SENECA_UPLOAD_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "SIGNING=release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No SENECA_ANDROID_KEYSTORE_B64 secret: APK is debug-signed (installable for testing, not upgradeable to a release-signed build)."
+            echo "SIGNING=debug" >> "$GITHUB_ENV"
+          fi
+          if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then echo "::warning::SENECA_SUPABASE_URL variable is empty: the app will show 'Sync is not configured'."; fi
+
+      - name: Build APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+
+      - name: Name and hash
+        id: out
+        run: |
+          v=$(node -p "require('./mobile/package.json').version")
+          name="Seneca-$v-Android.apk"
+          mkdir -p dist
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk "dist/$name"
+          (cd dist && sha256sum "$name" > "$name.sha256")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          {
+            echo "### $name"
+            echo "- signing: $SIGNING"
+            echo "- size: $(du -h "dist/$name" | cut -f1)"
+            echo "- sha256: \`$(cut -d' ' -f1 "dist/$name.sha256")\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca-android
+          path: dist/
+          if-no-files-found: error

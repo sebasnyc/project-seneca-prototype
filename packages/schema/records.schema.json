@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sebasnyc/project-seneca/packages/schema/records.schema.json",
+  "title": "Seneca sync records v1",
+  "description": "Plaintext payloads that are encrypted on device before sync. The server stores only kind, id, updated_at, deleted and ciphertext.",
+  "version": 1,
+  "kinds": ["subject", "note", "deck", "attempt", "review"],
+  "$defs": {
+    "Subject": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64},
+        "name": {"type": "string", "maxLength": 80}
+      }
+    },
+    "Note": {
+      "type": "object",
+      "required": ["id", "title", "body", "subject", "topic", "tags", "created_at", "updated_at"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64},
+        "title": {"type": "string", "maxLength": 120},
+        "body": {"type": "string", "maxLength": 40000},
+        "subject": {"type": ["string", "null"], "maxLength": 64},
+        "topic": {"type": ["string", "null"], "maxLength": 64},
+        "tags": {"type": "array", "items": {"type": "string", "maxLength": 40}, "maxItems": 20},
+        "created_at": {"type": "string", "maxLength": 40},
+        "updated_at": {"type": "string", "maxLength": 40}
+      }
+    },
+    "QuizItem": {
+      "type": "object",
+      "required": ["question", "choices", "answer", "explanation"],
+      "properties": {
+        "question": {"type": "string", "maxLength": 2000},
+        "choices": {"type": "array", "items": {"type": "string", "maxLength": 1000}, "maxItems": 6},
+        "answer": {"type": "integer"},
+        "explanation": {"type": "string", "maxLength": 3000}
+      }
+    },
+    "CardItem": {
+      "type": "object",
+      "required": ["front", "back"],
+      "properties": {
+        "front": {"type": "string", "maxLength": 2000},
+        "back": {"type": "string", "maxLength": 4000}
+      }
+    },
+    "Deck": {
+      "type": "object",
+      "required": ["id", "name", "kind", "items", "subject", "topic", "key_reviewed"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64},
+        "name": {"type": "string", "maxLength": 80},
+        "kind": {"enum": ["quiz", "flashcards"]},
+        "items": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/QuizItem"}, {"$ref": "#/$defs/CardItem"}]}, "maxItems": 30},
+        "subject": {"type": ["string", "null"], "maxLength": 64},
+        "topic": {"type": ["string", "null"], "maxLength": 64},
+        "key_reviewed": {"type": "boolean"}
+      }
+    },
+    "Attempt": {
+      "type": "object",
+      "required": ["id", "deck", "item", "match", "key_reviewed", "kind", "subject", "topic", "when"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64},
+        "deck": {"type": "string", "maxLength": 64},
+        "item": {"type": "integer"},
+        "match": {"type": "boolean"},
+        "key_reviewed": {"type": "boolean"},
+        "kind": {"enum": ["quiz", "flashcards"]},
+        "subject": {"type": ["string", "null"], "maxLength": 64},
+        "topic": {"type": ["string", "null"], "maxLength": 64},
+        "when": {"type": "string", "maxLength": 40},
+        "device": {"type": "string", "maxLength": 20}
+      }
+    },
+    "Review": {
+      "type": "object",
+      "required": ["id", "step", "due", "last"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 80},
+        "step": {"type": "integer"},
+        "due": {"type": "string", "maxLength": 40},
+        "last": {"type": "string", "maxLength": 40}
+      }
+    }
+  }
+}
