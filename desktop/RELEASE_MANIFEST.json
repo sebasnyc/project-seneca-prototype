@@ -784,8 +784,8 @@
       "sha256": "b8ce433bf498bb5f2b89e130e0345ab1a13a84d3cc16d9f910553844382391ba"
     },
     "docs/guides/DESKTOP.md": {
-      "bytes": 41303,
-      "sha256": "4fd22f630382d8ec076a1166f9455902b62b4e288e50aae98da7bceca7df49fa"
+      "bytes": 41439,
+      "sha256": "c470c2bc897075e38e5767db38e4697552a3da96bbb299f40a5055a4e1e7c79a"
     },
     "docs/guides/OPENROUTER_GUIDE.md": {
       "bytes": 3660,
@@ -2788,8 +2788,8 @@
       "sha256": "650b1aa02eb52977c480e51da229fbf0108f550ec5d416b80f8b7d1f201cdd99"
     },
     "seneca_desktop/appearance_page.py": {
-      "bytes": 4916,
-      "sha256": "7887a6ceef5ae0f1111293c637a9117c87e4d47bd10aa3dcb56b3f6fb0f4eed0"
+      "bytes": 5583,
+      "sha256": "13da72904f92b07b2fc8cf480279ad586a5bbdd184c0bb93b7141ee5805c7e6d"
     },
     "seneca_desktop/assets/fonts/AtkinsonHyperlegibleNext.ttf": {
       "bytes": 114552,
@@ -3072,8 +3072,8 @@
       "sha256": "1ec73c0f2cfc4202a3550b5ef911fdae744f5e6c1b13fd85388ddea10808642d"
     },
     "seneca_desktop/personal_window.py": {
-      "bytes": 3154,
-      "sha256": "f129f57d1b8132b05957fe2cfc57be1482cd6ceae6dc143936f9144737bdfaa0"
+      "bytes": 3162,
+      "sha256": "65073ff47954bab2dbab1783381c4c5d7e4066e8fd755a4219598cdc807beb93"
     },
     "seneca_desktop/pilot_core.py": {
       "bytes": 10328,
@@ -3192,8 +3192,8 @@
       "sha256": "667db911d77b9de39657213c5902db0d145e4b2b95874f853c146776c2aca73f"
     },
     "seneca_desktop/support_smoke.py": {
-      "bytes": 9387,
-      "sha256": "23c8fa4e7d19af2534e52a7100da807d40b0f4185dc64bcfade7ecb48a85e374"
+      "bytes": 10060,
+      "sha256": "a63ec9a7b7a1b3b757db8c8ecc5b6c097fe7ba2c0d530f8fbf0202108d0a65bc"
     },
     "seneca_desktop/syllabus_window.py": {
       "bytes": 10096,
@@ -3372,8 +3372,8 @@
       "sha256": "a53907c24eec5b77d20530e7f4d8bece97411b3795e178648039706dbfbe0dcc"
     },
     "seneca_desktop/window.py": {
-      "bytes": 58674,
-      "sha256": "06ac9edd8759ec02d32faefffdf309674db3531d1601f52d21328cffc2a93d54"
+      "bytes": 59291,
+      "sha256": "e0fd9bd4b8c2f9fc02394b08ff157b3bc1734346db573c428454d83dd50e7c5f"
     },
     "seneca_desktop/windows_identity.py": {
       "bytes": 1008,

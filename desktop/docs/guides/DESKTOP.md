@@ -184,7 +184,9 @@ An after-class check-in saves what clicked, what is unclear and my next step as 
 
 The catch-up planner uses the available hours and daily time budget I set. It avoids classes with a ten-minute buffer and includes short breaks. It previews replacement unfinished blocks, leaves completed blocks and actual assignment deadlines intact, labels overdue work as late, and reports work that cannot fit. Nothing is applied until I approve. Starting a planned block uses the existing focus timer; completion updates the linked block. Manually reported completion is distinct from measured focus time. Approving a rebuilt plan resets any paused assigned focus block, as shown in the preview.
 
-**Settings → Companion → Personal touches** offers restrained gold/cyan/pearl accents, a saved favorite resting pose and optional effort milestones. All accents are available. Milestones stay earned, reflect actual saved activity and respect quiet/reduced-motion controls. Seneca retains his original ivory/gold body, two legs, two feet and no arms.
+In **Settings → Appearance**, choose **Match windows** under **Seneca’s colors** to recolor his shell, trim and lights with the window theme. You can also give him a separate theme, such as **Seneca Ivory**, and keep it while switching window themes.
+
+**Settings → Companion → Personal touches** offers gold, cyan and pearl optic accents, a saved favorite resting pose and optional effort milestones. Milestones reflect saved activity and respect quiet and reduced-motion controls.
 
 All new notes, links, boards, classes, captures and blocks are saved in the existing Windows-protected profile and validated password backups. Restore remaps identifiers and retains the current workspace/drafts, importing unfinished drafts as separate note copies when needed. Shared course packs still exclude personal second-brain/school-day data by default. Local organization/planning requires no paid API; optional tutor use follows my existing provider settings and review.
 

@@ -1,7 +1,7 @@
 """Settings › Appearance: pick the window theme and Seneca's colors from preview tiles."""
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
-from PySide6.QtWidgets import QButtonGroup, QGridLayout, QLabel, QPushButton
+from PySide6.QtWidgets import QButtonGroup, QGridLayout, QHBoxLayout, QLabel, QPushButton
 
 from .theme import role
 from .ui import themes, tokens
@@ -100,21 +100,38 @@ def grid(layout, names, kind, current, pick):
 class AppearancePage:
     def __init__(self, layout, owner):
         self.owner = owner
-        data = owner.profile.data if owner.profile else {}
         layout.addWidget(SectionHeader('Windows and menus'))
-        layout.addWidget(role(QLabel('Colors for every Seneca window. Changes apply right away.'), 'muted'))
-        self.ui = grid(layout, themes.names(), 'ui', themes.resolve(data.get('theme')), self.pick_ui)
+        self.ui = grid(layout, themes.names(), 'ui', themes.current, self.pick_ui)
         layout.addSpacing(tokens.SPACE)
         layout.addWidget(SectionHeader('Seneca’s colors'))
-        layout.addWidget(role(QLabel('His shell, trim, eyes and circuits. Same Seneca, new paint.'), 'muted'))
-        current = data.get('avatar_theme') if data.get('avatar_theme') in themes.THEMES else MATCH
-        self.avatar = grid(layout, [MATCH, *themes.names()], 'avatar', current, self.pick_avatar)
+        status = QHBoxLayout()
+        self.avatar_status = role(QLabel(), 'muted')
+        self.avatar_status.setWordWrap(True)
+        self.avatar_status.setAccessibleName('Current Seneca color theme')
+        status.addWidget(self.avatar_status, 1)
+        self.match_button = QPushButton('Match windows')
+        self.match_button.clicked.connect(lambda: self.pick_avatar(MATCH))
+        status.addWidget(self.match_button)
+        layout.addLayout(status)
+        self.avatar = grid(layout, [MATCH, *themes.names()], 'avatar',
+                           owner.avatar_theme_selection() or MATCH, self.pick_avatar)
         layout.addStretch()
+        self.refresh_selection()
 
-    def pick_ui(self, name):
-        self.owner.set_theme(name)
+    def refresh_selection(self):
+        override = self.owner.avatar_theme_selection()
+        self.ui[themes.current].setChecked(True)
+        self.avatar[override or MATCH].setChecked(True)
+        self.avatar_status.setText(f'Seneca uses {override} independently.' if override
+                                   else f'Seneca matches the windows · {themes.current}')
+        self.match_button.setVisible(override is not None)
         for tile in (*self.ui.values(), *self.avatar.values()):
             tile.update()
 
+    def pick_ui(self, name):
+        self.owner.set_theme(name)
+        self.refresh_selection()
+
     def pick_avatar(self, name):
         self.owner.set_avatar_theme(None if name == MATCH else name)
+        self.refresh_selection()

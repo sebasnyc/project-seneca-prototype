@@ -18,7 +18,7 @@ def milestones(data,known=()):
 class PersonalWindow(QWidget):
     def __init__(self,owner):
         super().__init__(owner);self.owner=owner;layout=QVBoxLayout(self);layout.addWidget(PanelHeader('A companion of your own','Personal touches','Small choices. A little encouragement.'))
-        pref=owner.profile.data.get('personal_touches',{}) if owner.profile else {};layout.addWidget(QLabel('Optic accent · the theme in Settings sets Seneca’s lights; pick one here to override it. His ivory shell stays the same.'))
+        pref=owner.profile.data.get('personal_touches',{}) if owner.profile else {};layout.addWidget(QLabel('Optic accent · match Seneca’s theme or choose a separate accent here. Change the full shell and trim in Settings → Appearance.'))
         self.accent=QComboBox();self.accent.addItems(['Match theme',*ACCENTS]);self.accent.setCurrentText(pref.get('accent','Match theme'));layout.addWidget(self.accent)
         layout.addWidget(QLabel('Favorite resting pose'));self.pose=QComboBox()
         for label,value in [('Standing','idle'),('Sitting','sit'),('Looking left','left'),('Looking right','right')]:self.pose.addItem(label,value)

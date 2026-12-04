@@ -26,6 +26,7 @@ class CompanionWindow(QWidget):
     def __init__(self,started_at=None,profile=None,crash_recorder=None):
         super().__init__()
         self.last_interaction = time.monotonic()
+        self.avatar_theme_override = None
         self.profile=profile;self.crash_recorder=crash_recorder;self.reports=None;self.privacy_panel=None;self.course_view=None;self.palette=None
         self.taskbar_perched=False
         saved = profile.data if profile else {}
@@ -395,22 +396,40 @@ class CompanionWindow(QWidget):
         name=apply_theme(QApplication.instance(),name)
         if self.brain:self.brain.apply_theme(name)
         if self.profile:self.profile.put('theme',name)
-        self.apply_personal_touches(self.profile.data.get('personal_touches',{}) if self.profile else {})
+        self.apply_avatar_palette()
         return name
 
-    def set_avatar_theme(self,name):
-        if self.profile:
-            if name:self.profile.put('avatar_theme',name)
-            else:self.profile.data.pop('avatar_theme',None);self.profile.put('theme',self.profile.data.get('theme'))
-        self.apply_personal_touches(self.profile.data.get('personal_touches',{}) if self.profile else {})
+    def avatar_theme_selection(self):
+        from .ui import themes
+        override = self.profile.data.get('avatar_theme') if self.profile else self.avatar_theme_override
+        return override if isinstance(override, str) and override in themes.THEMES else None
 
-    def apply_personal_touches(self,value):
+    def set_avatar_theme(self, name):
+        from .ui import themes
+        self.avatar_theme_override = name if name in themes.THEMES else None
+        if self.profile:
+            if self.avatar_theme_override is None:
+                self.profile.data.pop('avatar_theme', None)
+                self.profile.timer.start()
+            else:
+                self.profile.put('avatar_theme', self.avatar_theme_override)
+        self.apply_avatar_palette()
+
+    def apply_avatar_palette(self, touches=None):
         from .brain_core import ACCENTS
         from .ui import themes
-        data=self.profile.data if self.profile else {}
-        self.bridge.send('theme',colors=themes.avatar_colors(data.get('avatar_theme') if data.get('avatar_theme') in themes.THEMES else data.get('theme')))
-        if value.get('accent') in ACCENTS:self.bridge.send('accent',value=value['accent'])
-        if value.get('pose') in {'idle','sit','left','right'} and not self.perch and not self.perch_pending and self.teleport_target is None:self.bridge.send('pose',value=value['pose'])
+        if touches is None:
+            touches = self.profile.data.get('personal_touches', {}) if self.profile else {}
+        colors = themes.avatar_colors(self.avatar_theme_selection() or themes.current)
+        accent = touches.get('accent')
+        if accent in ACCENTS:
+            colors['accent'] = f'#{ACCENTS[accent]:06x}'
+        self.bridge.send('theme', colors=colors)
+
+    def apply_personal_touches(self, value):
+        self.apply_avatar_palette(value)
+        if value.get('pose') in {'idle','sit','left','right'} and not self.perch and not self.perch_pending and self.teleport_target is None:
+            self.bridge.send('pose', value=value['pose'])
 
     def refresh_class_quiet(self):
         from .school_core import meetings
@@ -429,6 +448,7 @@ class CompanionWindow(QWidget):
     def open_preferences(self):
         from .controls import PreferencesWindow
         if self.preferences is None:self.preferences=PreferencesWindow(self)
+        self.preferences.appearance.refresh_selection()
         self.show_menu_panel(self.preferences)
 
     def open_about(self):
@@ -799,7 +819,8 @@ class CompanionWindow(QWidget):
         self.bridge.send('student_activity', value=self.student_activity)
         self.bridge.send('ambient_expression', value=self.ambient_expression)
         self.bridge.send('visible', value=self.isVisible())
-        if self.profile and not self.safe_mode:self.apply_personal_touches(self.profile.data.get('personal_touches',{}))
+        if not self.safe_mode:
+            self.apply_personal_touches(self.profile.data.get('personal_touches', {}) if self.profile else {})
         self.refresh_class_quiet()
         self.gaze_timer.start()
         if self.profile and not self.setup_prompted:

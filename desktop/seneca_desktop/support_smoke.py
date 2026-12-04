@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication,QMessageBox
 from . import __version__
 from .saved_state import SavedState
 from .profile import WindowsProtection
+from .ui import themes
 from .workspace_smoke import FixtureProtection
 
 class SupportSmoke(QObject):
@@ -31,8 +32,12 @@ class SupportSmoke(QObject):
             assert [prefs.tabs.tabText(i).replace('&&','&') for i in range(prefs.tabs.count())]==['General','Appearance','Companion','Notifications','Study','AI','Voice','Privacy & backup','Updates','About & help']
             prefs.go_to('Appearance');prefs.resize(760,640);QApplication.processEvents()
             start=QApplication.instance().property('senecaTheme')
+            commands = []
+            w.bridge.command.connect(lambda raw: commands.append(json.loads(raw)))
             prefs.appearance.ui['Night City'].click();QApplication.processEvents()
             assert QApplication.instance().property('senecaTheme')=='Night City'
+            assert commands[-1]['colors'] == themes.avatar_colors('Night City')
+            assert prefs.appearance.avatar_status.text() == 'Seneca matches the windows · Night City'
             prefs.grab().save(str(self.output.with_name(self.output.stem+'-appearance.png')))
             prefs.appearance.ui[start].click();assert QApplication.instance().property('senecaTheme')==start
             prefs.go_to('Companion')
@@ -63,7 +68,11 @@ class SupportSmoke(QObject):
                 start=QApplication.instance().property('senecaTheme');tiles=w.preferences.appearance
                 tiles.avatar['Neon Noir'].click();assert w.profile.data['avatar_theme']=='Neon Noir'
                 tiles.ui['Terminal Green'].click();assert w.profile.data['theme']=='Terminal Green'
-                tiles.avatar['Match windows'].click();assert 'avatar_theme' not in w.profile.data
+                assert tiles.avatar['Neon Noir'].isChecked() and not tiles.match_button.isHidden()
+                assert commands[-1]['colors'] == themes.avatar_colors('Neon Noir')
+                tiles.match_button.click();assert 'avatar_theme' not in w.profile.data
+                assert tiles.avatar['Match windows'].isChecked() and tiles.match_button.isHidden()
+                assert commands[-1]['colors'] == themes.avatar_colors('Terminal Green')
                 tiles.ui[start].click();assert w.profile.data['theme']==start
                 self.report['checks'].append('Appearance tiles switch the window theme and Seneca colors separately and save both to the protected profile')
                 self.report['checks'].append('completed focus logs feed real weekly summary; local search, action palette, quiet mode and text sizing are connected')
