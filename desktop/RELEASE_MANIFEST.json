@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.1",
+  "version": "0.16.3",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -820,8 +820,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 2519,
-      "sha256": "b77e758940907e080646480c700030005fa019223b0b54aae76b4f9d9619b866"
+      "bytes": 2855,
+      "sha256": "ffcddda2e021eb7d799855366bc30201ad9de448bf2a6816a8059e26bd6b2a28"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 7040,
@@ -865,11 +865,11 @@
     },
     "installer/Seneca.iss": {
       "bytes": 2360,
-      "sha256": "26aef12dc00182fe418b747c03d286ed33c858c9f8229148df8d1430cbe52773"
+      "sha256": "ff684b9d666a7f9aae1ccd0d776e6196b251cc307e87cb8ce4c6b533858a910c"
     },
     "installer/version_info.txt": {
       "bytes": 739,
-      "sha256": "8edf363dbb324f1ceca9b5aa0a41aaf32c89b50cbb070f8c08c117d528bc672f"
+      "sha256": "9f497ff30f421a75402f5e2220499dfba95d4fb05244aadfb8e43159aab14c2e"
     },
     "native_entry.py": {
       "bytes": 162,
@@ -877,11 +877,11 @@
     },
     "package-lock.json": {
       "bytes": 26799,
-      "sha256": "de40777a9aa161bde44492ea8bf482f02b46e3a919d3e7353aca639be5fce2ae"
+      "sha256": "5ced534f0ca1739411334193fd0ba75cfebe7f38f9d4e7baa5a1297c1a441426"
     },
     "package.json": {
       "bytes": 1260,
-      "sha256": "2e430ff3074738cbf8efdd0f11c0f215ca74c1da8c37b151a8381cb838e27dc4"
+      "sha256": "c934e627482d0fe828c26b3c501fa30b2c4312cb927c13a7284365de63285e30"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2773,7 +2773,7 @@
     },
     "seneca_desktop/__init__.py": {
       "bytes": 89,
-      "sha256": "47667165a1fb8b92eb002e232d961de2ffeda7e03d35428ef3f8e74f7bde2efa"
+      "sha256": "8d598e788a6c7dc3828bb4a9ba6aeafa2ad25c610ac04c9f34690020686a12b8"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,
@@ -3512,8 +3512,8 @@
       "sha256": "7b2c4526394b3c77e4857f6a3ac54c7bed13ee34d263ec3618268d10e2d23f9b"
     },
     "tests/test_opportunities.py": {
-      "bytes": 26502,
-      "sha256": "ac58135b3877cf79ff4d8024dc123181f7a2b381ac194918281be100e67e2c84"
+      "bytes": 26743,
+      "sha256": "405dcc5d1d19699fd735e318b8231a1bd5afd5d0d36a3bac549a7be8319a8cd9"
     },
     "tests/test_perching.py": {
       "bytes": 1593,

@@ -253,7 +253,15 @@ class Owner(QWidget):
     def open_study(self): Owner.opened += 1
 owner = Owner()
 assert HomeWindow.destinations[-1] == 'Opportunities'
-page = OpportunitiesPage(owner); page.resize(880, 640); page.show(); app.processEvents()
+# Opportunities is embedded in Home. A top-level widget's minimum size can
+# override the requested width on Windows before resizeEvent sees it.
+page = OpportunitiesPage(owner)
+page.setParent(owner)
+owner.resize(920, 660)
+owner.show()
+page.resize(880, 640)
+page.show()
+app.processEvents()
 assert page.empty.isVisible() and not page.list.isVisible() and not page.ask_button.isEnabled()
 assert page.detail_title.text() == 'New opportunity' and not any(box.isVisible() for box in page.step_boxes)
 
@@ -353,6 +361,7 @@ assert page.list.count() == 1 and page.detail_title.text() == 'New opportunity'
 
 # Narrow windows stack the list above the details.
 page.resize(560, 520); app.processEvents()
+assert page.width() == 560, page.width()
 assert page.split.direction() == page.split.Direction.TopToBottom
 page.resize(900, 640); app.processEvents()
 assert page.split.direction() == page.split.Direction.LeftToRight

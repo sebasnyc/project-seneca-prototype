@@ -1,7 +1,7 @@
 {
   "name": "seneca-student-prototype",
   "private": true,
-  "version": "0.16.1",
+  "version": "0.16.3",
   "type": "module",
   "scripts": {
     "build": "esbuild websrc/desktop.js --bundle --format=iife --outfile=seneca_desktop/web/desktop.bundle.js && npm run build:notes",

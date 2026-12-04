@@ -1,3 +1,9 @@
+# Seneca 0.16.3
+
+- Cloud Study syncs notes and assignments you create or copy into your Seneca account.
+- Open **Settings → Account → Cloud Study** to use the encrypted offline library. Open **Study** on the website to edit the same items.
+- Competing edits are saved as conflict copies. Review them alongside the current version.
+
 # Seneca 0.16.1
 
 - Sign in from desktop Settings → Account. Open the website from the same panel to manage your account.

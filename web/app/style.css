@@ -513,3 +513,10 @@ textarea { display: block; width: 100%; margin-top: .25rem; resize: vertical; }
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px,
     100% 100%, 15px 100%, 0 calc(100% - 15px));
 }
+
+.landing-main { min-width: 0; }
+.landing-shell .hero { padding-top: 0; gap: clamp(1.25rem, 4vw, 3.75rem); }
+.landing-shell .features .framed h2 { padding-right: 2.75rem; }
+@media (max-width: 63rem) {
+  .landing-shell .features { grid-template-columns: 1fr; }
+}

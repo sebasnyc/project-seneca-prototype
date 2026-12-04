@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { auth } from '../../lib/auth';
+import SideMenu from '../side-menu';
 import { saveStudy } from './actions';
 
 export const metadata = { title: 'Study' };
@@ -37,12 +38,7 @@ export default async function Study({ searchParams }) {
   const error = items.error || active.error;
 
   return <section className="study-shell">
-    <aside className="study-rail" aria-label="Study navigation">
-      <Link className="rail-brand" href="/">Seneca</Link>
-      <Link href="/study" aria-current="page">Study</Link>
-      <Link href="/download">Download</Link>
-      <Link className="rail-account" href="/account">Account settings</Link>
-    </aside>
+    <SideMenu current="/study" />
     <div className="study-main">
       <h1>Study</h1>
       <p className="study-intro">Open your synced notes and assignments. On desktop, go to Settings → Account → Cloud Study to copy an existing item or work offline.</p>
