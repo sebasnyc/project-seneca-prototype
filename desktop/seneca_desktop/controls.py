@@ -194,6 +194,7 @@ class PreferencesWindow(QDialog):
         self.study.addStretch()
         ai = self.page('AI')
         button(ai, 'AI tutor connection', lambda: owner.ensure_study().open_connections())
+        button(ai, 'Local tutor training', lambda: owner.ensure_study().review_training_examples())
         from .tutor_guidance import LANGUAGES, preferences
         reply_preferences = preferences(owner.workspace().data.get('tutor_preferences'))
         self.reply_language = QComboBox()

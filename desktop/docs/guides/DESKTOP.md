@@ -122,6 +122,8 @@ The default router chooses an available free model. You can instead enter a curr
 
 Your questions go to OpenRouter and its selected provider after approval. Seneca saves your connection and key in your Windows-protected profile. OpenRouter does not configure voice transcription. See [OPENROUTER_GUIDE.md](OPENROUTER_GUIDE.md) for setup, limits, privacy and troubleshooting.
 
+**Settings → AI → Local tutor training** lets you review saved tutor exchanges and export an encrypted training set. The optional trainer fits a local model adapter using examples you approve. [Local tutor guide](LOCAL_TUTOR.md)
+
 ### Local Ollama or compatible server
 
 - Install/start your local model server separately and make an appropriate model available there. Model installation and selection are handled outside Seneca.
