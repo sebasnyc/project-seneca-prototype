@@ -51,7 +51,7 @@ export default async function Study({ searchParams }) {
             <Link href={`/study?page=${page}&item=${row.id}`} aria-current={row.id === selected ? 'true' : undefined}>
               <span>{row.title}</span><small>{labels[row.kind]}{row.conflict_of ? ' · Conflict copy' : ''}</small>
             </Link>
-          </li>)}</ul> : <p>{page === 1 ? 'No cloud items yet.' : 'No items on this page.'}</p>}
+          </li>)}</ul> : <p>{page === 1 ? 'No cloud items yet. Create a note or assignment here, or copy existing local items from the desktop app via Settings → Account → Cloud Study.' : 'No items on this page.'}</p>}
           <div className="row">
             {page > 1 && <Link href={`/study?page=${page - 1}`}>Previous page</Link>}
             {items.data.length > pageSize && <Link href={`/study?page=${page + 1}`}>Next page</Link>}

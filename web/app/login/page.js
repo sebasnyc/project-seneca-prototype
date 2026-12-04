@@ -21,6 +21,9 @@ export default async function Login({ searchParams }) {
   const showGoogle = mode !== 'recover' && await googleSignInEnabled();
   return <section className="panel narrow">
     <h1>{label}</h1>
+    <p className="auth-note">
+      Accounts are optional—the <Link href="/download">desktop app</Link> works offline without signing in. Use a Seneca account when you want to sync notes and assignments through Cloud Study.
+    </p>
     {messages[params.status] && <p role="status">{messages[params.status]}</p>}
     <form action={login}>
       <input type="hidden" name="next" value={next} />
