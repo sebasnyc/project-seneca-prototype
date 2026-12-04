@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { auth, nextPath } from '../lib/auth';
+import { auth, googleSignInEnabled, nextPath } from '../lib/auth';
 import { processDeletion } from '../lib/deletion';
 
 export async function login(form) {
@@ -15,6 +15,7 @@ export async function login(form) {
   const password = String(form.get('password') ?? '');
   switch (form.get('action')) {
     case 'google': {
+      if (!await googleSignInEnabled()) redirect(back + '&status=google-unavailable');
       const { data, error } = await client.auth.signInWithOAuth({
         provider: 'google', options: { redirectTo: callback.href, queryParams: { prompt: 'select_account' } },
       });

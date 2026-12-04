@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { login } from '../actions';
-import { nextPath } from '../../lib/auth';
+import { googleSignInEnabled, nextPath } from '../../lib/auth';
 
 export const metadata = { title: 'Sign in' };
 const messages = {
   failed: 'Could not complete sign-in. Check your details or try again.',
   confirm: 'Check your email for a confirmation or recovery link.',
   unavailable: 'Account access is unavailable here.',
+  'google-unavailable': 'Google sign-in is currently unavailable.',
   deleted: 'Your cloud account was deleted.',
   deleting: 'Your account is locked while cloud deletion finishes.',
   'signed-out': 'Signed out on all devices.',
@@ -17,6 +18,7 @@ export default async function Login({ searchParams }) {
   const mode = ['signup', 'recover'].includes(params.mode) ? params.mode : 'signin';
   const next = nextPath(params.next);
   const label = { signup: 'Create an account', recover: 'Reset your password', signin: 'Sign in' }[mode];
+  const showGoogle = mode !== 'recover' && await googleSignInEnabled();
   return <section className="panel narrow">
     <h1>{label}</h1>
     {messages[params.status] && <p role="status">{messages[params.status]}</p>}
@@ -26,7 +28,7 @@ export default async function Login({ searchParams }) {
       {mode !== 'recover' && <label>Password<input type="password" name="password" required
         autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={mode === 'signup' ? 8 : 1} /></label>}
       <button className="primary" name="action" value={mode}>{mode === 'recover' ? 'Send reset link' : label}</button>
-      {mode !== 'recover' && <button formNoValidate name="action" value="google">Continue with Google</button>}
+      {showGoogle && <button formNoValidate name="action" value="google">Continue with Google</button>}
     </form>
     <div className="row links">
       {mode !== 'signin' && <Link href={'/login?' + new URLSearchParams({ next })}>Sign in</Link>}

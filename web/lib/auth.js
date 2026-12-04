@@ -20,6 +20,22 @@ export async function auth({ writable = false } = {}) {
   });
 }
 
+export async function googleSignInEnabled() {
+  const url = process.env.SENECA_SUPABASE_URL;
+  const key = process.env.SENECA_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return false;
+  try {
+    const response = await fetch(new URL('/auth/v1/settings', url), {
+      headers: { apikey: key },
+      next: { revalidate: 30 },
+      signal: AbortSignal.timeout(2000),
+    });
+    return response.ok && (await response.json()).external?.google === true;
+  } catch {
+    return false;
+  }
+}
+
 export function nextPath(value) {
   if (value === '/account') return value;
   if (typeof value === 'string' && /^\/oauth\/consent\?authorization_id=[a-zA-Z0-9_-]{1,128}$/.test(value)) return value;
