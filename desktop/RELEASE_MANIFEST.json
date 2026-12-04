@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.4",
+  "version": "0.16.5",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -824,8 +824,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 3347,
-      "sha256": "b711f0f19294aa84d5464e2b98b7865cef98554aa1d48caac5de49ff9923f236"
+      "bytes": 3728,
+      "sha256": "5728fed73180934c2236e3ce6a45cfc976f2b166d59c4be6f73e979713318d0f"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 7040,
@@ -869,11 +869,11 @@
     },
     "installer/Seneca.iss": {
       "bytes": 2360,
-      "sha256": "2b1c904bb173bfe700c848621bb12140f2e571d2468c9809f3306defe6914f57"
+      "sha256": "2d652ec963e4284e6965053a50d85683a1dfa3f6617085d88b09b82882dc7d0e"
     },
     "installer/version_info.txt": {
       "bytes": 739,
-      "sha256": "b5e91ef34e9ee8b268b1b28c7cb96532296dddb4a66732e491cb45e04023c83c"
+      "sha256": "bfbdc0667e635e56084afb4bbee8f994d82b3b68216c9d0c2ec3a3378b8e4fcb"
     },
     "native_entry.py": {
       "bytes": 162,
@@ -881,11 +881,11 @@
     },
     "package-lock.json": {
       "bytes": 26799,
-      "sha256": "11ed353fae56681580c04ee2cf267716abeb3cdb838407bd0804cc1b64491cb5"
+      "sha256": "e5b38d1efa06d56628f5a3e49c8e0f12ae18d38de8f9d3c935d7bdd03195759a"
     },
     "package.json": {
       "bytes": 1260,
-      "sha256": "b416b09f0f44a201069aa33e61fe34179f9481b8886acff977564e0bb903c21f"
+      "sha256": "5772835fe1f7d0b08e43c4d37af7c480a4efc48b84d129017a1c20f8b79f4135"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2781,7 +2781,7 @@
     },
     "seneca_desktop/__init__.py": {
       "bytes": 89,
-      "sha256": "2c49a18379734cac524de8f625e2ea6a8fd2c2d827f6758d378d158be61ca743"
+      "sha256": "fc7fd11e6d87bf5f7a5414f5b715daf173f63d5a382a324bbda5c7217b9905d8"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,
@@ -3166,6 +3166,10 @@
     "seneca_desktop/security_window.py": {
       "bytes": 8234,
       "sha256": "7e857712823137e0228c59c01be716e6fb7ef154a31dcfe5e2d0a381d9a3c2c8"
+    },
+    "seneca_desktop/seneca_desktop/data/campuses/bmcc.json": {
+      "bytes": 4861,
+      "sha256": "ff706ebfbee1ebcc78ae71ef1559b82bd3865fd63cf796cce8f4eb0ab67dffbf"
     },
     "seneca_desktop/single_instance.py": {
       "bytes": 2868,

@@ -1,8 +1,14 @@
-# Seneca 0.16.4
+# Seneca 0.16.5
 
 - Open **Opportunities** in Home to track internships, jobs, research projects and scholarships, each with a deadline, status, notes and a seven-step application checklist.
 - **Add deadline to Calendar** adds one assignment due at 9:00 AM on the deadline day. **Find** shows the exact search address before opening your browser.
 - **Ask Seneca for help** opens an unsent Chat draft in the **Opportunity guide** mode. The guide works only from the posting details you paste.
+- Cloud Study and local tutor training are included in the same app.
+
+# Seneca 0.16.4
+
+- Open **Settings → AI → Local tutor training** to review saved question-and-answer pairs, remove personal details and export a password-protected training file.
+- The optional Python trainer fine-tunes a local model on your device. Connect it through the existing **Local** AI connection.
 
 # Seneca 0.16.3
 

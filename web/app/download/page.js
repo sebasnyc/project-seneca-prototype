@@ -4,7 +4,7 @@ const releases = 'https://github.com/sebasnyc/project-seneca-downloads/releases'
 const releaseApi = 'https://api.github.com/repos/sebasnyc/project-seneca-downloads/releases';
 const previewApi = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases/tags/';
 // Newest first. A tag is skipped until its preview release is published with assets.
-const previewTags = ['desktop-preview-0.16.4', 'desktop-preview-0.16.3'];
+const previewTags = ['desktop-preview-0.16.5', 'desktop-preview-0.16.3'];
 export const metadata = { title: 'Download' };
 
 async function getRelease(url) {

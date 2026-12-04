@@ -20,7 +20,7 @@ Choose the file for your device under **Assets**.
 
 Installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
-**Desktop preview:** The preview channel includes Opportunities and Cloud Study. Choose a published build from the releases page and download it manually. The in-app updater serves stable releases from project-seneca-downloads. [Desktop previews](https://github.com/sebasnyc/project-seneca-prototype/releases)
+**Desktop preview:** [Seneca 0.16.5](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.5) includes Opportunities, Cloud Study and local tutor training in one app. [Release notes](release-notes/0.16.5.md) Download it manually from the releases page. The in-app updater serves stable releases from project-seneca-downloads. [Desktop previews](https://github.com/sebasnyc/project-seneca-prototype/releases)
 
 [All releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
 
