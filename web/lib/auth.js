@@ -37,7 +37,7 @@ export async function googleSignInEnabled() {
 }
 
 export function nextPath(value) {
-  if (value === '/account') return value;
+  if (value === '/account' || value === '/study') return value;
   if (typeof value === 'string' && /^\/oauth\/consent\?authorization_id=[a-zA-Z0-9_-]{1,128}$/.test(value)) return value;
   return '/account';
 }

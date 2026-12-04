@@ -223,7 +223,7 @@ class PreferencesWindow(QDialog):
         voice.addStretch()
 
         if account:
-            account.add_controls(self.page('Account'))
+            account.add_controls(self.page('Account'), owner)
         self.privacy = self.page('Privacy && backup')
         note = QLabel('Your study data is saved on this device. Review the text shared with your cloud tutor before sending.')
         note.setWordWrap(True)

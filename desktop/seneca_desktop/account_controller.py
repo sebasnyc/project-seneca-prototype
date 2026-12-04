@@ -4,16 +4,20 @@ import sys
 
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QApplication, QLabel, QPushButton
+from PySide6.QtWidgets import QApplication, QLabel, QMessageBox, QPushButton
 
 from .account_client import AccountClient, SessionEnded
 from .daily_extras import apply_scale
 from .sync_store import SyncStore, setting_id
+from .study_sync import StudyStore
 
 
 class AccountController(QObject):
     status = Signal(str)
     scale_changed = Signal(int)
+    study_status = Signal(str)
+    study_updated = Signal()
+    study_owner_changed = Signal()
     key = 'interface_scale'
 
     def __init__(self, profile):
@@ -21,6 +25,7 @@ class AccountController(QObject):
         self.profile = profile
         self.client = AccountClient()
         self.store = None
+        self.study = None
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.future = None
         self.owner = None
@@ -35,6 +40,7 @@ class AccountController(QObject):
         try:
             self.client.open_vault()
             self.store = SyncStore(profile.file.root / 'cloud.sqlite3')
+            self.study = StudyStore(self.store.path, profile.file.protection)
         except Exception:
             self.message = 'Cloud sync needs a working OS keychain and local storage.'
             return
@@ -47,7 +53,7 @@ class AccountController(QObject):
         self.message = message
         self.status.emit(message)
 
-    def add_controls(self, layout):
+    def add_controls(self, layout, window):
         status = QLabel(self.message)
         status.setWordWrap(True)
         self.status.connect(status.setText)
@@ -57,11 +63,34 @@ class AccountController(QObject):
             button.setEnabled(self.store is not None)
             button.clicked.connect(action)
             layout.addWidget(button)
+        study = QPushButton('Cloud Study')
+        study.clicked.connect(lambda: self.open_study(window))
+        layout.addWidget(study)
         if self.client.site:
             manage = QPushButton('Manage account on the website')
             manage.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(self.client.site).resolved(QUrl('/account'))))
             layout.addWidget(manage)
         layout.addStretch()
+
+    def open_study(self, window):
+        if not self.owner or not self.study:
+            QMessageBox.information(window, 'Cloud Study', 'Sign in to your Seneca account to use Cloud Study.')
+            return
+        if not self.study.active(self.owner):
+            answer = QMessageBox.question(
+                window, 'Enable Cloud Study?',
+                'Keep an encrypted offline copy of your shared notes and assignments on this device? '
+                'Local study items are only uploaded when you choose to copy and save them.',
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+            try:
+                self.study.enable(self.owner)
+            except Exception:
+                QMessageBox.warning(window, 'Cloud Study', 'This device could not open encrypted study storage.')
+                return
+        from .study_cloud_window import CloudStudyWindow
+        CloudStudyWindow(window, self).exec()
 
     def login(self):
         if self.owner or self.future or not self.store:
@@ -99,6 +128,7 @@ class AccountController(QObject):
     def detach(self):
         self.schedule.stop()
         self.owner = None
+        self.study_owner_changed.emit()
         self.show('Sign in to sync your text size.')
         self.set_scale_from_replica()
 
@@ -144,6 +174,9 @@ class AccountController(QObject):
             if self.store.read(owner, entity, record_id) is None:
                 self.store.set(owner, entity, record_id, payload)
         self.store.sync(owner, self.client.rpc)
+        if self.study and self.study.active(owner):
+            return self.study.sync(owner, self.client.rpc)
+        return None
 
     def completed(self):
         if not self.future.done():
@@ -151,13 +184,14 @@ class AccountController(QObject):
         self.poll.stop()
         task, self.future = self.future, None
         try:
-            task.result()
+            outcomes = task.result()
         except SessionEnded:
             self.disconnect()
             self.show('Your session ended. Sign in again to sync.')
         except Exception:
             self.retry = min(self.retry * 2, 60000)
             self.schedule.setInterval(self.retry)
+            self.study_status.emit('Cloud sync paused. Saved edits stay on this device.')
             self.show('Cloud sync paused. Your edits are saved on this device.' if self.owner
                       else 'Sign-in failed. Open your browser to try again.')
         else:
@@ -169,3 +203,12 @@ class AccountController(QObject):
                 self.schedule.setInterval(self.retry)
                 self.set_scale_from_replica()
                 self.show('Text size is up to date.')
+                if outcomes is None:
+                    return
+                self.study_updated.emit()
+                if 'conflict' in outcomes:
+                    self.study_status.emit('Both edits were kept. The list includes a conflict copy.')
+                elif 'delete_skipped' in outcomes:
+                    self.study_status.emit('The item changed on another device and was kept.')
+                else:
+                    self.study_status.emit('Cloud Study is up to date.')

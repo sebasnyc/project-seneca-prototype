@@ -2784,8 +2784,8 @@
       "sha256": "070a0064fb6ff529e972782f4d4ee1cefe3a377a54b9663c625a7592ff15da8d"
     },
     "seneca_desktop/account_controller.py": {
-      "bytes": 6283,
-      "sha256": "50c1a6d34a2d2c82359852dcf1220630c746e81b2d3532eab71a4849ccfab7f6"
+      "bytes": 8413,
+      "sha256": "6f1426e0d8a9100ac5cdae600817605c43dc6c85419e1ca387ac43dfba2022e8"
     },
     "seneca_desktop/app_commands.py": {
       "bytes": 5368,
@@ -2896,8 +2896,8 @@
       "sha256": "5d77c0e1b9db1f690c04112479dd90315c795c165cede6c8ea3afcb0834a9d9c"
     },
     "seneca_desktop/controls.py": {
-      "bytes": 17211,
-      "sha256": "07120ae157f45c218497f7b392efe31622201a4226be7b93c7fc12069c186bbb"
+      "bytes": 17218,
+      "sha256": "8e2c320d3962e0bdf93794d8f91f809af79836996d24d39711c9da8ce0aa6ede"
     },
     "seneca_desktop/conversation_view.py": {
       "bytes": 5792,
@@ -3187,9 +3187,17 @@
       "bytes": 6369,
       "sha256": "9d49c422288260155e79ea4e19be1245ff83683eb11d864f33b8933547bc05cb"
     },
+    "seneca_desktop/study_cloud_window.py": {
+      "bytes": 7305,
+      "sha256": "55867498ab02d5f9b2b1291d719806540dce51d1591d85fa2bbe05518a4535e4"
+    },
     "seneca_desktop/study_request.py": {
       "bytes": 4934,
       "sha256": "23a50d6e6a3b1a8380fa0aca9c08139afe6ab6ee61b53e3d279c2d787ad8b50a"
+    },
+    "seneca_desktop/study_sync.py": {
+      "bytes": 6379,
+      "sha256": "36ded9665d14782932ab72c9bff41c251a55520b3b933715cc429f31a6cbb745"
     },
     "seneca_desktop/study_window.py": {
       "bytes": 53842,

@@ -28,8 +28,8 @@ export default async function Account({ searchParams }) {
     </form>
     <div className="panel"><h2>Sessions and data</h2>
       <form action={accountAction}><button name="action" value="logout">Sign out all devices</button></form>
-      <p>Cloud export includes your profile, registered devices and synced settings.</p>
-      <a className="button" href="/account/export">Download JSON export</a>
+      <p>Cloud export includes your profile, registered devices, synced settings, notes and assignments.</p>
+      <div className="row"><a className="button" href="/account/export">Download JSON export</a><a className="button" href="/study">Open Cloud Study</a></div>
     </div>
     <form action={accountAction} className="panel">
       <h2>Delete your account</h2>

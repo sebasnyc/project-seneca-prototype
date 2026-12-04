@@ -13,8 +13,16 @@ Set the Vercel project root to `web` and framework to Next.js. Configure the env
 
 Desktop packages use the [public production configuration](../desktop/production-cloud.json). To target a different project, set all four variables in the [desktop example](../desktop/.env.example) before a local build, or in GitHub repository variables for CI builds. Source runs read these values from the process environment. Use an `sb_publishable_` key for all desktop builds. Windows setup and the macOS bundle register the native callback. A source run or portable Windows binary requires its own OS protocol registration for browser handoff.
 
+## Cloud Study
+
+The website’s **Study** page and the desktop’s **Settings → Account → Cloud Study** share account-owned notes and assignments. On desktop, enable the encrypted offline cache per device. Use **Copy from this device** to review and save individual local items to the cloud library.
+
+Study items use a versioned write API with operation IDs and a paged change feed. When an edit arrives with an older base version, the server keeps the current record and creates a conflict copy for the incoming edit. A stale delete leaves the newer item intact. Attachments are stored with the local workbook. Cloud exports include the study library, and deleting the account cascades to study rows and operation receipts.
+
 ## Verify
 
 Run `python supabase/tests/isolation.py` from the repository root with `SENECA_SUPABASE_URL`, `SENECA_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` set for a disposable project. Set `SENECA_OAUTH_CLIENT_ID` to include the PKCE exchange, refresh and native revocation checks. The test creates two users, verifies owner isolation, and syncs a setting through two independent SQLite databases, including an offline restart and a lost HTTP response. It also tests revocation, deletion fencing and the Auth cascade. Run the packaged desktop acceptance with the OS keychain and actual browser handoff before releasing.
+
+Run `python supabase/tests/shared_study.py` with the same disposable-project variables to check study isolation, offline edits, conflicting edits and deletion.
 
 For local web development, supply the web environment variables through the shell and run `npm ci` and `npm run dev` in `web/`. Run `npm run build` there for a production build.

@@ -21,4 +21,4 @@ export async function proxy(request) {
   response.headers.set('Cache-Control', 'private, no-store');
   return response;
 }
-export const config = { matcher: ['/account/:path*', '/oauth/:path*', '/login'] };
+export const config = { matcher: ['/account/:path*', '/study/:path*', '/oauth/:path*', '/login'] };
