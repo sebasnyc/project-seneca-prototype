@@ -4,6 +4,8 @@ Open **Classes → Notes**. Create a note, give it a folder path such as `Calcul
 
 The live editor formats headings, emphasis, links and KaTeX math as you write. Use `$x^2$` inline and delimit a display equation with lines containing `$$`. Fenced Python and JavaScript blocks highlight in place. Paste a supported image from your clipboard. **Live preview** switches to the raw Markdown when you want to edit markup directly.
 
+**Open note** (Ctrl+O on Windows or Cmd+O on Mac) searches note titles, folders and classes. The arrows by the note title return to earlier notes or move forward through the current session's history. **Local graph** opens the selected note's direct links.
+
 Change the window colors under **Settings → Appearance**. The notebook's reading surface stays dark and picks up the active theme. The graph keeps distinct colors for clusters while the backdrop and selected links follow the window theme. Seneca's avatar colors can be set separately.
 
 ## Storage and privacy
@@ -14,7 +16,11 @@ The library supports up to 5,000 notes and 40,000 saved characters per note. Ind
 
 ## Graph and vaults
 
-**Graph** shows the real links among notes and related class material. Folders form color-coded clusters. Drag the canvas to pan, scroll to zoom, and use **Fit map** to return to the overview. Select a star to inspect connections or double-click to open it. The idea selector offers keyboard access to the same items. Enable **Class links** to include the lines showing course and topic assignments. The canvas caches its geometry and draws the graph in batches. The direct and two-hop views let you inspect dense collections.
+**Graph** shows links among notes and related class material in color-coded clusters. Drag a star to reposition it and its links. Drag empty space, drag with the middle button, or slide two fingers on a supported trackpad to pan. Scroll the mouse wheel or pinch on a supported trackpad to zoom around the pointer. **Fit map** brings the current view back into frame.
+
+Select a star to inspect connections or double-click to open it. The idea selector offers keyboard access. With the map focused, use arrow keys to pan, **+** and **−** to zoom, **Home** to fit, and **Enter** to open the selection. **Direct links** and **Two links out** narrow the graph around one item. **Class links** includes course and topic assignments.
+
+The overview remembers your layout per class on this device. Positions in a focused graph are temporary. Right-click a moved star to restore it, or use **View → Restore star positions** to reset the current layout. Moving stars leaves the notes and their links intact.
 
 Under **Library actions**, import Markdown files or select an Obsidian vault folder. Seneca reads the selected Markdown, keeps folder paths and handles common relative Markdown links, wikilinks, frontmatter tags and supported local image embeds. Obsidian settings and plugins stay in the source vault. Imports leave existing notes and the source files intact. **Export Markdown ZIP** includes all current notes, unfinished drafts and image attachments with relative paths. Course settings, conversation history and note revision history are included in Seneca’s encrypted study backups.
 
