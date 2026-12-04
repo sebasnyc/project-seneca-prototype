@@ -24,7 +24,7 @@ The app icon uses the friendly tilted-head mark in ivory, gold and charcoal.
 
 ## Updating Seneca
 
-Stable Windows and Mac installers are published in [project-seneca-prototype](https://github.com/sebasnyc/project-seneca-prototype/releases). Your team can download and test it without access to the source repo.
+Stable Windows and Mac installers are published in [project-seneca-prototype](https://github.com/sebasnyc/project-seneca-prototype/releases). The repository is public, so installers are available without a GitHub account.
 
 Installed Windows copies check for updates shortly after launch and every six hours. They download a newer stable release, verify its GitHub SHA-256 digest, and install after at least two minutes of inactivity, once tutoring, focus, voice and file operations have finished. Seneca saves your data before installation and restarts afterward. **Help & About → Updates** lets you check immediately, install a verified download, or switch automatic updates off. Portable copies use the manual download path.
 
