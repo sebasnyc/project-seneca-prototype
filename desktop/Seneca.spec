@@ -7,20 +7,19 @@ import sys
 from PyInstaller.utils.hooks import copy_metadata,collect_data_files,collect_submodules
 base = Path(SPECPATH)
 mac = sys.platform == 'darwin'
+project_config = json.loads((base / 'production-cloud.json').read_text(encoding='utf-8'))
 public_config = {
-    'url': os.environ.get('SENECA_SUPABASE_URL', ''),
-    'key': os.environ.get('SENECA_SUPABASE_PUBLISHABLE_KEY', ''),
-    'client_id': os.environ.get('SENECA_OAUTH_CLIENT_ID', ''),
-    'site': os.environ.get('SENECA_SITE_URL', ''),
+    'url': os.environ.get('SENECA_SUPABASE_URL') or project_config['url'],
+    'key': os.environ.get('SENECA_SUPABASE_PUBLISHABLE_KEY') or project_config['key'],
+    'client_id': os.environ.get('SENECA_OAUTH_CLIENT_ID') or project_config['client_id'],
+    'site': os.environ.get('SENECA_SITE_URL') or project_config['site'],
 }
-cloud_data = []
-if any(public_config.values()):
-    if not all(public_config.values()) or not public_config['key'].startswith('sb_publishable_'):
-        raise ValueError('Set the four SENECA cloud variables and use a Supabase publishable key.')
-    output = Path(workpath) / 'seneca-cloud-public.json'
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(public_config), encoding='utf-8')
-    cloud_data.append((str(output), '.'))
+if not all(public_config.values()) or not public_config['key'].startswith('sb_publishable_'):
+    raise ValueError('Set the four SENECA cloud values and use a Supabase publishable key.')
+output = Path(workpath) / 'seneca-cloud-public.json'
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(public_config), encoding='utf-8')
+cloud_data = [(str(output), '.')]
 a = Analysis(
     [str(base / 'native_entry.py')], pathex=[str(base)],
     binaries=[],

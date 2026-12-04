@@ -20,8 +20,8 @@
       "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
     },
     "Seneca.spec": {
-      "bytes": 5151,
-      "sha256": "84bd16f4a0d713172ebbdbf7ce7772440dd7481f331371ae6fda742b45bc8bef"
+      "bytes": 5253,
+      "sha256": "597325e54d368d8eba42bef12547aff6a30901d3a9025d7f2c0e432b743af0ad"
     },
     "THIRD_PARTY_LICENSES/AtkinsonHyperlegibleNext-OFL.txt": {
       "bytes": 4430,
@@ -882,6 +882,10 @@
     "package.json": {
       "bytes": 1260,
       "sha256": "2e430ff3074738cbf8efdd0f11c0f215ca74c1da8c37b151a8381cb838e27dc4"
+    },
+    "production-cloud.json": {
+      "bytes": 227,
+      "sha256": "2ed81bbae6db1fde90fc8af587856708910f234cf78b99c72fcd38b32c6cc324"
     },
     "qa/linux-cyber-avatar-native.json": {
       "bytes": 1353,
