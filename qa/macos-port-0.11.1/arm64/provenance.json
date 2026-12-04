@@ -1,0 +1,33 @@
+{
+  "version": "0.11.1",
+  "architecture": "arm64",
+  "binary_source_commit": "16dd523992ea06e93ff50b6a6aef3e0f48ea75d7",
+  "macos_build_run": 44406859412,
+  "architecture_job": 135164284586,
+  "architecture_job_conclusion": "success",
+  "binary_artifact": {
+    "id": 14475586504,
+    "bytes": 204217467,
+    "sha256": "d72517c3cdd84fad2050c390307de2cb49be8ccf9d200c5fb3345f2e43bf83b9"
+  },
+  "qa_artifact": {
+    "id": 14477090540,
+    "sha256": "b38a380cd776c0b8fdaad6c3da2bfc0b2bbf30777a5820d0aee1590bae860ac8"
+  },
+  "publish_run": 44408447800,
+  "minimum_macos": "14.0.0",
+  "public_assets_match_verified_build": true,
+  "python_tests": 142,
+  "avatar_tests": 13,
+  "developer_id_signed": false,
+  "notarized": false,
+  "graphics_mode": "explicit software WebGL in virtual native Cocoa runner",
+  "physical_mac_acceptance": "pending",
+  "private_release_run": 44414733367,
+  "public_updater_probe": {
+    "run": 44414453181,
+    "artifact": 14477584095,
+    "sha256": "aa45c4370bd369c34e5b0884c8586cb9f149eaa23b72e049964a11856c7ef780",
+    "report": "updater/macos-public-updater.json"
+  }
+}

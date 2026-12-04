@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "0.11.1",
+  "platform": "Darwin",
+  "qt": "6.8.3",
+  "frozen": true,
+  "backend": "Native packaged/source QA with local labeled text; no AI request, microphone or speech engine",
+  "checks": [
+    "application-local GLB, renderer bridge and rigid-link metrics loaded",
+    "Qt top-level window type permits taskbar presence; native Windows HWND check requires qwindows",
+    "offline Minecraft/Roguepunk fonts and approved PNG/ICO icon loaded",
+    "public update panel opens without making a check during QA and shows the installed version",
+    "native transcript typesets real offline equations with readable copy text",
+    "OpenRouter free preset and exact cloud preview work without sending or initializing audio",
+    "native Mainframe and avatar renders captured from this process"
+  ],
+  "status": "passed",
+  "duration_seconds": 22.64
+}

@@ -1,0 +1,8 @@
+{
+  "version": "0.7.1",
+  "provider_hardware_acceptance": "pending",
+  "commit": "230ca57acbb26ffac736a2159d6a450e53dd3da8",
+  "windows11_human_acceptance": "pending",
+  "platform": "Windows Server 2022 x64 build runner",
+  "signed": false
+}

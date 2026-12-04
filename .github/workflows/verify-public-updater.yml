@@ -1,0 +1,45 @@
+name: Verify public updater
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Successful Windows build whose portable EXE should probe the public feed'
+        required: true
+      version:
+        description: 'Expected published release version'
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.run_id }}
+        run: |
+          if ($env:BUILD_RUN -notmatch '^\d+$') { throw "Invalid build run." }
+          gh run download $env:BUILD_RUN --repo "${{ github.repository }}" --name Seneca-Windows-x64 --dir probe
+          if ($LASTEXITCODE -ne 0) { throw "Build download failed." }
+          $zip = Get-ChildItem probe -Recurse -Filter *-Portable.zip | Select-Object -First 1
+          Expand-Archive $zip.FullName -DestinationPath probe/app
+      - name: Probe actual public updater without installing
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          ./tools/check_windows_package.ps1 -Executable probe/app/Seneca/Seneca.exe -Output qa/windows-public-updater.json -Mode "--update-smoke"
+          $report = Get-Content qa/windows-public-updater.json -Raw | ConvertFrom-Json
+          if (-not $report.frozen -or $report.release_version -ne $env:EXPECTED_VERSION -or $report.installer_execution) { throw "Public updater QA did not verify the expected release." }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Seneca-Public-Updater-QA
+          path: qa/windows-public-updater.json
+          if-no-files-found: ignore
+          retention-days: 14

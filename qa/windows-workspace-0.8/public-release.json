@@ -1,0 +1,28 @@
+{
+  "tag_name": "v0.8.0",
+  "html_url": "https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.8.0",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "build-info.json",
+      "size": 250,
+      "digest": "sha256:fdda94aca0e8a55ae5a2a81f1d3fc491e1c835207cde397df2475214b8495632"
+    },
+    {
+      "name": "Seneca-0.8.0-Windows-x64-Portable.zip",
+      "size": 222260984,
+      "digest": "sha256:c0cdc02b50a8b0afb42a3ee5b914a8c3243f64ea19aa03a456bbc0ba2e26159a"
+    },
+    {
+      "name": "Seneca-0.8.0-Windows-x64-Setup.exe",
+      "size": 148722038,
+      "digest": "sha256:d38c520225887dfce9c030b038d3793aeb82157f20a6800526d3ebe3e9df2a16"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 207,
+      "digest": "sha256:16ce18f0ad2069116cf4016d71ca9bcbd8ad3ffcb391dfa86623a199e99b2cec"
+    }
+  ]
+}

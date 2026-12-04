@@ -1,0 +1,19 @@
+{
+  "platform": "Darwin",
+  "backend": "Synthetic PCM/microphone/speech fixtures and local HTTP; NOT real recording, recognition or audible synthesis",
+  "checks": [
+    "voice starts off: no microphone, speech engine, provider or automatic request",
+    "denied permission and a late grant after button release never start capture",
+    "synthetic auto-stop queues review until button release; no held-button upload",
+    "push-to-talk indicator and release/review wired; Cancel uploads nothing",
+    "approved synthetic WAV reaches actual native HTTP; transcript appends to draft without automatic tutor Send",
+    "cloud recording review Cancel makes no upload; late transcript is ignored",
+    "Stop cancels transcription and preserves the existing draft",
+    "opt-in spoken reply drives speaking; Stop interrupts synthetic speech",
+    "closing Voice discards capture, cancels work and switches voice off while leaving Study/avatar visible",
+    "avatar bridge receives only activity flags; no audio, transcript, spoken text or key"
+  ],
+  "status": "passed",
+  "stage": "cancel",
+  "duration_seconds": 36.82
+}

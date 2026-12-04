@@ -1,0 +1,30 @@
+{
+  "platform": "Linux",
+  "python": "3.12.14",
+  "pyside": "6.8.3",
+  "qt": "6.8.3",
+  "checks": [
+    "avatar-only transparent window; all controls are in a separate hidden settings window",
+    "automatic expressions default on; native focus state quiets the avatar",
+    "thinking expression overrides focus without a manual pose choice",
+    "native Sit command reaches independently articulated legs",
+    "native Hop reaches airborne state with rigid links",
+    "pause freezes pose, blink, action time and joint metrics",
+    "explicit native sound opt-in activates local audio context",
+    "native mute cancels active/scheduled notes",
+    "tray unavailable: hide disabled and Show remains recoverable",
+    "offscreen position recovers inside available work area",
+    "LABELED geometry fixture: projected seated contact follows move/resize through native bridge",
+    "LABELED geometry fixture: lost/minimized window detaches and returns home",
+    "teleport hides at midpoint, moves within work area and fully reappears",
+    "Settings opens separately and closes without hiding the avatar"
+  ],
+  "tray_test": "unavailable; hide action correctly disabled",
+  "final_joint_error": {
+    "foot": 2.2215299868541707e-16,
+    "link": 1.1102230246251565e-16
+  },
+  "status": "passed",
+  "stage": "teleport_fixture",
+  "duration_seconds": 8.29
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.11.1",
+  "frozen": true,
+  "checks": [
+    "native linked notes/backlinks preserve original words and an invalid-title unfinished draft through actual protected reload",
+    "Ask opens an unsent note-scoped conversation and keeps the previous draft without a provider request; reviewed tutor interpretations are stored separately from student notes",
+    "native board card creation, directional connection and Undo work; actual JSON Canvas file roundtrips without opening links",
+    "frozen/source timezone database resolves a weekly New York calendar across daylight saving; dates are explicit local fixtures",
+    "native check-in becomes a dated note; assignment checklist/board/calendar share status; reviewed plan preserves deadlines; synthetic completion updates the assigned block; class quiet boundaries work",
+    "new note/board/timetable/capture/plan data roundtrip through a real password backup and protected reload; cosmetic preferences and earned effort milestones persist"
+  ],
+  "backend": "Disposable local school/note/calendar/provider fixtures; no real API, account, microphone or measured study time",
+  "status": "passed"
+}

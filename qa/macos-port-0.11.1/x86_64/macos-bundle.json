@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "version": "0.11.1",
+  "bundle_id": "org.senecaproject.Seneca",
+  "signature": "ad-hoc integrity only; not Developer ID or notarized",
+  "separate_launch_and_replacement": true
+}

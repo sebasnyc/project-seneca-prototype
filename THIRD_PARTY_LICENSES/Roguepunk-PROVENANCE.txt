@@ -1,0 +1,7 @@
+Roguepunk font
+
+The project owner supplied Roguepunk-aY3KR.ttf for use in Seneca.
+Bundled unchanged as seneca_desktop/assets/fonts/Roguepunk.ttf.
+The original font binary and its embedded metadata are preserved.
+No separate font license document accompanied the upload.
+This provenance record does not grant or replace the font author’s license.

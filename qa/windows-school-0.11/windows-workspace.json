@@ -1,0 +1,29 @@
+{
+  "version": "0.11.0",
+  "platform": "Windows",
+  "frozen": true,
+  "backend": "Explicit local study/material/key fixtures; no real model, Fish Audio, microphone or speech playback",
+  "checks": [
+    "legacy schema-1 key/chat/draft migrated into a named library without copying credentials into chat records",
+    "small-window workspace scrolls to all topic controls instead of overlapping or clipping them",
+    "native subject/topic activity, self-confidence, non-repeatable XP, deadline plan and reviewed quiz UI work with local fixtures",
+    "avatar single-click crosses the zero-argument native bridge and opens quick chat without opening Mainframe",
+    "compact native draft is shared with full chat; reply bubble renders offline mathematical notation without avatar chat data",
+    "actual bounded document child process extracted a reviewed local snapshot; source excerpts appear in exact cloud preview and Cancel sends nothing",
+    "connection manager disconnect/reconnect preserves the saved key; reviewed connection test contains no conversation or document history",
+    "Fish Audio exact-text review Cancel makes no request or playback; speaker selector is populated without opening capture or a speech engine",
+    "actual local SHA-256 succeeds; unsupported terminal commands never become process arguments",
+    "named chats, source excerpts, draft and connections restore from schema-2 profile; Windows uses real DPAPI and Linux uses an explicit reversible fixture",
+    "saved Windows bytes contain no plaintext tutor/Fish fixture keys",
+    "native Today dashboard links saved conversation, upcoming assignment, focus and bounded review queue",
+    "syllabus generation shows full selected source text in cloud preview; Cancel makes no request",
+    "syllabus review Cancel adds nothing; explicit approval adds a new course and retains unknown dates as unscheduled",
+    "native practice updates the saved schedule; a matched question leaves today\u2019s due queue without changing topic activity",
+    "clipboard text is read only on the explicit Paste action and becomes an unsent editable draft",
+    "real backup file excludes tutor/Fish keys; failed protected save preserves current workspace; successful merge/reload retains original connection and separate records",
+    "actual Windows RegisterHotKey succeeds and unregisters cleanly; cross-app physical keypress remains a manual check"
+  ],
+  "status": "passed",
+  "stage": "hash",
+  "duration_seconds": 2.26
+}

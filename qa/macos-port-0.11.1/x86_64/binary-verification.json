@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "build_info": {
+    "version": "0.11.1",
+    "commit": "e87ac0e16a6ea59c0df67da411bc20489c74aed2",
+    "platform": "macOS",
+    "minimum_macos": "14.0.0",
+    "architecture": "x86_64",
+    "bundle_id": "org.senecaproject.Seneca",
+    "developer_id_signed": false,
+    "notarized": false,
+    "manual_replacement": true,
+    "physical_mac_acceptance": "pending"
+  },
+  "outer_archive_sha256": "2dddb7156a037f0b93d4e0305343627cd747987057a6f4482851a90ffd75bef0",
+  "asset": {
+    "name": "Seneca-0.11.1-macOS-x86_64.zip",
+    "bytes": 224554575,
+    "sha256": "a8dbb7c4a44dca64c3198c0dd7e1e354f64c04c26d7fc1867dd49ffe4ef2b351"
+  },
+  "macho_processor_verified": true,
+  "original_artwork_and_notices_verified": true
+}

@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "data": {
+    "workspace": {
+      "subjects": [
+        {
+          "id": "9caa58b6ac69418a93db17eedb75957e",
+          "name": "Calculus II",
+          "topics": [
+            {
+              "id": "2215e493fddb4c5b8172abbd1aa48948",
+              "name": "First topic",
+              "done": [],
+              "confidence": 0,
+              "notes": "An original topic note."
+            }
+          ],
+          "notes": "Calculus II class notes."
+        },
+        {
+          "id": "59fc00f9a9be4a19ac5adf9fc7c99a6c",
+          "name": "Biology",
+          "topics": [
+            {
+              "id": "d63e8dc67b9c4d3b92913c69326adb7e",
+              "name": "First topic",
+              "done": [],
+              "confidence": 0,
+              "notes": "An original topic note."
+            }
+          ],
+          "notes": "Biology class notes."
+        },
+        {
+          "id": "f51ed639d416487e82681c38cd2cd766",
+          "name": "History",
+          "topics": [
+            {
+              "id": "692006f280c242c7832b495d0922671c",
+              "name": "First topic",
+              "done": [],
+              "confidence": 0,
+              "notes": "An original topic note."
+            }
+          ],
+          "notes": "History class notes."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "73ca8a33b6994a898b8bce55274bc106",
+          "name": "Legacy assignment 1",
+          "due": "2026-11-19T16:00:00+00:00",
+          "minutes": 35,
+          "subject": "9caa58b6ac69418a93db17eedb75957e",
+          "topic": "2215e493fddb4c5b8172abbd1aa48948",
+          "done": false,
+          "remind": true,
+          "notified": false
+        },
+        {
+          "id": "089453215c3c4963a1d5943764d921d9",
+          "name": "Legacy assignment 2",
+          "due": "2026-11-20T16:00:00+00:00",
+          "minutes": 35,
+          "subject": "59fc00f9a9be4a19ac5adf9fc7c99a6c",
+          "topic": "d63e8dc67b9c4d3b92913c69326adb7e",
+          "done": false,
+          "remind": true,
+          "notified": false
+        }
+      ],
+      "documents": [],
+      "decks": [],
+      "attempts": [],
+      "earned": [],
+      "gamification": true,
+      "review_goal": 10,
+      "next_source": 1,
+      "brain_notes": [
+        {
+          "id": "b8cb41e45b5a44faa9b240f2c2405f6d",
+          "title": "Legacy note 01",
+          "body": "Revised entry. See [[Legacy note 04]].",
+          "subject": "9caa58b6ac69418a93db17eedb75957e",
+          "topic": "2215e493fddb4c5b8172abbd1aa48948",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667489+00:00",
+          "updated_at": "2026-11-19T05:19:08.667599+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 01",
+            "body": "See [[Legacy note 04]].",
+            "when": "2026-11-19T05:19:08.667489+00:00"
+          },
+          "revisions": [
+            {
+              "title": "Legacy note 01",
+              "body": "See [[Legacy note 04]].",
+              "when": "2026-11-19T05:19:08.667489+00:00"
+            }
+          ],
+          "interpretations": []
+        },
+        {
+          "id": "7b6b5b4362be4c588058d66f5f6898e3",
+          "title": "Legacy note 02",
+          "body": "Original notebook entry.",
+          "subject": "59fc00f9a9be4a19ac5adf9fc7c99a6c",
+          "topic": "d63e8dc67b9c4d3b92913c69326adb7e",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667508+00:00",
+          "updated_at": "2026-11-19T05:19:08.667508+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 02",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667508+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "59947db8173c473d8abf0b553b9707c0",
+          "title": "Legacy note 03",
+          "body": "Original notebook entry.",
+          "subject": "f51ed639d416487e82681c38cd2cd766",
+          "topic": "692006f280c242c7832b495d0922671c",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667519+00:00",
+          "updated_at": "2026-11-19T05:19:08.667519+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 03",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667519+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "73b0549755f34fe7947917534ff7b78b",
+          "title": "Legacy note 04",
+          "body": "Original notebook entry.",
+          "subject": "9caa58b6ac69418a93db17eedb75957e",
+          "topic": "2215e493fddb4c5b8172abbd1aa48948",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667526+00:00",
+          "updated_at": "2026-11-19T05:19:08.667526+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 04",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667526+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "0ded598c0d994b67847503aaecf1021e",
+          "title": "Legacy note 05",
+          "body": "Original notebook entry.",
+          "subject": "59fc00f9a9be4a19ac5adf9fc7c99a6c",
+          "topic": "d63e8dc67b9c4d3b92913c69326adb7e",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667532+00:00",
+          "updated_at": "2026-11-19T05:19:08.667532+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 05",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667532+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "8fbb6491d00040989466e42d2c01bb13",
+          "title": "Legacy note 06",
+          "body": "Original notebook entry.",
+          "subject": "f51ed639d416487e82681c38cd2cd766",
+          "topic": "692006f280c242c7832b495d0922671c",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667538+00:00",
+          "updated_at": "2026-11-19T05:19:08.667538+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 06",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667538+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "11742615b04c455697744991206a2367",
+          "title": "Legacy note 07",
+          "body": "Original notebook entry.",
+          "subject": "9caa58b6ac69418a93db17eedb75957e",
+          "topic": "2215e493fddb4c5b8172abbd1aa48948",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667544+00:00",
+          "updated_at": "2026-11-19T05:19:08.667544+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 07",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667544+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "7af5aa6263d5448396cf9705a8cb8e7d",
+          "title": "Legacy note 08",
+          "body": "Original notebook entry.",
+          "subject": "59fc00f9a9be4a19ac5adf9fc7c99a6c",
+          "topic": "d63e8dc67b9c4d3b92913c69326adb7e",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667549+00:00",
+          "updated_at": "2026-11-19T05:19:08.667549+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 08",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667549+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "5de733a5f9e54a5ba81eba40cf974d37",
+          "title": "Legacy note 09",
+          "body": "Original notebook entry.",
+          "subject": "f51ed639d416487e82681c38cd2cd766",
+          "topic": "692006f280c242c7832b495d0922671c",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667554+00:00",
+          "updated_at": "2026-11-19T05:19:08.667554+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 09",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667554+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "c8f9bd9edfc143e79956dea94e429728",
+          "title": "Legacy note 10",
+          "body": "Original notebook entry.",
+          "subject": "9caa58b6ac69418a93db17eedb75957e",
+          "topic": "2215e493fddb4c5b8172abbd1aa48948",
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T05:19:08.667559+00:00",
+          "updated_at": "2026-11-19T05:19:08.667559+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Legacy note 10",
+            "body": "Original notebook entry.",
+            "when": "2026-11-19T05:19:08.667559+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        }
+      ]
+    },
+    "chat_library": {
+      "active": "9c444918f9b8444782a545b6dfc7f719",
+      "records": [
+        {
+          "id": "9c444918f9b8444782a545b6dfc7f719",
+          "title": "My first conversation",
+          "updated": "2026-11-19T05:19:08.667645+00:00",
+          "state": {
+            "draft": "Original unsent question.",
+            "subject_id": "9caa58b6ac69418a93db17eedb75957e",
+            "brain_note_id": "b8cb41e45b5a44faa9b240f2c2405f6d",
+            "minutes": 37,
+            "focus_left": 913
+          }
+        }
+      ]
+    },
+    "active_course": "9caa58b6ac69418a93db17eedb75957e",
+    "last_brain_note": "b8cb41e45b5a44faa9b240f2c2405f6d"
+  }
+}

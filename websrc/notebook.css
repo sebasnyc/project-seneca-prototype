@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.75 system-ui, sans-serif;
+  --ink: #ece7dd;
+  --paper: #101722;
+  --muted: #a5bad0;
+  --accent: #e5cb91;
+  --link: #91e1e1;
+  --border: #506981;
+  --raised: #1b2a3b;
+  --selection: #29445d;
+}
+body { margin: 0; }
+.cm-editor { height: 100vh; }
+.cm-scroller { font-family: inherit !important; scrollbar-color: var(--border) var(--paper); }
+.cm-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 840px;
+  margin-inline: auto;
+  padding: 18px clamp(16px, 4vw, 50px) 45vh !important;
+  caret-color: var(--accent);
+}
+.cm-line { padding-inline: 0 !important; }
+.cm-line.cm-note-heading { color: var(--accent); font-weight: 690; padding-top: 10px; }
+.cm-line.cm-note-heading-1 { font-size: 1.65em; }
+.cm-line.cm-note-heading-2 { font-size: 1.34em; }
+.cm-line.cm-note-heading-3 { font-size: 1.14em; }
+.cm-note-wikilink { border: 0; padding: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
+.cm-note-wikilink:hover, .cm-note-wikilink:focus-visible { text-decoration: underline; }
+.cm-note-tag { color: #cbb8ff; }
+.cm-note-image { max-width: min(100%, 420px); max-height: 260px; vertical-align: middle; border-radius: 8px; }
+.cm-note-math { color: var(--accent); }
+.cm-note-equation { overflow: auto; padding-inline: 4px; }
+.cm-note-equation .katex-display { margin: 0.55em 0; }
+.cm-tooltip.cm-tooltip-autocomplete { color: var(--ink); background: var(--raised); border: 1px solid var(--border); border-radius: 6px; }
+.cm-tooltip-autocomplete ul li[aria-selected] { background: var(--selection) !important; color: var(--ink) !important; }

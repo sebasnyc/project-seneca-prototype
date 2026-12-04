@@ -1,0 +1,13 @@
+{
+  "version": "0.11.1",
+  "frozen": true,
+  "checks": [
+    "real Windows DPAPI protected profile outside install directory",
+    "no plaintext fixture key/chat/draft in saved bytes",
+    "no provider request, microphone or speech initialization"
+  ],
+  "loaded_schema": null,
+  "saved_schema": 2,
+  "status": "passed",
+  "phase": "seed"
+}

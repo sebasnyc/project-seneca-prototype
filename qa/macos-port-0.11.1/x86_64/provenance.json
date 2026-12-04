@@ -1,0 +1,41 @@
+{
+  "version": "0.11.1",
+  "architecture": "x86_64",
+  "binary_source_commit": "e87ac0e16a6ea59c0df67da411bc20489c74aed2",
+  "macos_build_run": 44411425642,
+  "architecture_job": 135180279062,
+  "architecture_job_conclusion": "success",
+  "binary_artifact": {
+    "id": 14477982354,
+    "bytes": 224554749,
+    "sha256": "2dddb7156a037f0b93d4e0305343627cd747987057a6f4482851a90ffd75bef0"
+  },
+  "qa_artifact": {
+    "id": 14477438577,
+    "sha256": "4c3ea91c4369413e79a4c9beb39cee20e52321754ae7bc164534f2bcd8eb216b"
+  },
+  "publish_run": 44413879144,
+  "minimum_macos": "14.0.0",
+  "python_tests": 142,
+  "avatar_tests": 13,
+  "developer_id_signed": false,
+  "notarized": false,
+  "graphics_mode": "explicit software WebGL in virtual native Cocoa runner",
+  "openssl_linkage": "static in cryptography; verified by otool and real backup/profile flows",
+  "physical_mac_acceptance": "pending",
+  "public_assets_match_verified_build": true,
+  "private_release_run": 44414733367,
+  "public_updater_probe": {
+    "run": 44414453181,
+    "artifact": 14477754122,
+    "sha256": "24c66be674032010c803275e58b05961aa1702f4c61fa8a56c51312f3ba23ae6",
+    "report": "updater/macos-public-updater.json"
+  },
+  "renderer_pixel_probe": {
+    "run": 44414635942,
+    "artifact": 14477719372,
+    "sha256": "8bc8c799c0fa46e5ae314bd8b88898098f6c9dcba0cd83a604448bbe0d12b9d0",
+    "report": "pixels/renderer.json",
+    "visible_framebuffer_pixels": 15004
+  }
+}

@@ -1,0 +1,111 @@
+name: macOS package
+on:
+  workflow_dispatch:
+    inputs:
+      architecture:
+        type: choice
+        default: both
+        options: [both, arm64, x86_64]
+permissions:
+  contents: read
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.architecture == 'arm64' && '[{"runner":"macos-15","arch":"arm64"}]' || inputs.architecture == 'x86_64' && '[{"runner":"macos-15-intel","arch":"x86_64"}]' || '[{"runner":"macos-15","arch":"arm64"},{"runner":"macos-15-intel","arch":"x86_64"}]') }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    env:
+      SENECA_SUPABASE_URL: ${{ vars.SENECA_SUPABASE_URL }}
+      SENECA_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SENECA_SUPABASE_PUBLISHABLE_KEY }}
+      SENECA_OAUTH_CLIENT_ID: ${{ vars.SENECA_OAUTH_CLIENT_ID }}
+      SENECA_SITE_URL: ${{ vars.SENECA_SITE_URL }}
+      QT_MAC_WANTS_LAYER: '1'
+      SENECA_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Create disposable QA keychain and local temp directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_tmp=$(mktemp -d /private/tmp/seneca-ci-XXXXXX)
+          echo "TMPDIR=$qa_tmp/" >> "$GITHUB_ENV"
+          security default-keychain -d user > "$RUNNER_TEMP/seneca-old-keychain.txt"
+          security list-keychains -d user > "$RUNNER_TEMP/seneca-old-keychains.txt"
+          qa_password=$(openssl rand -hex 24)
+          echo "::add-mask::$qa_password"
+          qa_keychain="$RUNNER_TEMP/Seneca-QA.keychain-db"
+          security create-keychain -p "$qa_password" "$qa_keychain"
+          security set-keychain-settings -lut 21600 "$qa_keychain"
+          security unlock-keychain -p "$qa_password" "$qa_keychain"
+          security list-keychains -d user -s "$qa_keychain"
+          security default-keychain -d user -s "$qa_keychain"
+          if [[ "$SENECA_ARCH" == x86_64 ]]; then
+            # Python's _ssl and a source-built cryptography can otherwise
+            # collide on different libcrypto.3.dylib versions when frozen.
+            echo 'OPENSSL_STATIC=1' >> "$GITHUB_ENV"
+            echo "OPENSSL_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+          fi
+      - name: Install and verify source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-build.txt
+          npm ci
+          python -m seneca_desktop --verify-package
+          python -m unittest discover -s tests -q
+          npm run check
+          npm run test:avatar
+          npm run build
+          git diff --exit-code -- seneca_desktop/web/desktop.bundle.js seneca_desktop/web/notebook/ THIRD_PARTY_LICENSES/Notebook-Web-LICENSES.txt
+          python -c "import platform,os; assert platform.machine()==os.environ['SENECA_ARCH']"
+      - name: Build Mac app with offline assets and notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m PyInstaller --noconfirm --clean Seneca.spec
+          python tools/collect_dependency_notices.py dist/Seneca.app/Contents/Resources/THIRD_PARTY_LICENSES/python
+          python -m tools.audit_macos_runtime dist/Seneca.app
+          codesign --force --deep --sign - dist/Seneca.app
+      - name: Test actual Mac app and encrypted replacement
+        shell: bash
+        run: python -m tools.check_macos_package dist/Seneca.app --output qa/macos
+      - name: Archive tested app
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m tools.package_macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Seneca-macOS-${{ matrix.arch }}
+          compression-level: 0
+          path: dist/Seneca-*-macOS-*.zip
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Seneca-macOS-${{ matrix.arch }}-QA
+          path: qa/macos/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Remove disposable QA keychain
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,pathlib,shlex,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          listing=root/'seneca-old-keychains.txt';default=root/'seneca-old-keychain.txt'
+          if listing.exists():subprocess.run(['security','list-keychains','-d','user','-s',*shlex.split(listing.read_text())],check=True)
+          if default.exists():subprocess.run(['security','default-keychain','-d','user','-s',*shlex.split(default.read_text())],check=True)
+          subprocess.run(['security','delete-keychain',str(root/'Seneca-QA.keychain-db')],check=False)
+          PY

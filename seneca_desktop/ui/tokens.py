@@ -1,0 +1,92 @@
+"""The Seneca desktop palette, type scale and layout measurements."""
+
+# surfaces
+IVORY = '#F6F1E7'
+PAPER = '#FFFDF8'
+WASH = '#F0E9DB'
+SUNKEN = '#E9E2D3'
+HOVER = '#E8E0CE'
+PRESSED = '#D9CCB3'
+SELECTED = '#E4D8BB'
+DISABLED_BG = '#EBE7DD'
+
+# lines
+BORDER = '#C8BEAC'
+BORDER_STRONG = '#968972'
+
+# text
+INK = '#2A2622'
+MUTED = '#62594E'
+DISABLED_INK = '#716B60'
+
+# accents
+GOLD = '#B8892E'
+GOLD_HOVER = '#CA9C46'
+GOLD_LINE = '#9B7130'
+GOLD_DEEP = '#755319'
+GOLD_WASH = '#F2E5C7'
+ON_ACCENT = '#2A2622'
+TEAL ='#2F7F86'
+TEAL_DEEP = '#206A64'
+TEAL_WASH = '#D9ECE7'
+RED = '#B5452F'
+
+# dark insets
+NIGHT = '#252A27'
+NIGHT_LINE = '#4B4B3B'
+NIGHT_INK = '#F5EBD7'
+NIGHT_SELECT = '#46665C'
+
+BODY_FONT = 'Atkinson Hyperlegible Next'
+DISPLAY_FONT = 'Oxanium'
+MONO_FONT = 'JetBrains Mono'
+LABEL = 11
+BODY = 13
+SECONDARY = 12
+SECTION = 15
+PAGE = 20
+HERO = 28
+SPACE = 8
+CARD_RADIUS = 4
+CONTROL_RADIUS = 3
+BRACKET = 10
+WINDOW_PADDING = 24
+
+CHAT_INK = '#F5EBD7'
+CHAT_PAPER = '#252A27'
+CHAT_CODE = '#303837'
+CHAT_LABEL = '#E4C47D'
+CHAT_ACCENT = '#FFDF9E'
+CHAT_MUTED = '#CDC6B6'
+CHAT_PLACEHOLDER = '#CBC3B1'
+CHAT_LIGHT_LABEL = '#674718'
+CHAT_LIGHT_ACCENT = '#684717'
+CHAT_LIGHT_CODE = '#E9E2D3'
+CHAT_LIGHT_MUTED = '#574E3E'
+
+MAP_BACKGROUND = '#E5DFD0'
+MAP_GRID = '#BDB39A'
+MAP_INK = '#262822'
+MAP_OUTLINE = '#8E8065'
+MAP_NODES = {
+    'course': ('#EAD3A1', '#89642C'),
+    'topic': ('#E5DEC8', '#6D6247'),
+    'note': ('#FFF9ED', '#787164'),
+    'source': ('#D5E9E1', '#3D6D61'),
+}
+MAP_EDGES = {
+    'prerequisite': '#9B6925', 'source': '#397A71', 'note link': '#756C5E',
+    'related': '#8A653E', 'course association': '#958264',
+}
+
+BOARD_PALETTE = {
+    '1': '#F2DDDD', '2': '#EEE1C5', '3': '#F5EFCF', '4': '#E1ECDA',
+    '5': '#D9ECE8', '6': '#E5DFEE',
+}
+BOARD_BORDER = '#B49A61'
+BOARD_INK = '#49391E'
+BOARD_LINK = '#80602A'
+
+CAPTURE_CANVAS = '#181C20'
+CAPTURE_REGION = '#45EBDB'
+CAPTURE_LABEL = '#FFEFD0'

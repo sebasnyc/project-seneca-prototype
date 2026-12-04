@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "build_info": {
+    "platform": "Windows Server 2022 x64 build runner",
+    "commit": "890c7bc407fe39199f307d581a7ce1351a4e7b96",
+    "windows11_human_acceptance": "pending",
+    "version": "0.9.0",
+    "provider_hardware_acceptance": "pending",
+    "signed": false
+  },
+  "outer_archive_sha256": "fcc9b0ddfbb63fd0fd500bb6d7e750bc369caa87e111ae50cb7a5466bbd1d22e",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 207,
+      "sha256": "3db52b3121db7ad72ca6e4342163d25df41e74cd5d50d721973f3cf827438578"
+    },
+    {
+      "name": "Seneca-0.9.0-Windows-x64-Portable.zip",
+      "bytes": 222316072,
+      "sha256": "7e33514b66e02a60607f3f75ffbd43fd3d5f04ac96046875c6890a767e73ae64"
+    },
+    {
+      "name": "build-info.json",
+      "bytes": 250,
+      "sha256": "0dc6542b859c58fab9adac86652cd32446b20b846de1cfd3aee1f05c16ef48bc"
+    },
+    {
+      "name": "Seneca-0.9.0-Windows-x64-Setup.exe",
+      "bytes": 148792932,
+      "sha256": "7512c68c11b3e5aa452eff7f3252490486827f4626f389dd911f6e8ec6134d64"
+    }
+  ],
+  "windows_build_run": 44083023878,
+  "baseline_build_run": 44012811804,
+  "build_artifact_id": 14327663307,
+  "qa_artifact_id": 14327772953,
+  "qa_archive_sha256": "d5cdfb30cc25e6a143277e06ce910976d858356252ab9e3adf5e987fe4e561a8",
+  "manual_acceptance": "Windows 11 DPI/perching, physical cross-app shortcut delivery, full interactive automatic restart, real audio and live model/Fish quality remain pending",
+  "public_publish_run": 44084356026,
+  "windows_numeric_version_resource": "verified 0.9.0.0",
+  "public_updater_probes": [
+    {
+      "client_version": "0.8.0",
+      "run_id": 44084692114,
+      "artifact_sha256": "51b4dd318c750706e1d1f3e70bc49c5ac744f2d42058ec557ec14876f42863f7",
+      "report": "windows-public-updater-client-0.8.0.json"
+    },
+    {
+      "client_version": "0.9.0",
+      "run_id": 44084691565,
+      "artifact_sha256": "e457fbf5882ce6701c6db44c8cd7907dc9a107e415c1a5637e64c500909bed5f",
+      "report": "windows-public-updater-client-0.9.0.json"
+    }
+  ]
+}

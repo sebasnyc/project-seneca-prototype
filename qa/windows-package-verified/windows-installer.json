@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "silent per-user install",
+    "actual installed EXE package check",
+    "silent uninstall",
+    "untracked note fixture preserved"
+  ],
+  "platform": "Windows Server 2022 runner",
+  "status": "passed"
+}

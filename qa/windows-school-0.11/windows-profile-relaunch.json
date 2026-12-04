@@ -1,0 +1,14 @@
+{
+  "version": "0.11.0",
+  "frozen": true,
+  "checks": [
+    "separate EXE launch restored provider key, completed chat, draft, mode, focus duration and companion preferences",
+    "real Windows DPAPI protected profile outside install directory",
+    "no plaintext fixture key/chat/draft in saved bytes",
+    "no provider request, microphone or speech initialization"
+  ],
+  "loaded_schema": 2,
+  "saved_schema": 2,
+  "status": "passed",
+  "phase": "verify"
+}

@@ -1,0 +1,18 @@
+{
+  "version": "0.11.1",
+  "frozen": true,
+  "comparison": "explicit older-version fixture; real public HTTPS metadata and installer bytes",
+  "platform": "darwin",
+  "machine": "arm64",
+  "installer_execution": false,
+  "checks": [
+    "actual public release metadata validated against fixed channel and version policy",
+    "actual release installer downloaded over allowed HTTPS redirect hosts",
+    "complete downloaded bytes matched declared size and GitHub SHA-256",
+    "no installation, provider request, credentials or user profile used"
+  ],
+  "release_version": "0.11.1",
+  "download_bytes": 204217295,
+  "sha256": "a19d7bdad9e1c8f1beec8aea839066853a836a42781c35d29a1e8dc493b03446",
+  "status": "passed"
+}

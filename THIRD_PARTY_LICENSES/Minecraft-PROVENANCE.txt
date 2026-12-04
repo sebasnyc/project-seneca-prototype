@@ -1,0 +1,7 @@
+Minecraft font family
+
+Supplied by the project owner in minecraft.zip for use as Seneca body text.
+The Regular, Bold, Italic and BoldItalic OTF files are bundled unchanged.
+The original font binaries and embedded metadata are preserved.
+No separate license document accompanied the upload.
+This provenance record does not grant or replace the font author’s license.

@@ -1,0 +1,20 @@
+{
+  "platform": "Linux",
+  "backend": "Simulated renderer failure plus real reload, and a labeled local HTTP fixture; not real voice/model/Windows acceptance",
+  "checks": [
+    "native diagnostics uses an allowlist: no key, draft, endpoint, model or user path; no voice/tool initialization",
+    "safe mode cancels fixture request, preserves no fake turn, pauses/mutes and disables roaming/attention",
+    "simulated renderer failure exposes native Retry/Safe/Help/Quit without leaking a raw error",
+    "real local renderer reload completes and returns from recovery with safe pause retained",
+    "actual renderer battery target produces frames within the bounded sample budget"
+  ],
+  "battery_sample": {
+    "seconds": 1.398,
+    "frames": 38.0,
+    "observed_fps": 27.18,
+    "target_fps": 30
+  },
+  "status": "passed",
+  "stage": "measure",
+  "duration_seconds": 2.52
+}

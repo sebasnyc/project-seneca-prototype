@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "Own frozen avatar; loopback debug enabled only for disposable QA; no real profile, provider or audio",
+  "visible": 15004,
+  "width": 200,
+  "height": 256,
+  "render": {
+    "frames": 3,
+    "calls": 100,
+    "transparent": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "platform": "Linux",
+  "backend": "native Qt offscreen/software renderer, actual elapsed inactivity; no provider or audio",
+  "animation_seconds": 80.36289999999968,
+  "elapsed_seconds": 82.94,
+  "expression": "resting",
+  "blink": 0,
+  "gaze_y": 1.0629355055171972e-64,
+  "checks": [
+    "resting state reached after more than 80 seconds without cursor input",
+    "eyes open between natural blinks in actual native renderer"
+  ]
+}

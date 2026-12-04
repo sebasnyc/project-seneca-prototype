@@ -1,0 +1,44 @@
+{
+  "version": "0.10.0",
+  "binary_source_commit": "7b03fec1318d501504b60cb4af34b6a412162d43",
+  "windows_build_run": 44109299340,
+  "baseline_0_9_build_run": 44083023878,
+  "binary_artifact": {
+    "id": 14339628631,
+    "sha256": "7136cbd352c8a0f3a536254b79c02000bbfa2749f569b12ad98bd60b79db388c",
+    "bytes": 377837459
+  },
+  "qa_artifact": {
+    "id": 14339808200,
+    "sha256": "2ad39b18b38384579d0fbaa4707d0c42d2f098f5bd13de821cdc8b6ce05dae4f"
+  },
+  "python_tests": 125,
+  "avatar_tests": 13,
+  "publish_run": 44111424671,
+  "public_updater_probes": [
+    {
+      "run": 44111581934,
+      "client_version": "0.10.0",
+      "qa_artifact": 14341910563,
+      "sha256": "d8fa881886776747cfbf4c488ec1426a8f3ab8e0e459cc66461566d072e98546",
+      "report": "public-updater-0.json"
+    },
+    {
+      "run": 44111581803,
+      "client_version": "0.9.0",
+      "qa_artifact": 14340068070,
+      "sha256": "5468afb75740f6028c1a6cd36bbeb409a24a0e4538cd8bf3e4016bdc35944d2e",
+      "report": "public-updater-1.json"
+    }
+  ],
+  "publish_status": "success",
+  "public_release": "https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.10.0",
+  "public_assets_match_verified_build": true,
+  "live_youtube": {
+    "status": "passed",
+    "report": "windows-youtube.json",
+    "search_api_key": false,
+    "ai_request": false,
+    "educational_accuracy_certification": false
+  }
+}

@@ -1,0 +1,53 @@
+name: Verify Mac public updater
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      intel_run:
+        required: false
+      version:
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download checked Mac bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ matrix.arch == 'x86_64' && inputs.intel_run || inputs.run_id }}
+          ARCH: ${{ matrix.arch }}
+          EXPECTED_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name "Seneca-macOS-$ARCH" --dir probe
+          ditto -x -k "probe/Seneca-$EXPECTED_VERSION-macOS-$ARCH.zip" probe/app
+          python3 -m tools.check_macos_package probe/app/Seneca.app --output qa/mac-update --updater
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('qa/mac-update/macos-public-updater.json'))
+          assert r['status']=='passed' and r['frozen'] and r['release_version']==os.environ['EXPECTED_VERSION'] and not r['installer_execution']
+          assert r['platform']=='darwin' and r['machine']==os.environ['ARCH']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Seneca-Mac-Updater-${{ matrix.arch }}-QA
+          path: qa/mac-update/
+          retention-days: 14

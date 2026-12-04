@@ -1,0 +1,13 @@
+{
+  "version": "0.7.1",
+  "status": "passed",
+  "checks": [
+    "prior version installed and its actual EXE checked",
+    "silent per-user install",
+    "actual installed EXE package check and version match",
+    "in-place upgrade from 0.7.0 to 0.7.1 preserved untracked note",
+    "silent uninstall",
+    "untracked note fixture preserved"
+  ],
+  "platform": "Windows Server 2022 runner"
+}

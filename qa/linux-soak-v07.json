@@ -1,0 +1,261 @@
+{
+  "platform": "Linux",
+  "status": "passed",
+  "requested_seconds": 12,
+  "actual_seconds": 13.0,
+  "scope": "Avatar-only elapsed-time run; current Python process CPU/RSS only, excluding WebEngine child/GPU memory. Not a study/voice/model/Windows certification.",
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 12,
+        "reported_target_fps": 60,
+        "observed_fps": null
+      },
+      "process": {
+        "python_process_cpu_percent": 158.359,
+        "python_process_rss_bytes": 316096512,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 0.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 37,
+        "reported_target_fps": 60,
+        "observed_fps": 25.365
+      },
+      "process": {
+        "python_process_cpu_percent": 186.928,
+        "python_process_rss_bytes": 317341696,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 1.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 65,
+        "reported_target_fps": 60,
+        "observed_fps": 27.985
+      },
+      "process": {
+        "python_process_cpu_percent": 183.317,
+        "python_process_rss_bytes": 319008768,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 2.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 89,
+        "reported_target_fps": 60,
+        "observed_fps": 24.071
+      },
+      "process": {
+        "python_process_cpu_percent": 183.342,
+        "python_process_rss_bytes": 319135744,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 4.0,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 112,
+        "reported_target_fps": 60,
+        "observed_fps": 22.67
+      },
+      "process": {
+        "python_process_cpu_percent": 187.712,
+        "python_process_rss_bytes": 318193664,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 5.0,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 141,
+        "reported_target_fps": 60,
+        "observed_fps": 28.995
+      },
+      "process": {
+        "python_process_cpu_percent": 183.754,
+        "python_process_rss_bytes": 318091264,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 5.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 162,
+        "reported_target_fps": 60,
+        "observed_fps": 21.317
+      },
+      "process": {
+        "python_process_cpu_percent": 188.56,
+        "python_process_rss_bytes": 317964288,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 6.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 186,
+        "reported_target_fps": 60,
+        "observed_fps": 23.987
+      },
+      "process": {
+        "python_process_cpu_percent": 189.45,
+        "python_process_rss_bytes": 318054400,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 8.0,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 216,
+        "reported_target_fps": 60,
+        "observed_fps": 29.549
+      },
+      "process": {
+        "python_process_cpu_percent": 187.161,
+        "python_process_rss_bytes": 318558208,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 9.0,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 239,
+        "reported_target_fps": 60,
+        "observed_fps": 23.157
+      },
+      "process": {
+        "python_process_cpu_percent": 186.592,
+        "python_process_rss_bytes": 318595072,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 9.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 262,
+        "reported_target_fps": 60,
+        "observed_fps": 23.141
+      },
+      "process": {
+        "python_process_cpu_percent": 187.555,
+        "python_process_rss_bytes": 317988864,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 10.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 283,
+        "reported_target_fps": 60,
+        "observed_fps": 21.088
+      },
+      "process": {
+        "python_process_cpu_percent": 187.695,
+        "python_process_rss_bytes": 318808064,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 11.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 307,
+        "reported_target_fps": 60,
+        "observed_fps": 23.906
+      },
+      "process": {
+        "python_process_cpu_percent": 190.821,
+        "python_process_rss_bytes": 318156800,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    },
+    {
+      "elapsed_seconds": 12.99,
+      "renderer": {
+        "ready": true,
+        "failure_code": null,
+        "startup_seconds": 0.577,
+        "failures": 0,
+        "last_failure_code": null,
+        "frames": 335,
+        "reported_target_fps": 60,
+        "observed_fps": 27.78
+      },
+      "process": {
+        "python_process_cpu_percent": 186.387,
+        "python_process_rss_bytes": 318017536,
+        "scope": "Current Python process only; excludes WebEngine children and GPU memory."
+      }
+    }
+  ]
+}

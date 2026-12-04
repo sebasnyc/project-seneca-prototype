@@ -1,0 +1,36 @@
+# Seneca 0.16.1
+
+- Sign in from desktop Settings → Account. Open the website from the same panel to manage your account.
+- Text size syncs between signed-in devices. You can change it offline and let Seneca sync on reconnect.
+- The website provides downloads, account access, data export and cloud account deletion.
+
+# Seneca 0.16.0
+
+## Second Brain
+
+- Write Markdown offline in **Classes → Notes** with live math, code highlighting, image paste, folders, tags and searchable text.
+- Type `[[` to link a note. Follow backlinks or explore the constellation graph. The graph keeps its selection and zoom when you switch themes.
+- Import Obsidian vaults and Markdown files. Export notes, drafts and images together in a Markdown ZIP.
+- Use **Ask your notes** to find passages locally. You can review the excerpts before asking Seneca to cite them.
+- Encrypted shared-folder sync merges edits to different notes. When two devices edit the same note, you get both versions, including a copy labeled **Title (conflict)**.
+
+## Guided Tutor and practice
+
+- Prepare a hint, step check, explanation or full solution in Chat or through the companion. You review the draft before sending.
+- Select the reply language and choose whether to retain English technical terms.
+- Course practice can mix topics. Review generated questions, answer keys and Bloom tags before saving. After a missed answer, Seneca asks a guiding question before showing the explanation.
+- See the reviewed quiz attempts behind a topic mastery estimate. Existing review dates carry forward.
+- Follow source citations and compare quoted text against the selected passages. Study with me adds quiet focus presence and check-ins.
+
+## Appearance and everyday study
+
+- **Settings → Appearance** has six themes. The editor and graph follow your window colors. Seneca can match or use a separate theme, and Seneca Ivory keeps his original look.
+- Setup has five full-page steps. Add classes from setup or Calendar and select all meeting days.
+- Captured today shows text or image previews, with actions to undo, move or open a saved note.
+- Seneca’s reply bubble points toward him. Morning suggestions stay in the morning, and new profiles keep him quiet during classes.
+
+## Downloads
+
+- Windows x64 can use the installer or a portable archive. The installer is unsigned.
+- On Mac, choose Apple Silicon or Intel. The app is ad hoc signed and requires manual replacement.
+- Usage counts are opt-in and stay on your device unless an intake URL is configured.

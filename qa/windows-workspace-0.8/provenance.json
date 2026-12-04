@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "build_info": {
+    "version": "0.8.0",
+    "signed": false,
+    "windows11_human_acceptance": "pending",
+    "platform": "Windows Server 2022 x64 build runner",
+    "commit": "281b95f5ad8ab25fa6eb29d23a31a57131197b1f",
+    "provider_hardware_acceptance": "pending"
+  },
+  "outer_archive_sha256": "7afa25fe6a47b9303fa487c2ae354fb12de544dbdce156ac1e412de4b5637727",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 207,
+      "sha256": "16ce18f0ad2069116cf4016d71ca9bcbd8ad3ffcb391dfa86623a199e99b2cec"
+    },
+    {
+      "name": "Seneca-0.8.0-Windows-x64-Portable.zip",
+      "bytes": 222260984,
+      "sha256": "c0cdc02b50a8b0afb42a3ee5b914a8c3243f64ea19aa03a456bbc0ba2e26159a"
+    },
+    {
+      "name": "build-info.json",
+      "bytes": 250,
+      "sha256": "fdda94aca0e8a55ae5a2a81f1d3fc491e1c835207cde397df2475214b8495632"
+    },
+    {
+      "name": "Seneca-0.8.0-Windows-x64-Setup.exe",
+      "bytes": 148722038,
+      "sha256": "d38c520225887dfce9c030b038d3793aeb82157f20a6800526d3ebe3e9df2a16"
+    }
+  ],
+  "windows_build_run": 44012811804,
+  "baseline_build_run": 43991951752,
+  "build_artifact_id": 14297652488,
+  "qa_artifact_id": 14298395086,
+  "qa_archive_sha256": "0a5750ffd3a4b26e829899d4fa4e6d13b3140d1e3b6f8cded4d342fcf14a2df7",
+  "manual_acceptance": "Windows 11 DPI/perching, full interactive automatic restart, physical audio, live Fish/transcription and tutoring quality remain pending",
+  "public_publish_run": 44013823518,
+  "public_updater_probes": [
+    {
+      "client_version": "0.8.0",
+      "run_id": 44013910801,
+      "artifact_sha256": "7a3c34000b850bf910d8de9955564c1cc70389f9a6ef6046310612f5046d3b07",
+      "report": "windows-public-updater-client-0.8.0.json"
+    },
+    {
+      "client_version": "0.7.2",
+      "run_id": 44013910634,
+      "artifact_sha256": "274c04902640d58ca1160e67dcaaf7053354094d2582659f205ec7b4309e8ff0",
+      "report": "windows-public-updater-client-0.7.2.json"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.11.1",
+  "binary_source_commit": "2eec5be4e7470a542b44de5ccef42dc2020b3b91",
+  "windows_build_run": 44401781281,
+  "baseline_0_11_0_build_run": 44134710254,
+  "binary_artifact": {
+    "id": 14473582140,
+    "bytes": 378156629,
+    "sha256": "2485b3ffe490f3daae61109e3517e5ea783fc034c47878949d474725df17e2e9"
+  },
+  "qa_artifact": {
+    "id": 14474721453,
+    "sha256": "60af5d12689e521eed4c926edab2785e1dc6f83772fcbb34130e3857042c0a55"
+  },
+  "publish_run": 44403688880,
+  "public_release": "https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.11.1",
+  "public_assets_match_verified_build": true,
+  "python_tests": 142,
+  "avatar_tests": 13,
+  "public_updater_probes": [
+    {
+      "run": 44403892977,
+      "client_version": "0.11.1",
+      "attempt": 2,
+      "qa_artifact": 14474218352,
+      "sha256": "aac146b19fc0b2be1d5f1ae462017e1de4965083d0ba232ce0b5ee2b690e6a51"
+    },
+    {
+      "run": 44403898040,
+      "client_version": "0.11.0",
+      "qa_artifact": 14473872801,
+      "sha256": "82bfd11e42cbe7a259a79b710e5a5047588a2d8ef2015784391ce099b9a4608b"
+    }
+  ],
+  "mixed_platform_feed_probe": {
+    "run": 44411005125,
+    "qa_artifact": 14477361228,
+    "sha256": "8313982546bb9a17121fb8147b98c4f3e7671e883cad3b326be7eccfd2d3b28c",
+    "report": "public-updater-mixed-feed.json",
+    "mac_asset_already_published": true
+  }
+}

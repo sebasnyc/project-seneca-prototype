@@ -1,0 +1,2 @@
+2b137feb868f23c3f13afa2a54a570d873eddd875af99d0ad884b666d8ab9ab6  Seneca-0.7.2-Windows-x64-Portable.zip
+b5906d37ebacd29c2928f7472a1f9f4010abf1c3d97194df1a377dae860fd35e  Seneca-0.7.2-Windows-x64-Setup.exe

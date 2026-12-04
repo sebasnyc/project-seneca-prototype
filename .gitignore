@@ -1,0 +1,26 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+build/
+dist/
+core
+core.*
+qa/*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+installer/output/
+
+# User data is never part of source or release inputs.
+profile.dat
+profile.bak
+.seneca-*
+profile.sqlite3*
+cloud.sqlite3*
+supabase/.temp/
+supabase/.branches/

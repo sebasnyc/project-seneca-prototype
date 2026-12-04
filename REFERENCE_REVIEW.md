@@ -1,0 +1,7 @@
+# Reference ideas
+
+Capri Desktop (https://github.com/lachydotmcg/capri-desktop), CaprICE (https://github.com/RajareCorp/CaprICE) and Jarvis Desktop (https://github.com/lopadova/jarvis-desktop) were consulted at README level for quiet companion behavior, visible outgoing-request control and accessible quick actions. These student workflows are original Seneca implementations. No external application source or character assets were copied, translated, vendored or added as dependencies. Public YouTube metadata discovery is original bounded parsing, not copied search-engine code; no download or challenge-bypass feature is included.
+
+## Second brain / school day
+
+Notion/Obsidian-style linked pages and assignment views, AppFlowy/Logseq knowledge-work concepts, Excalidraw-style visual cards and Cytoscape-style relationship visualization informed the feature selection. No application code/assets or these runtimes were copied or bundled. Native Qt implementations keep Seneca's privacy boundaries and distribution license. JSON Canvas 1.0 is an open interchange format (https://jsoncanvas.org/spec/1.0/); its documentation MIT notice is preserved in THIRD_PARTY_LICENSES/JSON-Canvas-FORMAT-NOTICE.txt. Mindcorpus's public description of dated original records with separate machine interpretations was considered as a concept only; no reusable licensed Mindcorpus repository was established and none is included.

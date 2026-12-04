@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "build_info": {
+    "signed": false,
+    "version": "0.10.1",
+    "platform": "Windows Server 2022 x64 build runner",
+    "windows11_human_acceptance": "pending",
+    "commit": "17c6ec8ba11ac5214bceb9b9973543b7e6d46054",
+    "provider_hardware_acceptance": "pending"
+  },
+  "outer_archive_sha256": "ef7e960c016ab93fce8b6b847aae05005bb15719e4ebc17dcc62b42393c571c1",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 209,
+      "sha256": "ade66e5d5da50591aba505e60a7dd66d2ddf261a53acdc3ad4b7af3c3e2f7d16"
+    },
+    {
+      "name": "Seneca-0.10.1-Windows-x64-Portable.zip",
+      "bytes": 226311361,
+      "sha256": "b203098e5f1dc21d64705c76355672d056ae0276d3e2ff45ea9e56b762c2cfdd"
+    },
+    {
+      "name": "build-info.json",
+      "bytes": 251,
+      "sha256": "da1e84511f616cd9592f5ff2641a4a790696fb1790e6ea2b6d44560f082ad5db"
+    },
+    {
+      "name": "Seneca-0.10.1-Windows-x64-Setup.exe",
+      "bytes": 151528954,
+      "sha256": "3fe00649d9c57356df6ed96ca01898faca1aa92fea138a7985051cf3394b467a"
+    }
+  ]
+}

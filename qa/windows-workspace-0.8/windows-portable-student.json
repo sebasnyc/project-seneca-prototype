@@ -1,0 +1,18 @@
+{
+  "platform": "Windows",
+  "backend": "explicit local HTTP protocol fixture; NOT an AI model",
+  "checks": [
+    "on-demand study workspace starts disconnected with no fabricated transcript",
+    "saving connection settings makes no request",
+    "native Send reaches local HTTP endpoint and displays its explicitly labeled fixture response",
+    "Stop cancels transport and excludes cancelled turn from future context",
+    "provider error is visible, retry is available and no fake assistant turn is committed",
+    "New chat clears session history",
+    "focus UI pause/resume/reset and synthetic elapsed-time completion are connected",
+    "cloud preview contains exact text context, excludes credentials and Cancel sends nothing",
+    "avatar bridge carries no prompt content or API key"
+  ],
+  "status": "passed",
+  "stage": "modal",
+  "duration_seconds": 1.56
+}

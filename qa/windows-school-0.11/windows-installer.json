@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "version": "0.11.0",
+  "platform": "Windows Server 2022 runner",
+  "checks": [
+    "prior version installed and its actual EXE checked",
+    "silent per-user install",
+    "actual installed EXE package check and version match",
+    "in-place upgrade from 0.10.1 to 0.11.0 preserved untracked note",
+    "actual older EXE profile migrated with key/chat/draft/preferences intact",
+    "encrypted key/chat/draft/preferences survived separate EXE launches and installer replacement",
+    "Seneca-only sign-in registry fixture removed on uninstall",
+    "silent uninstall",
+    "untracked note fixture preserved",
+    "Windows-protected profile retained after uninstall"
+  ]
+}

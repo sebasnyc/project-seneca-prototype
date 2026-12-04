@@ -1,0 +1,13 @@
+Seneca is an early Windows desktop companion prototype.
+
+This installer is unsigned. Windows may show a publisher/reputation warning.
+Only install builds from the project repository or a source you trust.
+
+The app starts disconnected. OpenRouter and other AI services require your own
+configuration. Free services have provider-controlled limits. Microphone and
+spoken replies are off until enabled. No startup entry or background service is
+installed. The desktop shortcut and launching after setup are optional.
+
+Installation is per-user and does not require administrator access. Uninstall
+from Windows Settings > Apps. Uninstall removes installed application files,
+but does not delete personal notes or other untracked files you created.

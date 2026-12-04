@@ -1,0 +1,16 @@
+{
+  "version": "0.7.2",
+  "frozen": true,
+  "comparison": "explicit older-version fixture; real public HTTPS metadata and installer bytes",
+  "installer_execution": false,
+  "checks": [
+    "actual public release metadata validated against fixed channel and version policy",
+    "actual release installer downloaded over allowed HTTPS redirect hosts",
+    "complete downloaded bytes matched declared size and GitHub SHA-256",
+    "no installation, provider request, credentials or user profile used"
+  ],
+  "release_version": "0.7.2",
+  "download_bytes": 147812769,
+  "sha256": "b5906d37ebacd29c2928f7472a1f9f4010abf1c3d97194df1a377dae860fd35e",
+  "status": "passed"
+}

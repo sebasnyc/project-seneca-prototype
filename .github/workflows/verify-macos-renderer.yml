@@ -1,0 +1,42 @@
+name: Verify frozen Mac renderer pixels
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      arch:
+        required: true
+        type: choice
+        options: [x86_64, arm64]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  pixels:
+    runs-on: ${{ inputs.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Probe the already-tested app without a user profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.run_id }}
+          ARCH: ${{ inputs.arch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name "Seneca-macOS-$ARCH" --dir probe
+          zips=(probe/Seneca-*-macOS-"$ARCH".zip)
+          [[ ${#zips[@]} == 1 && -f "${zips[0]}" ]]
+          ditto -x -k "${zips[0]}" probe/app
+          node tools/probe_macos_canvas.mjs probe/app/Seneca.app qa/mac-pixels
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Seneca-Mac-Renderer-${{ inputs.arch }}-QA
+          path: qa/mac-pixels/
+          retention-days: 14

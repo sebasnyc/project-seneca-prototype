@@ -1,0 +1,13 @@
+{
+  "version": "0.10.0",
+  "frozen": false,
+  "checks": [
+    "course notes/checkpoint/glossary/drawing and explicit watched status work through native controls",
+    "native deletion retains linked resources unfiled and Undo restores associations",
+    "completed focus logs feed real weekly summary; local search, action palette, quiet mode and text sizing are connected",
+    "actual password-encrypted file roundtrip and protected profile reload preserve new course/progress/preferences; no saved connections are exported",
+    "Groq free-tier default requires separate key; cloud audio defaults off; public crash report requires explicit sharing; avatar is 20% smaller"
+  ],
+  "backend": "Disposable protected profile and native/local fixtures; no real provider, recording or YouTube request",
+  "status": "passed"
+}

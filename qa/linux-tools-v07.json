@@ -1,0 +1,20 @@
+{
+  "platform": "Linux",
+  "backend": "Real native file I/O on disposable temporary fixtures; Calculator uses a labeled launcher fixture, NOT a real app launch",
+  "checks": [
+    "Tools opens separately with no file read, app launch, AI request or persisted audit on startup",
+    "read review Cancel performs no submitted read and adds no context",
+    "approved file read previews exact text; Add appends to draft without AI send or command execution",
+    "full draft refuses import rather than truncating or replacing student text",
+    "save review Cancel creates no destination",
+    "approved note creates the exact reviewed UTF-8 bytes through real native file I/O",
+    "existing destination is refused without overwrite or a second success claim",
+    "Cancel pending action stops a queued save; no new file or temporary file remains",
+    "launcher fixture is called once only after approval; result records launch requested, not app-open success",
+    "closing Tools cancels an open review, discards the source snapshot and leaves Study/avatar visible",
+    "file paths, contents and note text never enter the avatar bridge; activity log contains outcomes, not content"
+  ],
+  "status": "passed",
+  "stage": "launch",
+  "duration_seconds": 1.19
+}

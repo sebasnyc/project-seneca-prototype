@@ -1,0 +1,11 @@
+{
+  "version": "0.7.2",
+  "frozen": true,
+  "checks": [
+    "real Windows DPAPI protected profile outside install directory",
+    "no plaintext fixture key/chat/draft in saved bytes",
+    "no provider request, microphone or speech initialization"
+  ],
+  "status": "passed",
+  "phase": "seed"
+}

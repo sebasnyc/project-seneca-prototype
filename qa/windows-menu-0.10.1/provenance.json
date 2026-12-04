@@ -1,0 +1,37 @@
+{
+  "version": "0.10.1",
+  "binary_source_commit": "17c6ec8ba11ac5214bceb9b9973543b7e6d46054",
+  "windows_build_run": 44115055446,
+  "baseline_0_10_build_run": 44109299340,
+  "binary_artifact": {
+    "id": 14343496351,
+    "bytes": 377841433,
+    "sha256": "ef7e960c016ab93fce8b6b847aae05005bb15719e4ebc17dcc62b42393c571c1"
+  },
+  "qa_artifact": {
+    "id": 14343446386,
+    "sha256": "24e64d8c7c7bcffb52b420d2ccd0e8dcbddc4cd0da0bf468f8d8bf03fe45543f"
+  },
+  "publish_run": 44117145064,
+  "public_updater_probes": [
+    {
+      "run": 44117425820,
+      "client_version": "0.10.1",
+      "qa_artifact": 14343477386,
+      "sha256": "1931f0d103ba7d57d45eec9e43380924949f8c79ea87bce32c99419990db4936",
+      "report": "public-updater-0.json"
+    },
+    {
+      "run": 44117425687,
+      "client_version": "0.10.0",
+      "qa_artifact": 14344041822,
+      "sha256": "c2dca2287516a96d47b5d16e97fb129908a5416eedc69ab24777fa5376773704",
+      "report": "public-updater-1.json"
+    }
+  ],
+  "publish_status": "success",
+  "public_release": "https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.10.1",
+  "public_assets_match_verified_build": true,
+  "python_tests": 125,
+  "avatar_tests": 13
+}

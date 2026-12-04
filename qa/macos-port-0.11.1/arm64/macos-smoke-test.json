@@ -1,0 +1,30 @@
+{
+  "platform": "Darwin",
+  "python": "3.12.10",
+  "pyside": "6.8.3",
+  "qt": "6.8.3",
+  "checks": [
+    "avatar-only transparent window; all controls are in a separate hidden settings window",
+    "automatic expressions default on; native focus state quiets the avatar",
+    "thinking expression overrides focus without a manual pose choice",
+    "native Sit command reaches independently articulated legs",
+    "native Hop reaches airborne state with rigid links",
+    "pause freezes pose, blink, action time and joint metrics",
+    "explicit native sound opt-in activates local audio context",
+    "native mute cancels active/scheduled notes",
+    "native hide/show recovery preserves requested pause state",
+    "offscreen position recovers inside available work area",
+    "LABELED geometry fixture: projected seated contact follows move/resize through native bridge",
+    "LABELED geometry fixture: lost/minimized window detaches and returns home",
+    "teleport hides at midpoint, moves within work area and fully reappears",
+    "Settings opens separately and closes without hiding the avatar"
+  ],
+  "startup_paused": true,
+  "final_joint_error": {
+    "foot": 1.665695898455916e-16,
+    "link": 1.1102230246251565e-16
+  },
+  "status": "passed",
+  "stage": "teleport_fixture",
+  "duration_seconds": 12.7
+}

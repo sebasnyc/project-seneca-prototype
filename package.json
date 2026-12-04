@@ -1,0 +1,30 @@
+{
+  "name": "seneca-student-prototype",
+  "private": true,
+  "version": "0.16.1",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild websrc/desktop.js --bundle --format=iife --outfile=seneca_desktop/web/desktop.bundle.js && npm run build:notes",
+    "check": "node --check websrc/cyber_details.js && node --check websrc/desktop.js && node --check websrc/avatar.js && node --check websrc/illustration.js && node --check websrc/student_avatar.js && node --check websrc/expressions.js && node --check websrc/teleport.js && node --check websrc/render_policy.js && node --check websrc/notebook.js",
+    "test:avatar": "node --test tests/avatar.test.mjs",
+    "build:notes": "node websrc/build-notebook.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "@lezer/highlight": "1.2.5",
+    "@lezer/markdown": "1.8.3",
+    "katex": "0.19.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

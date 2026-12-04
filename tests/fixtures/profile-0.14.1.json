@@ -1,0 +1,334 @@
+{
+  "schema": 2,
+  "data": {
+    "last_version": "0.14.1",
+    "workspace": {
+      "subjects": [
+        {
+          "id": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "name": "Calculus 2",
+          "topics": [
+            {
+              "id": "1f479ac1cac243e4aa59fa6f6093fc29",
+              "name": "Series",
+              "done": [],
+              "confidence": 0
+            }
+          ]
+        },
+        {
+          "id": "530cb43656024553986a2c0ec3694da5",
+          "name": "World history",
+          "topics": []
+        },
+        {
+          "id": "67304920416545b8af5df255972f7d56",
+          "name": "Biology",
+          "topics": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": "cb457523a28b4226bfb1535162d933b8",
+          "name": "Practice set",
+          "due": "2026-11-20T12:00:00+00:00",
+          "minutes": 40,
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": null,
+          "done": false,
+          "remind": true,
+          "notified": false
+        },
+        {
+          "id": "05366b9b7a5d4213a7ec7846aac6f51a",
+          "name": "Read chapter",
+          "due": "2026-11-21T12:00:00+00:00",
+          "minutes": 40,
+          "subject": "530cb43656024553986a2c0ec3694da5",
+          "topic": null,
+          "done": false,
+          "remind": true,
+          "notified": false
+        }
+      ],
+      "documents": [],
+      "decks": [
+        {
+          "id": "53bcc046f3924b0387945e634e182757",
+          "name": "Series",
+          "kind": "flashcards",
+          "items": [
+            {
+              "front": "Question 1",
+              "back": "Answer 1"
+            },
+            {
+              "front": "Question 2",
+              "back": "Answer 2"
+            },
+            {
+              "front": "Question 3",
+              "back": "Answer 3"
+            },
+            {
+              "front": "Question 4",
+              "back": "Answer 4"
+            },
+            {
+              "front": "Question 5",
+              "back": "Answer 5"
+            }
+          ],
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": "1f479ac1cac243e4aa59fa6f6093fc29",
+          "key_reviewed": false,
+          "sources": []
+        }
+      ],
+      "attempts": [],
+      "earned": [],
+      "gamification": true,
+      "review_goal": 10,
+      "next_source": 1,
+      "brain_notes": [
+        {
+          "id": "d315f361ebdd4664bbfcd134c238ee3d",
+          "title": "Notes 1",
+          "body": "Student fixture note 1",
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.353928+00:00",
+          "updated_at": "2026-11-19T06:07:51.353928+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 1",
+            "body": "Student fixture note 1",
+            "when": "2026-11-19T06:07:51.353928+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "38259aba2f9b4ed7bce8e5930d9ffb47",
+          "title": "Notes 2",
+          "body": "Student fixture note 2",
+          "subject": "530cb43656024553986a2c0ec3694da5",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.353967+00:00",
+          "updated_at": "2026-11-19T06:07:51.353967+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 2",
+            "body": "Student fixture note 2",
+            "when": "2026-11-19T06:07:51.353967+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "732ce920dfc04f08a64ef4f45b6925d8",
+          "title": "Notes 3",
+          "body": "Student fixture note 3",
+          "subject": "67304920416545b8af5df255972f7d56",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.353981+00:00",
+          "updated_at": "2026-11-19T06:07:51.353981+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 3",
+            "body": "Student fixture note 3",
+            "when": "2026-11-19T06:07:51.353981+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "47068ca7e7704db999e934acde0de7ce",
+          "title": "Notes 4",
+          "body": "Student fixture note 4",
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.353991+00:00",
+          "updated_at": "2026-11-19T06:07:51.353991+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 4",
+            "body": "Student fixture note 4",
+            "when": "2026-11-19T06:07:51.353991+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "4ee3781b68934b06b866c2a631f10914",
+          "title": "Notes 5",
+          "body": "Student fixture note 5",
+          "subject": "530cb43656024553986a2c0ec3694da5",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354010+00:00",
+          "updated_at": "2026-11-19T06:07:51.354010+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 5",
+            "body": "Student fixture note 5",
+            "when": "2026-11-19T06:07:51.354010+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "78278455522741e5a72a09aa9d89649c",
+          "title": "Notes 6",
+          "body": "Student fixture note 6",
+          "subject": "67304920416545b8af5df255972f7d56",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354020+00:00",
+          "updated_at": "2026-11-19T06:07:51.354020+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 6",
+            "body": "Student fixture note 6",
+            "when": "2026-11-19T06:07:51.354020+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "e053d68d67be45a38910e0454e5c5adf",
+          "title": "Notes 7",
+          "body": "Student fixture note 7",
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354029+00:00",
+          "updated_at": "2026-11-19T06:07:51.354029+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 7",
+            "body": "Student fixture note 7",
+            "when": "2026-11-19T06:07:51.354029+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "78c90d5f23b44cbe8bdbeff0e3d39f65",
+          "title": "Notes 8",
+          "body": "Student fixture note 8",
+          "subject": "530cb43656024553986a2c0ec3694da5",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354040+00:00",
+          "updated_at": "2026-11-19T06:07:51.354040+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 8",
+            "body": "Student fixture note 8",
+            "when": "2026-11-19T06:07:51.354040+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "8971441f15264679935d8d3a954fe6ce",
+          "title": "Notes 9",
+          "body": "Student fixture note 9",
+          "subject": "67304920416545b8af5df255972f7d56",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354060+00:00",
+          "updated_at": "2026-11-19T06:07:51.354060+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 9",
+            "body": "Student fixture note 9",
+            "when": "2026-11-19T06:07:51.354060+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        },
+        {
+          "id": "044d5247c3c74816aeb1a95172ba7025",
+          "title": "Notes 10",
+          "body": "Student fixture note 10",
+          "subject": "52c0c46d55f243fd8272eb7fad3c4c31",
+          "topic": null,
+          "tags": [],
+          "source_ids": [],
+          "created_at": "2026-11-19T06:07:51.354174+00:00",
+          "updated_at": "2026-11-19T06:07:51.354174+00:00",
+          "origin": "student",
+          "original": {
+            "title": "Notes 10",
+            "body": "Student fixture note 10",
+            "when": "2026-11-19T06:07:51.354174+00:00"
+          },
+          "revisions": [],
+          "interpretations": []
+        }
+      ]
+    },
+    "chat_library": {
+      "active": "1eb34cb00f144c8aaf8650f0d71e95ae",
+      "records": [
+        {
+          "id": "1eb34cb00f144c8aaf8650f0d71e95ae",
+          "title": "My first conversation",
+          "updated": "2026-11-19T06:07:51.354317+00:00",
+          "state": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Explain series"
+              },
+              {
+                "role": "assistant",
+                "content": "Fixture answer"
+              }
+            ],
+            "entries": [
+              [
+                "YOU",
+                "Explain series"
+              ],
+              [
+                "SENECA",
+                "Fixture answer"
+              ]
+            ],
+            "draft": "Unsent draft",
+            "subject_id": "52c0c46d55f243fd8272eb7fad3c4c31",
+            "topic_id": "1f479ac1cac243e4aa59fa6f6093fc29"
+          }
+        }
+      ]
+    },
+    "companion": {
+      "position": [
+        120,
+        155
+      ],
+      "attention": true
+    },
+    "connection": {
+      "provider": null,
+      "enabled": false
+    },
+    "onboarding_complete": true
+  }
+}

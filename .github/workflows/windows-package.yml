@@ -1,0 +1,201 @@
+name: Seneca desktop packages
+
+on:
+  push:
+    branches: ['build/**']
+  workflow_dispatch:
+    inputs:
+      telemetry_url:
+        description: Optional HTTPS URL for opt-in usage totals
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            platform: windows
+            arch: x64
+            bundle: Seneca-Windows-x64
+          - runner: macos-15
+            platform: macos
+            arch: arm64
+            bundle: Seneca-macOS-arm64
+          - runner: macos-15-intel
+            platform: macos
+            arch: x86_64
+            bundle: Seneca-macOS-x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      SENECA_ARCH: ${{ matrix.arch }}
+      SENECA_TELEMETRY_URL: ${{ inputs.telemetry_url || vars.SENECA_TELEMETRY_URL }}
+      SENECA_SUPABASE_URL: ${{ vars.SENECA_SUPABASE_URL }}
+      SENECA_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SENECA_SUPABASE_PUBLISHABLE_KEY }}
+      SENECA_OAUTH_CLIENT_ID: ${{ vars.SENECA_OAUTH_CLIENT_ID }}
+      SENECA_SITE_URL: ${{ vars.SENECA_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Use the pinned optional dependencies for Intel Mac
+        if: matrix.arch == 'x86_64'
+        shell: bash
+        run: |
+          echo 'OPENSSL_STATIC=1' >> "$GITHUB_ENV"
+          echo "OPENSSL_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+      - name: Create a disposable Mac test keychain
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_tmp=$(mktemp -d /private/tmp/seneca-beta-ci-XXXXXX)
+          echo "TMPDIR=$qa_tmp/" >> "$GITHUB_ENV"
+          security default-keychain -d user > "$RUNNER_TEMP/seneca-old-keychain.txt"
+          security list-keychains -d user > "$RUNNER_TEMP/seneca-old-keychains.txt"
+          qa_password=$(openssl rand -hex 24)
+          echo "::add-mask::$qa_password"
+          qa_keychain="$RUNNER_TEMP/Seneca-QA.keychain-db"
+          security create-keychain -p "$qa_password" "$qa_keychain"
+          security set-keychain-settings -lut 21600 "$qa_keychain"
+          security unlock-keychain -p "$qa_password" "$qa_keychain"
+          security list-keychains -d user -s "$qa_keychain"
+          security default-keychain -d user -s "$qa_keychain"
+          python -c "import os,platform; assert platform.machine()==os.environ['SENECA_ARCH']"
+      - name: Source and renderer checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-build.txt
+          python -m seneca_desktop --verify-package
+          python -m unittest discover -s tests -q
+          npm ci
+          npm run check
+          npm run test:avatar
+          npm run build
+          git diff --exit-code -- seneca_desktop/web/desktop.bundle.js seneca_desktop/web/notebook/ THIRD_PARTY_LICENSES/Notebook-Web-LICENSES.txt
+      - name: Build standalone release
+        shell: bash
+        run: python -m PyInstaller --noconfirm --clean Seneca.spec
+      - name: Verify and archive Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Copy-Item LICENSE.md,NOTICE.txt dist/Seneca/
+          Copy-Item -Recurse THIRD_PARTY_LICENSES dist/Seneca/THIRD_PARTY_LICENSES
+          python -m tools.portable_readme windows dist/Seneca/README.txt
+          if ($LASTEXITCODE -ne 0) { throw "Could not write download guide." }
+          python tools/collect_dependency_notices.py dist/Seneca/THIRD_PARTY_LICENSES/python
+          if ($LASTEXITCODE -ne 0) { throw "Could not collect dependency notices." }
+          python -m tools.verify_frozen_beta dist/Seneca/Seneca.exe qa/beta/windows-release.json
+          if ($LASTEXITCODE -ne 0) { throw "Release verification failed." }
+          $compiler = "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe"
+          if (-not (Test-Path $compiler)) { choco install innosetup --version=6.4.3 --yes --no-progress }
+          if (-not (Test-Path $compiler)) { throw "Inno Setup not available." }
+          $version = python -c "from seneca_desktop import __version__; print(__version__)"
+          & $compiler "/DAppVersion=$version" installer/Seneca.iss
+          if ($LASTEXITCODE -ne 0) { throw "Could not compile installer." }
+          $installer = Get-ChildItem installer/output/*-Setup.exe | Select-Object -First 1
+          Compress-Archive -Path dist/Seneca -CompressionLevel Optimal -DestinationPath "dist/Seneca-$version-Windows-x64-Portable.zip"
+          $compact = "Seneca-$version-Windows-x64-Portable.7z"
+          $sevenZip = "${env:ProgramFiles}\7-Zip\7z.exe"
+          if (-not (Test-Path $sevenZip)) { throw "7-Zip is required for the compact portable download." }
+          Push-Location dist
+          try {
+            & $sevenZip a -t7z -mx=9 -mmt=2 $compact Seneca
+            if ($LASTEXITCODE -ne 0) { throw "Could not compress the portable build." }
+            & $sevenZip t $compact
+            if ($LASTEXITCODE -ne 0) { throw "Compact portable archive failed its integrity test." }
+          } finally { Pop-Location }
+          $files = @(Get-ChildItem dist/*-Portable.zip,dist/*-Portable.7z) + @($installer)
+          $files | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS.txt
+          @{
+            version = $version
+            commit = "${{ github.sha }}"
+            platform = "Windows Server 2022 x64 build runner"
+            signed = $false
+            portable_bytes = (Get-ChildItem dist/*-Portable.zip | Select-Object -First 1).Length
+            compact_portable_bytes = (Get-Item "dist/$compact").Length
+            windows11_human_acceptance = "pending"
+            provider_hardware_acceptance = "pending"
+          } | ConvertTo-Json | Set-Content dist/build-info.json
+      - name: Verify and archive macOS
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/collect_dependency_notices.py dist/Seneca.app/Contents/Resources/THIRD_PARTY_LICENSES/python
+          python -m tools.audit_macos_runtime dist/Seneca.app
+          codesign --force --deep --sign - dist/Seneca.app
+          codesign --verify --deep --strict dist/Seneca.app
+          python -m tools.verify_frozen_beta dist/Seneca.app/Contents/MacOS/Seneca qa/beta/mac-release.json
+          python -m tools.package_macos
+      - name: Upload Windows package
+        if: matrix.platform == 'windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bundle }}
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            dist/*-Portable.zip
+            dist/*-Portable.7z
+            dist/SHA256SUMS.txt
+            dist/build-info.json
+            installer/output/*-Setup.exe
+      - name: Upload Mac package
+        if: matrix.platform == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bundle }}
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+          path: dist/Seneca-*-macOS-*.zip
+      - name: Exercise the native source entry point with disposable fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa/beta
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            export QT_QPA_PLATFORM=offscreen
+          fi
+          run_smoke() {
+            python -m seneca_desktop.dev_main --software-rendering "$@"
+          }
+          export SENECA_QA_PROFILE_DIR
+          SENECA_QA_PROFILE_DIR=$(python -c "import tempfile; print(tempfile.mkdtemp(prefix='SenecaProfileQA-'))")
+          for phase in seed verify; do
+            SENECA_QA_PROFILE_PHASE="$phase" run_smoke --profile-smoke "qa/beta/profile-$phase.json"
+          done
+          for suite in package-smoke student-smoke workspace-smoke school-smoke support-smoke voice-smoke tools-smoke health-smoke smoke-test; do
+            run_smoke --"$suite" "qa/beta/$suite.json"
+          done
+      - name: Test Windows install, replacement and uninstall
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem installer/output/*-Setup.exe | Select-Object -First 1
+          ./tools/beta_installer.ps1 -Installer $installer.FullName
+      - name: Upload native QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bundle }}-QA
+          retention-days: 14
+          path: qa/beta/
