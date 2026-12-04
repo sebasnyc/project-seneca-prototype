@@ -1,0 +1,109 @@
+{
+  "campus_id": "bmcc",
+  "name": "Borough of Manhattan Community College (BMCC)",
+  "short_name": "BMCC",
+  "system": "CUNY",
+  "events": {
+    "feed_type": "web_and_ics",
+    "calendar_web_url": "https://cuny.edu",
+    "static_highlights": [
+      {
+        "title": "Academic Coaching & Finals Prep Workshops",
+        "date": "Ongoing (Check BMCC Events Calendar)",
+        "time": "Varies",
+        "location": "199 Chambers St, Room S-510 (Learning Resource Center)",
+        "category": "Academic"
+      }
+    ]
+  },
+  "mental_health": {
+    "center_name": "BMCC Counseling Center",
+    "building": "Main Building (199 Chambers Street)",
+    "room": "Room S-343",
+    "phone": "(212) 220-8140",
+    "email": "counselingcenter@bmcc.cuny.edu",
+    "hours": "Mon, Tue, Thu: 9:00 AM – 6:00 PM | Wed, Fri: 9:00 AM – 5:00 PM",
+    "walk_in_notes": "Free, confidential counseling for BMCC students. Walk-in and scheduled visits available; email is not monitored continuously for emergencies.",
+    "website": "https://www.bmcc.cuny.edu/student-affairs/counseling/"
+  },
+  "locations": [
+    {
+      "id": "library",
+      "name": "A. Philip Randolph Memorial Library",
+      "category": "Study & Tech",
+      "building": "Main Building (199 Chambers Street)",
+      "floor_room": "Room S-410 (4th Floor South)",
+      "hours": "Mon–Tue: 8:00 AM – 7:45 PM | Wed: 8:00 AM – 9:45 PM | Thu: 9:00 AM – 9:45 PM | Fri: 9:00 AM – 7:45 PM | Sat: 10:00 AM – 5:45 PM | Sun: 12:00 PM – 4:45 PM",
+      "notes": "Valid BMCC ID required. Offers textbook reserves, research help, laptops, and calculators.",
+      "map_url": "https://google.com"
+    },
+    {
+      "id": "fiterman_study",
+      "name": "Fiterman Hall Study Rooms & Computer Lab",
+      "category": "Study & Tech",
+      "building": "Fiterman Hall (245 Greenwich Street)",
+      "floor_room": "Room F-511 (5th Floor)",
+      "hours": "Study Rooms: Mon–Fri 7:30 AM – 9:00 PM, Sat–Sun 7:30 AM – 5:00 PM",
+      "notes": "Group study rooms can be reserved online via the BMCC Library portal.",
+      "map_url": "https://google.com"
+    },
+    {
+      "id": "gym_pool",
+      "name": "BMCC Fitness Center, Gymnasium & Swimming Pool",
+      "category": "Wellness & Recreation",
+      "building": "Main Building (199 Chambers Street)",
+      "floor_room": "Athletics & Recreation Complex (Phone: (212) 220-8260)",
+      "hours": "Varies by semester recreation schedule (check BMCC Athletics before visiting)",
+      "notes": "Open to current BMCC students with valid ID. Bring your own lock for lockers; bathing cap required for pool.",
+      "map_url": "https://google.com"
+    },
+    {
+      "id": "cafeteria_labs",
+      "name": "Student Cafeteria & Walk-In Computer Labs",
+      "category": "Campus Life & Tech",
+      "building": "Main Building (199 Chambers Street)",
+      "floor_room": "2nd Floor Cafeteria (West Side) & Room S-115B",
+      "hours": "Building open Mon–Fri: 6:30 AM – 11:00 PM, Sat–Sun: 6:30 AM – 8:30 PM",
+      "notes": "Open-access workstations available on the west side of the 2nd-floor cafeteria and in S-115B.",
+      "map_url": "https://google.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "lrc_tutoring",
+      "name": "Learning Resource Center (LRC) & Peer Tutoring",
+      "category": "Academic Support",
+      "location": "199 Chambers St, Room S-510 (Math Lab: S-535 | ESL Lab: S-510J)",
+      "hours": "In-Person: Mon–Thu 10:00 AM – 6:00 PM, Fri–Sat 10:00 AM – 5:00 PM (Remote tutoring until 9:00 PM Mon–Thu)",
+      "description": "Free tutoring for math, writing, reading, ESL, and nursing, plus academic coaching. Phone: (212) 220-1383.",
+      "url": "https://www.bmcc.cuny.edu/students/lrc/"
+    },
+    {
+      "id": "it_helpdesk",
+      "name": "Student IT Service Desk",
+      "category": "Technology",
+      "location": "199 Chambers St, Room S-141",
+      "hours": "Mon–Fri: Regular business hours",
+      "description": "Help with CUNYfirst, BMCC student email, Wi-Fi setup, and campus computer access.",
+      "url": "https://cuny.edu"
+    },
+    {
+      "id": "accessibility",
+      "name": "Office of Accessibility",
+      "category": "Student Support",
+      "location": "199 Chambers St, Room N-360",
+      "hours": "Mon–Fri: 9:00 AM – 5:00 PM",
+      "description": "Academic accommodations, assistive technology, and support services. Phone: (212) 220-8180.",
+      "url": "https://cuny.edu"
+    },
+    {
+      "id": "panther_pantry",
+      "name": "Advocacy & Resource Center (Panther Pantry)",
+      "category": "Basic Needs & Financial",
+      "location": "199 Chambers St, Room S-230",
+      "hours": "Mon–Fri: 9:00 AM – 5:00 PM",
+      "description": "Free food pantry, emergency financial assistance, MetroCard/OMNY support, and benefits screening.",
+      "url": "https://cuny.edu"
+    }
+  ]
+}
