@@ -2,7 +2,7 @@ name: Android package
 
 on:
   push:
-    branches: [android-apk]
+    branches: [main, android-apk]
     paths: [mobile/**, packages/**, .github/workflows/android-package.yml]
   workflow_dispatch:
 
