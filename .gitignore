@@ -26,3 +26,9 @@ supabase/.temp/
 supabase/.branches/
 
 /Seneca-Student-Prototype-*-Source.zip
+
+# Mobile app and shared TS core
+!packages/core/
+mobile/android/
+mobile/ios/
+mobile/src/lib/katexCss.gen.ts
