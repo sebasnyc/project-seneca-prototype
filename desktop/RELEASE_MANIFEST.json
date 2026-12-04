@@ -1,0 +1,3711 @@
+{
+  "schema": 1,
+  "version": "0.16.1",
+  "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
+  "files": {
+    ".env.example": {
+      "bytes": 176,
+      "sha256": "9628cb679467e7e497121f9e087266c2c137bb0ef06316df1dcf1478f15779be"
+    },
+    ".gitattributes": {
+      "bytes": 191,
+      "sha256": "0e7c34c59f390c19eac1c66d43aaac2d1efaa6d05d36afb50e186910b0ad3020"
+    },
+    "LICENSE.md": {
+      "bytes": 4975,
+      "sha256": "9e6d505c4833bf521f6c54ad70e28b629473b7f35a87de66bc1253febd9a1b38"
+    },
+    "NOTICE.txt": {
+      "bytes": 411,
+      "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
+    },
+    "Seneca.spec": {
+      "bytes": 5151,
+      "sha256": "84bd16f4a0d713172ebbdbf7ce7772440dd7481f331371ae6fda742b45bc8bef"
+    },
+    "THIRD_PARTY_LICENSES/AtkinsonHyperlegibleNext-OFL.txt": {
+      "bytes": 4430,
+      "sha256": "09636801ed3e868736cc359bb1c819c5ef76529cbb41473cb1f602ef166dad0a"
+    },
+    "THIRD_PARTY_LICENSES/DejaVu-LICENSE.txt": {
+      "bytes": 4816,
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    "THIRD_PARTY_LICENSES/JSON-Canvas-FORMAT-NOTICE.txt": {
+      "bytes": 1385,
+      "sha256": "cd52315996f3f908129b63ea6952b59ae766a38cc68a480957363beed4eb23ad"
+    },
+    "THIRD_PARTY_LICENSES/JetBrainsMono-OFL.txt": {
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    "THIRD_PARTY_LICENSES/KaTeX-Fonts-OFL.txt": {
+      "bytes": 4593,
+      "sha256": "1e2d793d882b74ab04e1d055909b7918f6dffc2190bd0af70e5ba051bf02faa7"
+    },
+    "THIRD_PARTY_LICENSES/Matplotlib-LICENSE.txt": {
+      "bytes": 4830,
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "THIRD_PARTY_LICENSES/Minecraft-PROVENANCE.txt": {
+      "bytes": 368,
+      "sha256": "a4b4f38c927af4d5697f4e9e3dc2aa395d955df1658e9aa15c8fdf0e3f34fed8"
+    },
+    "THIRD_PARTY_LICENSES/Mistune-LICENSE.txt": {
+      "bytes": 1475,
+      "sha256": "539013fd8e19f744f8bf0e27a532bbff54cd689ecef7a800f56ae5dc824be870"
+    },
+    "THIRD_PARTY_LICENSES/Notebook-Web-LICENSES.txt": {
+      "bytes": 27296,
+      "sha256": "d460806e64aadff78706d1b907ed34b5fa116e6b9ed5d71f3c89a5c4a46b1cf7"
+    },
+    "THIRD_PARTY_LICENSES/Oxanium-OFL.txt": {
+      "bytes": 4384,
+      "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
+    },
+    "THIRD_PARTY_LICENSES/Roguepunk-PROVENANCE.txt": {
+      "bytes": 348,
+      "sha256": "2da74673edd2d6705c5265201a488f3b88f60b52cd982007fc646db94da10e22"
+    },
+    "THIRD_PARTY_LICENSES/STIX-LICENSE.txt": {
+      "bytes": 5476,
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    "THIRD_PARTY_LICENSES/cffi-LICENSE": {
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE": {
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE.APACHE": {
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE.BSD": {
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+    },
+    "THIRD_PARTY_LICENSES/defusedxml-LICENSE.txt": {
+      "bytes": 2409,
+      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8"
+    },
+    "THIRD_PARTY_LICENSES/pycparser-LICENSE": {
+      "bytes": 1543,
+      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+    },
+    "THIRD_PARTY_LICENSES/pylatexenc-LICENSE.txt": {
+      "bytes": 1086,
+      "sha256": "90b6f8fc23cb0328a9678562627fb2ebc5f9c871712fad698d781869eb02862c"
+    },
+    "THIRD_PARTY_LICENSES/pypdf-LICENSE.txt": {
+      "bytes": 1605,
+      "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
+    },
+    "THIRD_PARTY_LICENSES/three.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "THIRD_PARTY_LICENSES/tzdata-LICENSE": {
+      "bytes": 625,
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+    },
+    "THIRD_PARTY_LICENSES/tzdata-LICENSE_APACHE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "docs/README.md": {
+      "bytes": 520,
+      "sha256": "596d8a430a103d8a387ca30a61211cebac4d5a077c8580b08c00ef503a770d3e"
+    },
+    "docs/architecture/ARCHITECTURE.md": {
+      "bytes": 42893,
+      "sha256": "5e7e0e6a1ffcc66e3c0ffb964c9b8394d6476ecacc0fbd682d23ccf43919e204"
+    },
+    "docs/architecture/PROTOTYPE_SCOPE.md": {
+      "bytes": 9816,
+      "sha256": "2c8ef1b68e9b6a12c138738bcff5b47de12d8b3a9d545999d5ced34f73fd4db0"
+    },
+    "docs/architecture/TOOLS_POLICY.md": {
+      "bytes": 3155,
+      "sha256": "d3ed19d22f5d10c7006c100088d1226ea63a8463fb45849989ee48a99783409d"
+    },
+    "docs/beta/a/after/100/calendar.jpg": {
+      "bytes": 76746,
+      "sha256": "5e60bc98c30ab4931c8c097631d854c11571643564f4db4b8cb770a860133c8f"
+    },
+    "docs/beta/a/after/100/chat.jpg": {
+      "bytes": 65778,
+      "sha256": "40a87f6b6ab4987bfb16eecab440eeb56255268ec19396e302fff178ed227a62"
+    },
+    "docs/beta/a/after/100/classes.jpg": {
+      "bytes": 64786,
+      "sha256": "dd9b1703933b480408db9cf8d9ea7afe98869bfd108bdcfd5a19365a6ba0b603"
+    },
+    "docs/beta/a/after/100/companion-menu.jpg": {
+      "bytes": 17107,
+      "sha256": "76afe2d30ea2d67e30cf2afe53c0b3327e7f9a142e05789c598c29306f0016aa"
+    },
+    "docs/beta/a/after/100/onboarding.jpg": {
+      "bytes": 48278,
+      "sha256": "d2a0de1c86f0c593038684dca49fa0ce5af7ad9bfb7b939d26606c99b57d5c69"
+    },
+    "docs/beta/a/after/100/settings.jpg": {
+      "bytes": 35589,
+      "sha256": "27e9c65607c34953e5fbd1c79ff15d5cbe51e276ae164fd7c641a1d4c549d4e0"
+    },
+    "docs/beta/a/after/100/today-empty.jpg": {
+      "bytes": 69305,
+      "sha256": "c54a498bcb502a3fed3064e1e94858c97cfa1fedcb38730b62806a79c91b5c42"
+    },
+    "docs/beta/a/after/100/today.jpg": {
+      "bytes": 71838,
+      "sha256": "9463d2db578ed76aee61d125ef71555fd0b6b6e53cfd27ec077c7e35f2df593e"
+    },
+    "docs/beta/a/after/150/calendar.jpg": {
+      "bytes": 137847,
+      "sha256": "07277a1a46c54f2821407dfcede7e5ada3c3d09d452a20ec87f62f548e9bcad1"
+    },
+    "docs/beta/a/after/150/chat.jpg": {
+      "bytes": 110127,
+      "sha256": "5d826a33da0b5b4cd76e3fbd0cccbf8b9fe0da851e9fb83adb535970ffb0185c"
+    },
+    "docs/beta/a/after/150/classes.jpg": {
+      "bytes": 123811,
+      "sha256": "928f2a8d6687651eff25dc8e30348aa8f25214df6bf8d86b957ddae97caf8765"
+    },
+    "docs/beta/a/after/150/companion-menu.jpg": {
+      "bytes": 28090,
+      "sha256": "a4e9b0021daf583ccdf5eaef708f8a98bb82645ca290037e4ef6e019d3e99bd5"
+    },
+    "docs/beta/a/after/150/onboarding.jpg": {
+      "bytes": 85622,
+      "sha256": "bc5f08f84f86fe85619b51f871f1811c40d88a878a291998a862dbf646314b74"
+    },
+    "docs/beta/a/after/150/settings.jpg": {
+      "bytes": 60505,
+      "sha256": "19a4884c04922b7c96d77de4072e255d99b72f997a83ee3ebf41d5d066f7117b"
+    },
+    "docs/beta/a/after/150/today-empty.jpg": {
+      "bytes": 122191,
+      "sha256": "45eef549ca6e8f5b5dbf632b0573638e5505e28ef1ffa39a492f98377505c063"
+    },
+    "docs/beta/a/after/150/today.jpg": {
+      "bytes": 119647,
+      "sha256": "95f1e7a5fc0d2923c047030d56790ccde1c8518ba67c1e51040683ce9cbc51eb"
+    },
+    "docs/beta/a/before/100/calendar.jpg": {
+      "bytes": 75436,
+      "sha256": "b6858b2a46f3c417bb34b42447cabb079383ec0be91993ac6cfbe18146fbed15"
+    },
+    "docs/beta/a/before/100/chat.jpg": {
+      "bytes": 65778,
+      "sha256": "40a87f6b6ab4987bfb16eecab440eeb56255268ec19396e302fff178ed227a62"
+    },
+    "docs/beta/a/before/100/classes.jpg": {
+      "bytes": 69087,
+      "sha256": "b28a7ab3b608ce359228d35685cdcdf26e2b5c8a5837f77a7c38859dd01708e3"
+    },
+    "docs/beta/a/before/100/companion-menu.jpg": {
+      "bytes": 17107,
+      "sha256": "76afe2d30ea2d67e30cf2afe53c0b3327e7f9a142e05789c598c29306f0016aa"
+    },
+    "docs/beta/a/before/100/onboarding.jpg": {
+      "bytes": 49929,
+      "sha256": "ddcdd25ff8df6a840c6a21da1bb6d656062f386b6772a9bc0ed9b390bf12b68d"
+    },
+    "docs/beta/a/before/100/settings.jpg": {
+      "bytes": 32798,
+      "sha256": "1f920881cb5e3004196e0b99f2c72ff4e3f17f7feac4a227aeed48db9e7d87c3"
+    },
+    "docs/beta/a/before/100/today-empty.jpg": {
+      "bytes": 71029,
+      "sha256": "d955460f999564f8bd185982b4989654cbb51046ae85b0b6400f5b1aa48a6280"
+    },
+    "docs/beta/a/before/100/today.jpg": {
+      "bytes": 71829,
+      "sha256": "9d012ec9410362a301e0311a39f782729385f2c3f32dde81ee56b21d4e426e64"
+    },
+    "docs/beta/a/before/150/calendar.jpg": {
+      "bytes": 133194,
+      "sha256": "287ceaf4febe57af2ad2a33e03bef7f45afc9dc236af7764773f231e23270187"
+    },
+    "docs/beta/a/before/150/chat.jpg": {
+      "bytes": 111062,
+      "sha256": "b5480e02a4b582b9d89c126a4f11d2547d986eac4371223c49757d54ebb6f791"
+    },
+    "docs/beta/a/before/150/classes.jpg": {
+      "bytes": 125100,
+      "sha256": "9cc7829527958b9fb3ec3e5dcc2aeab34a67ef1fe6162581376d04e55dcd37b8"
+    },
+    "docs/beta/a/before/150/companion-menu.jpg": {
+      "bytes": 28090,
+      "sha256": "a4e9b0021daf583ccdf5eaef708f8a98bb82645ca290037e4ef6e019d3e99bd5"
+    },
+    "docs/beta/a/before/150/onboarding.jpg": {
+      "bytes": 95139,
+      "sha256": "fafb3c6793e62cf1627e0e81e434b7000a13c224da6c7435a57420fa0e16f2aa"
+    },
+    "docs/beta/a/before/150/settings.jpg": {
+      "bytes": 56927,
+      "sha256": "56011cf48126130ea9799a1e9e2e87a7643a988fde89466b36afe6631915f1e9"
+    },
+    "docs/beta/a/before/150/today-empty.jpg": {
+      "bytes": 118693,
+      "sha256": "518b42febdce209cd0ff9f92f00ae9df13b980a2a3bcfdc1e2fcee2f44e5d632"
+    },
+    "docs/beta/a/before/150/today.jpg": {
+      "bytes": 119355,
+      "sha256": "240d961ae67cc5defece36298fe513abbad1a39ea40799d62cacd739d1786ccb"
+    },
+    "docs/beta/b/after/100/calendar.jpg": {
+      "bytes": 77197,
+      "sha256": "92d72b9d9d8a8f0bf6048c21e6ab4ee5a0074b0f63da1faa29f1a8ca53682bb0"
+    },
+    "docs/beta/b/after/100/chat.jpg": {
+      "bytes": 54041,
+      "sha256": "ea34528fa049005f8c6df344b7401767619f194d1f720719adbe7d5e033087a5"
+    },
+    "docs/beta/b/after/100/classes.jpg": {
+      "bytes": 66122,
+      "sha256": "a6934437fdfd00f25a5a49cc0b30c52cab4f90d9543dba3dd28ac65ebad10f69"
+    },
+    "docs/beta/b/after/100/settings.jpg": {
+      "bytes": 25634,
+      "sha256": "5d2e971b53583b087e1a29aec3d735c3ec29359f91f0283104b5560104d6308b"
+    },
+    "docs/beta/b/after/100/today-empty.jpg": {
+      "bytes": 49428,
+      "sha256": "69d6305db8a58b6f58c825d0d699069aa4762f0b0e7dcfc87764339fcc1eaf5d"
+    },
+    "docs/beta/b/after/100/today.jpg": {
+      "bytes": 53323,
+      "sha256": "e0340b79b8d7b391414333ff97dc44868b7077c94c1f659eb62748e51bc6f5ce"
+    },
+    "docs/beta/b/after/150/calendar.jpg": {
+      "bytes": 128914,
+      "sha256": "3e6f39a2a17cbfdba07a17712a016058d5c46c62a9aba709dd79c3e2ce57ebeb"
+    },
+    "docs/beta/b/after/150/chat.jpg": {
+      "bytes": 93158,
+      "sha256": "c2e554a5deae65848738a9e3b9209609e119710ebe85a82be2acba3a9749e7d7"
+    },
+    "docs/beta/b/after/150/classes.jpg": {
+      "bytes": 112164,
+      "sha256": "1f2779ffc35375b621b576721fa60e7142ec59e14b41345604067366248d4019"
+    },
+    "docs/beta/b/after/150/settings.jpg": {
+      "bytes": 46301,
+      "sha256": "8de8707951dadd6b819dd4ea344dbd8f50ba2665312ee8b30df6ee94db79f968"
+    },
+    "docs/beta/b/after/150/today-empty.jpg": {
+      "bytes": 88311,
+      "sha256": "ea31cb44f0287c65bb237e224c79b219c75b2961ae6efa49de3576a5f8b7c957"
+    },
+    "docs/beta/b/after/150/today.jpg": {
+      "bytes": 96217,
+      "sha256": "4c0797ae6fd0bfd9e6ef38b30efeb68aad9c18e65c9bc688afecd4ee55dbbc4d"
+    },
+    "docs/beta/b/before/100/calendar.jpg": {
+      "bytes": 76746,
+      "sha256": "5e60bc98c30ab4931c8c097631d854c11571643564f4db4b8cb770a860133c8f"
+    },
+    "docs/beta/b/before/100/chat.jpg": {
+      "bytes": 65778,
+      "sha256": "40a87f6b6ab4987bfb16eecab440eeb56255268ec19396e302fff178ed227a62"
+    },
+    "docs/beta/b/before/100/classes.jpg": {
+      "bytes": 64786,
+      "sha256": "dd9b1703933b480408db9cf8d9ea7afe98869bfd108bdcfd5a19365a6ba0b603"
+    },
+    "docs/beta/b/before/100/settings.jpg": {
+      "bytes": 35589,
+      "sha256": "27e9c65607c34953e5fbd1c79ff15d5cbe51e276ae164fd7c641a1d4c549d4e0"
+    },
+    "docs/beta/b/before/100/today-empty.jpg": {
+      "bytes": 69305,
+      "sha256": "c54a498bcb502a3fed3064e1e94858c97cfa1fedcb38730b62806a79c91b5c42"
+    },
+    "docs/beta/b/before/100/today.jpg": {
+      "bytes": 71838,
+      "sha256": "9463d2db578ed76aee61d125ef71555fd0b6b6e53cfd27ec077c7e35f2df593e"
+    },
+    "docs/beta/b/before/150/calendar.jpg": {
+      "bytes": 134845,
+      "sha256": "57c1f23c92aaebeb255942c2aaaab579f7b744abcaa2b75d9e248f7a348dcbce"
+    },
+    "docs/beta/b/before/150/chat.jpg": {
+      "bytes": 111062,
+      "sha256": "b5480e02a4b582b9d89c126a4f11d2547d986eac4371223c49757d54ebb6f791"
+    },
+    "docs/beta/b/before/150/classes.jpg": {
+      "bytes": 115244,
+      "sha256": "fb8a9c3c4d37a393541772b4e86577bdd6a629ea9cf7c8be1ef04a90d7de0d7b"
+    },
+    "docs/beta/b/before/150/settings.jpg": {
+      "bytes": 60505,
+      "sha256": "19a4884c04922b7c96d77de4072e255d99b72f997a83ee3ebf41d5d066f7117b"
+    },
+    "docs/beta/b/before/150/today-empty.jpg": {
+      "bytes": 122455,
+      "sha256": "3d7a157361d4761126b474ec1813452043b12d0155d269d674bcd6a13455f02e"
+    },
+    "docs/beta/b/before/150/today.jpg": {
+      "bytes": 119647,
+      "sha256": "95f1e7a5fc0d2923c047030d56790ccde1c8518ba67c1e51040683ce9cbc51eb"
+    },
+    "docs/beta/c/after/100/bubble.jpg": {
+      "bytes": 9148,
+      "sha256": "b4fcaab651fec0a65ac3f3ac1de62237d1d5626492577fc3654d31863f6e2c34"
+    },
+    "docs/beta/c/after/100/companion-menu.jpg": {
+      "bytes": 5437,
+      "sha256": "ca8b57abb34d09f2eb4068640d5205c1413f30e9c4d474c34f642112f8f54fc9"
+    },
+    "docs/beta/c/after/100/settings.jpg": {
+      "bytes": 25634,
+      "sha256": "5d2e971b53583b087e1a29aec3d735c3ec29359f91f0283104b5560104d6308b"
+    },
+    "docs/beta/c/after/100/today.jpg": {
+      "bytes": 53323,
+      "sha256": "e0340b79b8d7b391414333ff97dc44868b7077c94c1f659eb62748e51bc6f5ce"
+    },
+    "docs/beta/c/after/150/bubble.jpg": {
+      "bytes": 15608,
+      "sha256": "dc78544edbaae74897f392359215e9176f23b6263108b4ce01b1de6a241f61bd"
+    },
+    "docs/beta/c/after/150/companion-menu.jpg": {
+      "bytes": 8259,
+      "sha256": "de5325444e73d17572e1b212da4fec4b372a68d41005736bd5458c50f3f098ff"
+    },
+    "docs/beta/c/after/150/settings.jpg": {
+      "bytes": 46301,
+      "sha256": "8de8707951dadd6b819dd4ea344dbd8f50ba2665312ee8b30df6ee94db79f968"
+    },
+    "docs/beta/c/after/150/today.jpg": {
+      "bytes": 96564,
+      "sha256": "ab47f84ca63ea292287407618a08ff4390ba686d10240d2bd71b65a0d12663ff"
+    },
+    "docs/beta/c/before/100/bubble.jpg": {
+      "bytes": 15157,
+      "sha256": "e39e788c578180504c3f3fa2a0aae511d763b0822968e9d79e9fcb43a970c986"
+    },
+    "docs/beta/c/before/100/companion-menu.jpg": {
+      "bytes": 17107,
+      "sha256": "76afe2d30ea2d67e30cf2afe53c0b3327e7f9a142e05789c598c29306f0016aa"
+    },
+    "docs/beta/c/before/100/settings.jpg": {
+      "bytes": 25634,
+      "sha256": "5d2e971b53583b087e1a29aec3d735c3ec29359f91f0283104b5560104d6308b"
+    },
+    "docs/beta/c/before/100/today.jpg": {
+      "bytes": 53323,
+      "sha256": "e0340b79b8d7b391414333ff97dc44868b7077c94c1f659eb62748e51bc6f5ce"
+    },
+    "docs/beta/c/before/150/bubble.jpg": {
+      "bytes": 26208,
+      "sha256": "3dce33de530f31dc477e1bca49f662baa38f8cea2cc09d28d8624886d094b80b"
+    },
+    "docs/beta/c/before/150/companion-menu.jpg": {
+      "bytes": 28090,
+      "sha256": "a4e9b0021daf583ccdf5eaef708f8a98bb82645ca290037e4ef6e019d3e99bd5"
+    },
+    "docs/beta/c/before/150/settings.jpg": {
+      "bytes": 46301,
+      "sha256": "8de8707951dadd6b819dd4ea344dbd8f50ba2665312ee8b30df6ee94db79f968"
+    },
+    "docs/beta/c/before/150/today.jpg": {
+      "bytes": 96217,
+      "sha256": "4c0797ae6fd0bfd9e6ef38b30efeb68aad9c18e65c9bc688afecd4ee55dbbc4d"
+    },
+    "docs/beta/d/after/100/bubble.jpg": {
+      "bytes": 9148,
+      "sha256": "b4fcaab651fec0a65ac3f3ac1de62237d1d5626492577fc3654d31863f6e2c34"
+    },
+    "docs/beta/d/after/100/capture-saved.jpg": {
+      "bytes": 17216,
+      "sha256": "c6601262997bdd8e4a170d2476e2ec7bf61f2bd37610002188f67ecbc3cdc12a"
+    },
+    "docs/beta/d/after/100/capture.jpg": {
+      "bytes": 10442,
+      "sha256": "049e530a50f16d1b4bbf147c66d0687e00609b001213a0516bf11c59695fa82c"
+    },
+    "docs/beta/d/after/100/notes.jpg": {
+      "bytes": 75933,
+      "sha256": "9a8f9ca4ea35db48498e65fce325d8cf89dd90c6ee2f4cf9b381a22ca9cea256"
+    },
+    "docs/beta/d/after/100/settings.jpg": {
+      "bytes": 29700,
+      "sha256": "d5e4ffd5a456dffc20d1c7e7f074a3328b2682f2501b1e244b842fa0fdc0f97c"
+    },
+    "docs/beta/d/after/100/today.jpg": {
+      "bytes": 60656,
+      "sha256": "176a39c8ba37209e2bc1449fec9a2511edd3a00e2e3ec5f49f717f3d0d55b022"
+    },
+    "docs/beta/d/after/150/bubble.jpg": {
+      "bytes": 15608,
+      "sha256": "dc78544edbaae74897f392359215e9176f23b6263108b4ce01b1de6a241f61bd"
+    },
+    "docs/beta/d/after/150/capture-saved.jpg": {
+      "bytes": 28335,
+      "sha256": "9b6e875ef1a9a9eaeee964814c77d8bc61e989705a845d19c20ef154acf73c60"
+    },
+    "docs/beta/d/after/150/capture.jpg": {
+      "bytes": 17450,
+      "sha256": "3d121a84ef2cd3db8722c6aae83fa6063bf2bd6cb588f107ee9bcfed0794f51c"
+    },
+    "docs/beta/d/after/150/notes.jpg": {
+      "bytes": 128170,
+      "sha256": "702117fad3e8fe0a73a24bed92d5a4702b6881ab9dc6a52501ff351e6f7ce978"
+    },
+    "docs/beta/d/after/150/settings.jpg": {
+      "bytes": 53181,
+      "sha256": "469b7d7adc6ffc847c896fbbe0e40a47b0b333e1961a2c1da1625cd046f20eb4"
+    },
+    "docs/beta/d/after/150/today.jpg": {
+      "bytes": 108883,
+      "sha256": "f3a1fda5ee4ba716bdac346ac46823eb60b39f1df9e900ee4db95187de225d7b"
+    },
+    "docs/beta/d/before/100/bubble.jpg": {
+      "bytes": 9148,
+      "sha256": "b4fcaab651fec0a65ac3f3ac1de62237d1d5626492577fc3654d31863f6e2c34"
+    },
+    "docs/beta/d/before/100/settings.jpg": {
+      "bytes": 25634,
+      "sha256": "5d2e971b53583b087e1a29aec3d735c3ec29359f91f0283104b5560104d6308b"
+    },
+    "docs/beta/d/before/100/today.jpg": {
+      "bytes": 53323,
+      "sha256": "e0340b79b8d7b391414333ff97dc44868b7077c94c1f659eb62748e51bc6f5ce"
+    },
+    "docs/beta/d/before/150/bubble.jpg": {
+      "bytes": 15608,
+      "sha256": "dc78544edbaae74897f392359215e9176f23b6263108b4ce01b1de6a241f61bd"
+    },
+    "docs/beta/d/before/150/settings.jpg": {
+      "bytes": 46301,
+      "sha256": "8de8707951dadd6b819dd4ea344dbd8f50ba2665312ee8b30df6ee94db79f968"
+    },
+    "docs/beta/d/before/150/today.jpg": {
+      "bytes": 96564,
+      "sha256": "ab47f84ca63ea292287407618a08ff4390ba686d10240d2bd71b65a0d12663ff"
+    },
+    "docs/beta/e/after/100/bubble.jpg": {
+      "bytes": 9148,
+      "sha256": "b4fcaab651fec0a65ac3f3ac1de62237d1d5626492577fc3654d31863f6e2c34"
+    },
+    "docs/beta/e/after/100/calendar.jpg": {
+      "bytes": 77197,
+      "sha256": "92d72b9d9d8a8f0bf6048c21e6ab4ee5a0074b0f63da1faa29f1a8ca53682bb0"
+    },
+    "docs/beta/e/after/100/chat.jpg": {
+      "bytes": 54606,
+      "sha256": "8ee675dbf91a83fd6c5e5e90425f0abcd57e6ce43ae5c3088dc299d840fa1a57"
+    },
+    "docs/beta/e/after/100/classes.jpg": {
+      "bytes": 66761,
+      "sha256": "5e321a3b16802a19b74d03bec799626131a9346c50211c45955aea887ebb8c73"
+    },
+    "docs/beta/e/after/100/companion-menu.jpg": {
+      "bytes": 6553,
+      "sha256": "7880bfd41447b04267132bd3b386f9a50d23a5c27824c10f54bb4d1d9fd46c95"
+    },
+    "docs/beta/e/after/100/night-review.jpg": {
+      "bytes": 59028,
+      "sha256": "276146b101581ff3cd8be7f8e830d5dbb0ec091661f8053c3a83cb4b8d06d704"
+    },
+    "docs/beta/e/after/100/onboarding-classes.jpg": {
+      "bytes": 40926,
+      "sha256": "0cfe56c053f142334f4ff734c010febbc317d56b390c4cbc90c41741eab04f69"
+    },
+    "docs/beta/e/after/100/onboarding-first-suggestion.jpg": {
+      "bytes": 10785,
+      "sha256": "d6557912ecba9cf1ec64792720b1e55ad52b0b1733a466313ad35979cd3cf3f1"
+    },
+    "docs/beta/e/after/100/onboarding-name.jpg": {
+      "bytes": 36628,
+      "sha256": "824cfcb42a536b8a6d07be604109c4ce0fde228b00f70019cab59e8238d6e2e2"
+    },
+    "docs/beta/e/after/100/onboarding-nudges.jpg": {
+      "bytes": 40150,
+      "sha256": "0d601288fe571f5462ebe9682a4a774d1c55f0b88db2716209c7e1b5ceb69647"
+    },
+    "docs/beta/e/after/100/onboarding.jpg": {
+      "bytes": 21181,
+      "sha256": "f22194a97db96ba8ae2e55452cf78811875e14d330f2c99db6cfe13fdfddb9f3"
+    },
+    "docs/beta/e/after/100/settings.jpg": {
+      "bytes": 30942,
+      "sha256": "cc2d643683614b51525b374a3634440a2feb315d58026d46a00b4ca7ea666b49"
+    },
+    "docs/beta/e/after/100/setup-seconds.txt": {
+      "bytes": 5,
+      "sha256": "2fb789ad884ae4630cd8ef897fff1eb5d860d7ed4ddebb02da3c5f2775f3abf3"
+    },
+    "docs/beta/e/after/100/today.jpg": {
+      "bytes": 60673,
+      "sha256": "f3852d3f1c0eda1944e6ae04d667951b31c9fbb1adf7e568ffbe2851a8e72fba"
+    },
+    "docs/beta/e/after/150/bubble.jpg": {
+      "bytes": 15608,
+      "sha256": "dc78544edbaae74897f392359215e9176f23b6263108b4ce01b1de6a241f61bd"
+    },
+    "docs/beta/e/after/150/calendar.jpg": {
+      "bytes": 128914,
+      "sha256": "3e6f39a2a17cbfdba07a17712a016058d5c46c62a9aba709dd79c3e2ce57ebeb"
+    },
+    "docs/beta/e/after/150/chat.jpg": {
+      "bytes": 93158,
+      "sha256": "c2e554a5deae65848738a9e3b9209609e119710ebe85a82be2acba3a9749e7d7"
+    },
+    "docs/beta/e/after/150/classes.jpg": {
+      "bytes": 112164,
+      "sha256": "1f2779ffc35375b621b576721fa60e7142ec59e14b41345604067366248d4019"
+    },
+    "docs/beta/e/after/150/companion-menu.jpg": {
+      "bytes": 10004,
+      "sha256": "57070f757ca0abcf17d0fe71ec3f8a460365de447dc82d803fdd97f2d7874677"
+    },
+    "docs/beta/e/after/150/onboarding-classes.jpg": {
+      "bytes": 73217,
+      "sha256": "c7cfc7f6582692938a4604325e2975108496bcdac7e553c0e162bce6046c2289"
+    },
+    "docs/beta/e/after/150/onboarding-first-suggestion.jpg": {
+      "bytes": 19278,
+      "sha256": "64abd4f65dfaa3467bc3ced50fa18e7cd8d3b81762586116b165440a195d91ac"
+    },
+    "docs/beta/e/after/150/onboarding-name.jpg": {
+      "bytes": 66998,
+      "sha256": "127992da91fbee0d551c1f02347261628c80a36925709e2c2b12d576625ac407"
+    },
+    "docs/beta/e/after/150/onboarding-nudges.jpg": {
+      "bytes": 75433,
+      "sha256": "3d7d1305c60a1643f585faaabb2f77b51a16d8ee7bc0d634f075853e1f694907"
+    },
+    "docs/beta/e/after/150/onboarding.jpg": {
+      "bytes": 38163,
+      "sha256": "e47d0d816654b59a4370cbed8e52134ea922f13f6b10e1bd75a843214628fdba"
+    },
+    "docs/beta/e/after/150/settings.jpg": {
+      "bytes": 55959,
+      "sha256": "56d4a64768eb169b1975a0a3d6c40de9208cc581348837f063b1263b88f051b8"
+    },
+    "docs/beta/e/after/150/setup-seconds.txt": {
+      "bytes": 5,
+      "sha256": "91020ca6a195b8bd9ee8aa610a702c9a96cad856a5b5827e5a6998a639587027"
+    },
+    "docs/beta/e/after/150/today.jpg": {
+      "bytes": 108851,
+      "sha256": "4b528a12cea2a50de3bd4863c5ab1fb2ac5d9f49cd7a51fdfd8b7f44eb8643b9"
+    },
+    "docs/beta/e/before/100/bubble.jpg": {
+      "bytes": 9148,
+      "sha256": "b4fcaab651fec0a65ac3f3ac1de62237d1d5626492577fc3654d31863f6e2c34"
+    },
+    "docs/beta/e/before/100/calendar.jpg": {
+      "bytes": 77197,
+      "sha256": "92d72b9d9d8a8f0bf6048c21e6ab4ee5a0074b0f63da1faa29f1a8ca53682bb0"
+    },
+    "docs/beta/e/before/100/chat.jpg": {
+      "bytes": 54606,
+      "sha256": "8ee675dbf91a83fd6c5e5e90425f0abcd57e6ce43ae5c3088dc299d840fa1a57"
+    },
+    "docs/beta/e/before/100/classes.jpg": {
+      "bytes": 66761,
+      "sha256": "5e321a3b16802a19b74d03bec799626131a9346c50211c45955aea887ebb8c73"
+    },
+    "docs/beta/e/before/100/companion-menu.jpg": {
+      "bytes": 5437,
+      "sha256": "ca8b57abb34d09f2eb4068640d5205c1413f30e9c4d474c34f642112f8f54fc9"
+    },
+    "docs/beta/e/before/100/onboarding.jpg": {
+      "bytes": 48278,
+      "sha256": "d2a0de1c86f0c593038684dca49fa0ce5af7ad9bfb7b939d26606c99b57d5c69"
+    },
+    "docs/beta/e/before/100/settings.jpg": {
+      "bytes": 29700,
+      "sha256": "d5e4ffd5a456dffc20d1c7e7f074a3328b2682f2501b1e244b842fa0fdc0f97c"
+    },
+    "docs/beta/e/before/100/today.jpg": {
+      "bytes": 60656,
+      "sha256": "176a39c8ba37209e2bc1449fec9a2511edd3a00e2e3ec5f49f717f3d0d55b022"
+    },
+    "docs/beta/e/before/150/bubble.jpg": {
+      "bytes": 15608,
+      "sha256": "dc78544edbaae74897f392359215e9176f23b6263108b4ce01b1de6a241f61bd"
+    },
+    "docs/beta/e/before/150/calendar.jpg": {
+      "bytes": 128914,
+      "sha256": "3e6f39a2a17cbfdba07a17712a016058d5c46c62a9aba709dd79c3e2ce57ebeb"
+    },
+    "docs/beta/e/before/150/chat.jpg": {
+      "bytes": 93158,
+      "sha256": "c2e554a5deae65848738a9e3b9209609e119710ebe85a82be2acba3a9749e7d7"
+    },
+    "docs/beta/e/before/150/classes.jpg": {
+      "bytes": 112164,
+      "sha256": "1f2779ffc35375b621b576721fa60e7142ec59e14b41345604067366248d4019"
+    },
+    "docs/beta/e/before/150/companion-menu.jpg": {
+      "bytes": 8259,
+      "sha256": "de5325444e73d17572e1b212da4fec4b372a68d41005736bd5458c50f3f098ff"
+    },
+    "docs/beta/e/before/150/onboarding.jpg": {
+      "bytes": 85622,
+      "sha256": "bc5f08f84f86fe85619b51f871f1811c40d88a878a291998a862dbf646314b74"
+    },
+    "docs/beta/e/before/150/settings.jpg": {
+      "bytes": 53181,
+      "sha256": "469b7d7adc6ffc847c896fbbe0e40a47b0b333e1961a2c1da1625cd046f20eb4"
+    },
+    "docs/beta/e/before/150/today.jpg": {
+      "bytes": 108883,
+      "sha256": "f3a1fda5ee4ba716bdac346ac46823eb60b39f1df9e900ee4db95187de225d7b"
+    },
+    "docs/beta/e/capture-review-native.json": {
+      "bytes": 233,
+      "sha256": "47438eaa7a9e9c535cfed1b686b78fdfcc0ad8b13c07049fb49a337a620217e2"
+    },
+    "docs/design/CARTOON_STYLE.md": {
+      "bytes": 1710,
+      "sha256": "3388d20f78bc2ccc42eadec011013ecb15b46c2e3f43614aa1f69a60a1125bdc"
+    },
+    "docs/design/GRAPHICS_NOTES.md": {
+      "bytes": 1562,
+      "sha256": "38e8bb122406948be8c864f5094bce8a6f3ee64c4c80a2c30d4b5b07a97ca4dd"
+    },
+    "docs/design/REFERENCE_REVIEW.md": {
+      "bytes": 1418,
+      "sha256": "7ae2a65701891c120fb6e478b71a11a6e036c6397d3264bc33a90630a30363bb"
+    },
+    "docs/design/design/class-calc-2.png": {
+      "bytes": 86341,
+      "sha256": "090786909ce4077d9221d71c8e96a7fa66b279f4b3fdbffef4df0c2bfa4bc445"
+    },
+    "docs/design/design/companion-bubble.png": {
+      "bytes": 78501,
+      "sha256": "a1484786d8889186224dee665477dda75ca931c6d275468ba79438522e79896b"
+    },
+    "docs/design/design/home-today.png": {
+      "bytes": 102941,
+      "sha256": "0fc38dd6faeaeb045a12fcfe9fbe068605fdbc5fd11cf38a905b4aee19b4ae0b"
+    },
+    "docs/design/design/qa/before-phase-0.png": {
+      "bytes": 859741,
+      "sha256": "b522a14d5951c990b4b3dc9cf71af7b0fecf3cbc6c18acfa19bd093754d4be37"
+    },
+    "docs/design/design/qa/phase-0-100.png": {
+      "bytes": 865810,
+      "sha256": "839b8bdbc774874b4b676a0842606d79647dfa6236de12bab3046488e3c164f4"
+    },
+    "docs/design/design/qa/phase-0-125.png": {
+      "bytes": 818166,
+      "sha256": "d245cfba1aa6ba09ddcbbe548f0623d5480d46cbf9e7cae58e6a9e0126698191"
+    },
+    "docs/design/design/qa/phase-0-150.png": {
+      "bytes": 862047,
+      "sha256": "e50c02304517034acc1c4c718e911e8fbc59ad478182faa42c43b2965b0b06a2"
+    },
+    "docs/design/design/qa/phase-1-100.png": {
+      "bytes": 716620,
+      "sha256": "844fe46a7e0e50bef3ba3da9c5fad129140ad36df05a3590caa284ad822d15ac"
+    },
+    "docs/design/design/qa/phase-1-125.png": {
+      "bytes": 693034,
+      "sha256": "ca510be0c5e3bdee76466bbefe3b898b27b828690d148edd57bb37ad361c8cf6"
+    },
+    "docs/design/design/qa/phase-1-150.png": {
+      "bytes": 727221,
+      "sha256": "9c3c182e452270a6c6cfc317ea3d8c71563ef42bbff5ec340978d68272b64c94"
+    },
+    "docs/design/design/qa/phase-2-150.png": {
+      "bytes": 574962,
+      "sha256": "a04c41dc694a4b5e753b30e5adada64d9e7c1b6fc4a224d714825248b7e40787"
+    },
+    "docs/design/design/qa/phase-2-calendar.png": {
+      "bytes": 61892,
+      "sha256": "dc0d98e60fb5d672e516fc958c13e47bb6f7fb950dff38542ef12ff03460a17b"
+    },
+    "docs/design/design/qa/phase-2-chat.png": {
+      "bytes": 51743,
+      "sha256": "5fd3ce181376331831943fb7a5a66be4d8f1d3ad32d87d05f48720ff2a234f72"
+    },
+    "docs/design/design/qa/phase-2-classes.png": {
+      "bytes": 70312,
+      "sha256": "c6831cf9329e13a8a3f6f654ce7067792d522faadfdf58ac3bc2f8cf5b907328"
+    },
+    "docs/design/design/qa/phase-2-notes.png": {
+      "bytes": 81390,
+      "sha256": "e2adfa09e1f5e12f60529a52fc7b028559881eef2e24c9bd672a554b329be2cd"
+    },
+    "docs/design/design/qa/phase-2-today.png": {
+      "bytes": 67955,
+      "sha256": "46dd7c58c9d4261c23ef9f00f52d9b6b03170af80ba3204c6330448df8e5dabe"
+    },
+    "docs/design/design/qa/themes/Arctic-settings.png": {
+      "bytes": 33877,
+      "sha256": "fcf527dc1314eb94a06a8bf905c20d18d9175fa758b05fcc4923af7d6bf1bbab"
+    },
+    "docs/design/design/qa/themes/Monochrome-HUD-settings.png": {
+      "bytes": 33883,
+      "sha256": "42a8a36d7b1c0351719364627a6e18835ac97f5e9abf00e0d34557f59aec7c93"
+    },
+    "docs/design/design/qa/themes/Neon-Noir-settings.png": {
+      "bytes": 33984,
+      "sha256": "8a242af26ca2a9c5d2649b74b0399b7c8712c6adffc9afcfed17885be91023d9"
+    },
+    "docs/design/design/qa/themes/Night-City-settings.png": {
+      "bytes": 33882,
+      "sha256": "761698df6f4ad5a5cbe9401e57d085e795885a7dac708229d6f3f7c942632f42"
+    },
+    "docs/design/design/qa/themes/Seneca-Ivory-settings.png": {
+      "bytes": 33904,
+      "sha256": "1a05748f04be5a8dc3abbafb86b16e30e5af1df1186681c3f36d16774a7b90f0"
+    },
+    "docs/design/design/qa/themes/Terminal-Green-settings.png": {
+      "bytes": 33709,
+      "sha256": "298a851c5f4f086cf274286778f455755e5a9afe2c745d687f643f7abde447f9"
+    },
+    "docs/design/design/qa/themes/avatar-themes.png": {
+      "bytes": 145780,
+      "sha256": "59d1081d0685de9e95b2d45a8143c9b2d0a5eda6a62aa43331ef263c9be9f37c"
+    },
+    "docs/design/design/qa/themes/settings-appearance.png": {
+      "bytes": 66854,
+      "sha256": "7659dcf2d2712073fbd7b6c8def2f63e51bbbd411c373e6c00ffab641a8623b7"
+    },
+    "docs/design/design/qa/themes/themes-classes.png": {
+      "bytes": 312178,
+      "sha256": "a77ac5b38842e249d88b6c9d9ce15f1491222e3c1c01259e3a461b2765fffd5c"
+    },
+    "docs/design/design/qa/themes/themes-today.png": {
+      "bytes": 380262,
+      "sha256": "b8ce433bf498bb5f2b89e130e0345ab1a13a84d3cc16d9f910553844382391ba"
+    },
+    "docs/guides/DESKTOP.md": {
+      "bytes": 41340,
+      "sha256": "7a2aedbe954d157337f3d62ae3329a1f92476e7770e12653bb0155bd61be217d"
+    },
+    "docs/guides/OPENROUTER_GUIDE.md": {
+      "bytes": 3660,
+      "sha256": "5cdab9a99381df8420bfc8f19d13ccff09942a04872da3d81ec5e28297d59bcf"
+    },
+    "docs/guides/SECOND_BRAIN.md": {
+      "bytes": 4680,
+      "sha256": "0387981be6fb4b183cf593bfc27820a2ad62f3bd301691364457e718d1546c6b"
+    },
+    "docs/guides/TOOLS_GUIDE.md": {
+      "bytes": 4832,
+      "sha256": "66a11609a9251a93c06015589e62e5bbd265800fc7c881e20d5e18b67cb8033f"
+    },
+    "docs/guides/VOICE_GUIDE.md": {
+      "bytes": 5578,
+      "sha256": "2c51fc83f2f37f8d3862bb95c187a738b94743f796707bbab5d53b9f2c5166c6"
+    },
+    "docs/images/mainframe.png": {
+      "bytes": 66698,
+      "sha256": "991792fde9c49bbb88368cedf7868b15519b0fd71bcc752d34b4b0ec373e623f"
+    },
+    "docs/images/openrouter.png": {
+      "bytes": 39324,
+      "sha256": "b7c2e8fb047c07501ef9a0bc3e7fc6b958105f5bf69aa5e3c671cadfcd17a3b0"
+    },
+    "docs/images/seneca-avatar.png": {
+      "bytes": 38990,
+      "sha256": "bc37a7fd49a6db982bbf7c0fa96b74897ff236812969b4f5641c6fcafab564f0"
+    },
+    "docs/packaging/MACOS_PACKAGING.md": {
+      "bytes": 3602,
+      "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
+    },
+    "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
+      "bytes": 2519,
+      "sha256": "b77e758940907e080646480c700030005fa019223b0b54aae76b4f9d9619b866"
+    },
+    "docs/packaging/WINDOWS_PACKAGING.md": {
+      "bytes": 7040,
+      "sha256": "407e71364761a9740aa6fb3cd600d7b59a71e25b0e2503dc932e579711e8e7d1"
+    },
+    "docs/planning/PRODUCT_REVIEW.md": {
+      "bytes": 7185,
+      "sha256": "a5ca1e8f73b70e1800b3cb96503697e0dd2cc2e1519a52de4c4aac04bc663985"
+    },
+    "docs/planning/RESEARCH_BASIS.md": {
+      "bytes": 10277,
+      "sha256": "dad27166d0088bf5a81c0bb0b41b28ef2065c6869da2ea762c0134dc917ce5d5"
+    },
+    "docs/planning/ROADMAP_STATUS.md": {
+      "bytes": 18622,
+      "sha256": "98e043f77996f4aafcc9d9eb8d871a121cb621f9df4e25389bd99e30463bbf2e"
+    },
+    "docs/planning/SUMMARY.md": {
+      "bytes": 5832,
+      "sha256": "d968c3ab6109e99d59ad5c4bace94fcde8cb9f309ec65e7b97860cd04e9dde37"
+    },
+    "docs/testing/BETA_READINESS.md": {
+      "bytes": 3517,
+      "sha256": "12d7b0d69f9cce6e79a9180b6214e286bf053d4083bab01527303c7ed3a2f628"
+    },
+    "docs/testing/TEST_STATUS.md": {
+      "bytes": 56010,
+      "sha256": "952303efe4350c70c7699d7bbf3f2e78c6bee22eb6b29eb29df15a854d1181c4"
+    },
+    "docs/testing/WINDOWS_ACCEPTANCE.md": {
+      "bytes": 15890,
+      "sha256": "7b69b05cb340b6831d51ab07d9b36bee924fd3e4d4bb5370c50bbd355b61a6a9"
+    },
+    "installer/INSTALLER_NOTICE.txt": {
+      "bytes": 743,
+      "sha256": "fe99bd5d6b62985dbe975228025caa9e2f0529d0c3692c73a6d916864d92550b"
+    },
+    "installer/Seneca.icns": {
+      "bytes": 658644,
+      "sha256": "6d028b3a6f483c15aae722c81168ff938941a3e0a85a63547878243b5ed075ec"
+    },
+    "installer/Seneca.iss": {
+      "bytes": 2360,
+      "sha256": "26aef12dc00182fe418b747c03d286ed33c858c9f8229148df8d1430cbe52773"
+    },
+    "installer/version_info.txt": {
+      "bytes": 739,
+      "sha256": "8edf363dbb324f1ceca9b5aa0a41aaf32c89b50cbb070f8c08c117d528bc672f"
+    },
+    "native_entry.py": {
+      "bytes": 162,
+      "sha256": "b443664b56851ffaa3c7ff3351f4b7b5d828a380ee9901a9d7b34d430b9feebc"
+    },
+    "package-lock.json": {
+      "bytes": 26799,
+      "sha256": "de40777a9aa161bde44492ea8bf482f02b46e3a919d3e7353aca639be5fce2ae"
+    },
+    "package.json": {
+      "bytes": 1260,
+      "sha256": "2e430ff3074738cbf8efdd0f11c0f215ca74c1da8c37b151a8381cb838e27dc4"
+    },
+    "qa/linux-cyber-avatar-native.json": {
+      "bytes": 1353,
+      "sha256": "b8540fe83e4afc447ccc1c635bdebfb39d8451fd976be057f090e5e097c93b1b"
+    },
+    "qa/linux-cyber-avatar-student.json": {
+      "bytes": 868,
+      "sha256": "a757330670058486ca81052c645ad64120956e0564fd15c0b1b0206cc0ff3fa3"
+    },
+    "qa/linux-daily-flow-bubble.png": {
+      "bytes": 10780,
+      "sha256": "b63714b28b588497a50e1d9cabcaa8486a9f4f62838a8eb2cbd2bde1eadde4ce"
+    },
+    "qa/linux-daily-flow-planner.png": {
+      "bytes": 58529,
+      "sha256": "426364242e879f005be824137fa34c0b6533537f94fd4a8145db0ed159346643"
+    },
+    "qa/linux-daily-flow-practice.png": {
+      "bytes": 52814,
+      "sha256": "c2f9e90e009d8c4847374cfa7946bff2349aaae58bef90dec20cfe735519c8a1"
+    },
+    "qa/linux-daily-flow-quick.png": {
+      "bytes": 21284,
+      "sha256": "dd9b962b0730f6a390dbdb3967688e172cf79e7c083adbf11e27b76b253377ab"
+    },
+    "qa/linux-daily-flow-small.png": {
+      "bytes": 51288,
+      "sha256": "91ab09d8b34a34cba16079aca94d8ef6225729d990d66bbb42ad970070338689"
+    },
+    "qa/linux-daily-flow-subjects.png": {
+      "bytes": 70073,
+      "sha256": "19f99c760b4ac7dff7f894026d8d9fd89ffb259598fa5b410cd3c1c3fb9d4e96"
+    },
+    "qa/linux-daily-flow-syllabus-review.png": {
+      "bytes": 35749,
+      "sha256": "4d45ae293eff73ab3fc571d1705832292a4eb58674a688eb07515a3f742dd9ef"
+    },
+    "qa/linux-daily-flow-today.png": {
+      "bytes": 61991,
+      "sha256": "fddc14de4604501a5f5964ca48fea918a144443b00331a9f270638ec81609de3"
+    },
+    "qa/linux-daily-flow-voice.png": {
+      "bytes": 61918,
+      "sha256": "be7feebb151b4880a36953788d34961733b30f66570d11b703762c81943ed289"
+    },
+    "qa/linux-daily-flow.json": {
+      "bytes": 2299,
+      "sha256": "cdf5522b01133506c66840c397c9636be1669cc7cce1e28e0b4bda4ceb2431ca"
+    },
+    "qa/linux-daily-native.json": {
+      "bytes": 1380,
+      "sha256": "f8f05ea952cd0b793b21d0b4002cdab5c5061bd0fcd78f23145b28fdb819c2d6"
+    },
+    "qa/linux-daily-package-avatar.png": {
+      "bytes": 16214,
+      "sha256": "a3dff60baebb01885a21cba686a5fb7ca40a33300da1b6684aaa02b1ee818781"
+    },
+    "qa/linux-daily-package-mainframe.png": {
+      "bytes": 56114,
+      "sha256": "40c2c4cc9f0c0dcfa2876641fa3d480e235523e4f9050e55fe5d1fd3b9525600"
+    },
+    "qa/linux-daily-package-updates.png": {
+      "bytes": 54840,
+      "sha256": "95a816fc6ae27561841549b807227e200289449a89b7529cb96f6bf9e50b77fe"
+    },
+    "qa/linux-daily-package.json": {
+      "bytes": 874,
+      "sha256": "f8f1003e0a0a8eb061a252e448ef8a4563ed840d474c7796de011adb5abcbd4d"
+    },
+    "qa/linux-formatting-native.json": {
+      "bytes": 1353,
+      "sha256": "5d196b84815d264da628f0b57fb3702c3384d1885f881e778a439aa045b0652b"
+    },
+    "qa/linux-formatting-student.json": {
+      "bytes": 867,
+      "sha256": "3ff575fda902ef888282b2e44cf2b6e69e77290d1c5f962c2106dc7053dec8dc"
+    },
+    "qa/linux-formatting-voice.json": {
+      "bytes": 1114,
+      "sha256": "d1e195afb19c794eb645afab7ee31468a19c5ff80aa5010ef86d0459adf2e276"
+    },
+    "qa/linux-health-v07.json": {
+      "bytes": 876,
+      "sha256": "438443f9194ce18e96bdb14a02cda79ae2e21532827f2036f23bd1f07efb552c"
+    },
+    "qa/linux-ivory-cyberpunk-health.json": {
+      "bytes": 876,
+      "sha256": "9b052ba439015567d41a0dad758aad3923e51cb1a605d0e67aa1f44052134be2"
+    },
+    "qa/linux-ivory-cyberpunk-native.json": {
+      "bytes": 1352,
+      "sha256": "636a0f0e4ddcffc043467f8b37e6e6b7abadd75383a42b46c657a095bb7375fc"
+    },
+    "qa/linux-ivory-cyberpunk-student.json": {
+      "bytes": 868,
+      "sha256": "b13e8b67561784c0d12d423e1e100602bfc6e7480e630c867bd93da2f6345ded"
+    },
+    "qa/linux-ivory-cyberpunk-tools.json": {
+      "bytes": 1259,
+      "sha256": "b07b6fdd9ee3a6538e2ecb9be180506aee5794d33ee717cf3526deb04b37250a"
+    },
+    "qa/linux-ivory-cyberpunk-voice.json": {
+      "bytes": 1114,
+      "sha256": "ed57ad3213fbb6b2dbcc16f20c4fa34fc995040e4b7f3a809f057c2af536a7f2"
+    },
+    "qa/linux-menu-0.10.1/seneca-menu-final-menu.png": {
+      "bytes": 18591,
+      "sha256": "edf488ec348f780d0ef95d171730b9ce205d0269cdb3a5dedc442b34314facb8"
+    },
+    "qa/linux-menu-0.10.1/seneca-menu-final-settings.png": {
+      "bytes": 33145,
+      "sha256": "1a07e5f83d7b87eacb9c3aad2c600b2aac0915b76be8f11d543ec1ec93da7234"
+    },
+    "qa/linux-menu-0.10.1/seneca-menu-final.json": {
+      "bytes": 927,
+      "sha256": "184f0eb07a162a4793332784306ef28b632d1fa626c099415d21de200faa6e61"
+    },
+    "qa/linux-menu-0.10.1/seneca-menu-native.json": {
+      "bytes": 1359,
+      "sha256": "f4a544be8a4ee7bc71ec7d7a710defcf4b87bdc069f0713c0dbd9ed09df00308"
+    },
+    "qa/linux-native-v07.json": {
+      "bytes": 1352,
+      "sha256": "3924c5cac22a2495c84c5b0535df2dbadb606a535eacec933eb3df175bb8f386"
+    },
+    "qa/linux-openeyes-idle.json": {
+      "bytes": 458,
+      "sha256": "7e775d83fa9bc7dba0901c746713d83eefce14754f99dd5cd2faeb28c056221d"
+    },
+    "qa/linux-openrouter-native.json": {
+      "bytes": 1332,
+      "sha256": "652597fe32970013edd08b6ebc6d3a7c9256ef805f583fed8ecde82db669a76c"
+    },
+    "qa/linux-openrouter-student.json": {
+      "bytes": 868,
+      "sha256": "c6598dee282fd55fd0d8e323ce1f2847d08d34f59bec46a40614913544745a26"
+    },
+    "qa/linux-openrouter-voice.json": {
+      "bytes": 1114,
+      "sha256": "2607ffeb3c07c17b76a94f0921e07b257ce1c48ccb4cc17e122e00c7e6c9c1da"
+    },
+    "qa/linux-prepackage-avatar.png": {
+      "bytes": 16211,
+      "sha256": "572c815c9b2aacc54eecb3ce814532b9410473b3080fe528c31a830b42f6069c"
+    },
+    "qa/linux-prepackage-mainframe.png": {
+      "bytes": 49626,
+      "sha256": "675e80ba198596f806eb522eb5226526d32b9040f6c9997c93f246ddbda66c8d"
+    },
+    "qa/linux-prepackage.json": {
+      "bytes": 674,
+      "sha256": "daa5ff87b92d048c7be89c1aa1a681bb4c1a9450ef616f34cc9e0a5c2c93a43f"
+    },
+    "qa/linux-saved-updates-native.json": {
+      "bytes": 1379,
+      "sha256": "686fb0f43ef19b0d07cadbfd502e70ae5aacd752f342eed54747233062360fd2"
+    },
+    "qa/linux-saved-updates-package-avatar.png": {
+      "bytes": 16214,
+      "sha256": "a3dff60baebb01885a21cba686a5fb7ca40a33300da1b6684aaa02b1ee818781"
+    },
+    "qa/linux-saved-updates-package-mainframe.png": {
+      "bytes": 50010,
+      "sha256": "62b6b2b164393c5bb98e751e6cb595f70c06b33cc2cf3eea5509bff526758279"
+    },
+    "qa/linux-saved-updates-package-updates.png": {
+      "bytes": 62055,
+      "sha256": "8cfbbd83667e04803c9485494ec82e34b17282e954e5478b02bbabb911e0f559"
+    },
+    "qa/linux-saved-updates-package.json": {
+      "bytes": 874,
+      "sha256": "4f8a56d4a368edb2e7d8cfaccd58dc18ee3f3c4000844a4a190729692f5b9185"
+    },
+    "qa/linux-school-0.11/native-map-labels.png": {
+      "bytes": 41757,
+      "sha256": "59ddd79ee28d91aab5214971fc1e13327ea308bc7d18aace7a2cbae136504c19"
+    },
+    "qa/linux-school-0.11/native-school-labels.json": {
+      "bytes": 1167,
+      "sha256": "fa2725ced6ae9901739e3ca9e7e0fa416d56d1760ae8c309b25c4ce16ed2d7fc"
+    },
+    "qa/linux-school-0.11/seneca-school-final2-assignments.png": {
+      "bytes": 30288,
+      "sha256": "68e886bb0a4f9266a3cef597ef4687c855500b843d99d8cb08b6a68482e25ab9"
+    },
+    "qa/linux-school-0.11/seneca-school-final2-map.png": {
+      "bytes": 36899,
+      "sha256": "11f1ef3157e7cacf485bd6eca30fe895fc1ba31f68cc7322ac13104230db49d4"
+    },
+    "qa/linux-school-0.11/seneca-school-final2-notes.png": {
+      "bytes": 48363,
+      "sha256": "575d7d9891554a12d09e4ffa15a3c71862af099ecad84c36f2061ac1f3d816bc"
+    },
+    "qa/linux-school-0.11/seneca-school-final2-plan.png": {
+      "bytes": 49733,
+      "sha256": "b083c6166b38cb9c03dea7b139f80742f97356d06c00a817288834c0a88bca53"
+    },
+    "qa/linux-school-0.11/seneca-school-final2.json": {
+      "bytes": 1167,
+      "sha256": "fa2725ced6ae9901739e3ca9e7e0fa416d56d1760ae8c309b25c4ce16ed2d7fc"
+    },
+    "qa/linux-school-0.11/seneca-school-support.json": {
+      "bytes": 927,
+      "sha256": "c54d674efedfeb72d35814ff4c62ffd7cd9cf51642f01467507d22818fa1597d"
+    },
+    "qa/linux-school-0.11/seneca-school-workspace.json": {
+      "bytes": 2300,
+      "sha256": "05b20eb80a4d74f3156e71f44f5a2c336f749dc169d1c45f77f4202fe4c4a57c"
+    },
+    "qa/linux-soak-v07.json": {
+      "bytes": 7553,
+      "sha256": "a3ac37d828553ba8f9c6384431816cbcf4556917926f035d728f2a2a5ba9ce36"
+    },
+    "qa/linux-student-0.10/seneca-package-010-avatar.png": {
+      "bytes": 18009,
+      "sha256": "567932d8c6f1fa3bd1c83d525aaf9fbf48d19441e30773d0c9d3fbf6f09da32a"
+    },
+    "qa/linux-student-0.10/seneca-package-010.json": {
+      "bytes": 875,
+      "sha256": "870404b10ee709aa369025c88e41f3f9a2cc72a528ba1765b2d4281ca38e2907"
+    },
+    "qa/linux-student-0.10/seneca-support-010-final-courses.png": {
+      "bytes": 48029,
+      "sha256": "d064e8cd07af4cc922ade4738a396e7c4c8f79728f99e3a9ddd53b65736c3002"
+    },
+    "qa/linux-student-0.10/seneca-support-010-final-weekly.png": {
+      "bytes": 31482,
+      "sha256": "00629aeb4fea2d6c80d780ca17f2f337a016c8a5c0685d8034ccb46f1ff83a44"
+    },
+    "qa/linux-student-0.10/seneca-support-010-final.json": {
+      "bytes": 821,
+      "sha256": "752545602df38f358c1c70893e8a8a62fe3353e2806a4bd5828dac821ee3608a"
+    },
+    "qa/linux-student-0.10/seneca-workspace-010.json": {
+      "bytes": 2300,
+      "sha256": "88e99af555e88cbb0a1b900f3d44f3e2cf86f02e4c414b0a9174a139131cb951"
+    },
+    "qa/linux-student-v07.json": {
+      "bytes": 868,
+      "sha256": "dd3572b83c8f7d02e8d0cdc8f56ca6ebebd154bf9cad60dc351adf35a689e63e"
+    },
+    "qa/linux-tools-v07.json": {
+      "bytes": 1259,
+      "sha256": "8c5620424aba95fb553975d971bc0515d7c9a7f135e4271b8d729b2e01d25dc6"
+    },
+    "qa/linux-typeset-native.json": {
+      "bytes": 1353,
+      "sha256": "0802aaa0bcf62f4b58726252ae112cb055e0d9751cd48516691f1d06be0bc7c1"
+    },
+    "qa/linux-typeset-student.json": {
+      "bytes": 868,
+      "sha256": "52e1ae6620d1b2199f7a059bfee35bfd41fc50b6475693dbdf74d1736ede368a"
+    },
+    "qa/linux-typeset-voice.json": {
+      "bytes": 1114,
+      "sha256": "92a681b26ea9d8b150b6be859ff0444e336830c0d0fe57dce06ac05498520e81"
+    },
+    "qa/linux-updates-native.json": {
+      "bytes": 1380,
+      "sha256": "72c9a99039e75dad3b34f073678cea726c84223888b46e8284b2a44ac35d0103"
+    },
+    "qa/linux-updates-package-avatar.png": {
+      "bytes": 16211,
+      "sha256": "572c815c9b2aacc54eecb3ce814532b9410473b3080fe528c31a830b42f6069c"
+    },
+    "qa/linux-updates-package-mainframe.png": {
+      "bytes": 49626,
+      "sha256": "675e80ba198596f806eb522eb5226526d32b9040f6c9997c93f246ddbda66c8d"
+    },
+    "qa/linux-updates-package-updates.png": {
+      "bytes": 59531,
+      "sha256": "b6f86895f6799a716da46e870d52aed12c808dbaaf38ce5ba6d907746d476754"
+    },
+    "qa/linux-updates-package.json": {
+      "bytes": 755,
+      "sha256": "82b3a2b79da54dd469e2065035ea22576ad38cb6baee83ba5c4ee9f5cc086493"
+    },
+    "qa/linux-voice-v07.json": {
+      "bytes": 1113,
+      "sha256": "dcea0e032e9b9540da369e52d472ffef6a9a0322fd77fc69aedac026fd4f5e56"
+    },
+    "qa/linux-workspace-flow-bubble.png": {
+      "bytes": 10780,
+      "sha256": "b63714b28b588497a50e1d9cabcaa8486a9f4f62838a8eb2cbd2bde1eadde4ce"
+    },
+    "qa/linux-workspace-flow-planner.png": {
+      "bytes": 50594,
+      "sha256": "1077cf186336a9b6c7144dcf04fa4f4dbcca279c5504a284f81293ee9b03586a"
+    },
+    "qa/linux-workspace-flow-practice.png": {
+      "bytes": 52814,
+      "sha256": "c2f9e90e009d8c4847374cfa7946bff2349aaae58bef90dec20cfe735519c8a1"
+    },
+    "qa/linux-workspace-flow-quick.png": {
+      "bytes": 17317,
+      "sha256": "6afa65fd94a9413c5b6516638d652bff01f511c81f536718004ca50fbb0aeb7b"
+    },
+    "qa/linux-workspace-flow-small.png": {
+      "bytes": 51288,
+      "sha256": "91ab09d8b34a34cba16079aca94d8ef6225729d990d66bbb42ad970070338689"
+    },
+    "qa/linux-workspace-flow-subjects.png": {
+      "bytes": 70073,
+      "sha256": "19f99c760b4ac7dff7f894026d8d9fd89ffb259598fa5b410cd3c1c3fb9d4e96"
+    },
+    "qa/linux-workspace-flow-voice.png": {
+      "bytes": 61918,
+      "sha256": "be7feebb151b4880a36953788d34961733b30f66570d11b703762c81943ed289"
+    },
+    "qa/linux-workspace-flow.json": {
+      "bytes": 1562,
+      "sha256": "4b1c327228a0cb8626f49d63efb4441466db5d8b7a9558e53a2f9bc1fbc05bfe"
+    },
+    "qa/linux-workspace-native.json": {
+      "bytes": 1379,
+      "sha256": "7da6b50ee90fa9a32cc6be386ebf685220dbab69794c23eaaa7d00f4f2da4a1e"
+    },
+    "qa/linux-workspace-package-avatar.png": {
+      "bytes": 16211,
+      "sha256": "572c815c9b2aacc54eecb3ce814532b9410473b3080fe528c31a830b42f6069c"
+    },
+    "qa/linux-workspace-package-mainframe.png": {
+      "bytes": 56114,
+      "sha256": "40c2c4cc9f0c0dcfa2876641fa3d480e235523e4f9050e55fe5d1fd3b9525600"
+    },
+    "qa/linux-workspace-package-updates.png": {
+      "bytes": 54861,
+      "sha256": "86013208f3e3dd31e10bddeaa8c0fa09a0a5a52d1cfb77d8c221208ed85f0b98"
+    },
+    "qa/linux-workspace-package.json": {
+      "bytes": 874,
+      "sha256": "a39a821aedc1077579d699a927471de6a20cd1ea4204e84399cda78e4ab4f286"
+    },
+    "qa/linux-workspace-voice.json": {
+      "bytes": 1114,
+      "sha256": "82827c44aee88f9001eae7fcf9b8f6d65e4b4a2dff8a5a5f18ad1749698ef3fe"
+    },
+    "qa/macos-port-0.11.1/arm64/binary-verification.json": {
+      "bytes": 739,
+      "sha256": "13ebaebddab4fbf3b66bbcb4b9d19b2cebf4528fd5b0bddfc40137e92f74b3b8"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-bundle.json": {
+      "bytes": 205,
+      "sha256": "5d0c8e676e4f08718dd8df9ae2574db219aa3ba194106ecb0d7b1e570c8c83b9"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-package-smoke-avatar.png": {
+      "bytes": 17857,
+      "sha256": "c8e7cf5d755f6919f7152dce2260635825a94c18d73ad48e892c44d6a75c6dea"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-package-smoke-mainframe.png": {
+      "bytes": 56269,
+      "sha256": "8d5ef48070d50a9273f028702dc184b1d03d6ec5bad57aea7060da8289b2bd1e"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-package-smoke-updates.png": {
+      "bytes": 48030,
+      "sha256": "b9611bdfaa8fdf18a0b8e91ca9c6d3a29b854db41db5892451ae7d34c51b6901"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-package-smoke.json": {
+      "bytes": 877,
+      "sha256": "b8aecb9fc2e5792a4074be169d05e6e3cc380f6b39d56f28dbe2dcd281c18dcb"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-profile-relaunch.json": {
+      "bytes": 462,
+      "sha256": "9ea9886ada0b80c8014969629240886215f34740b7a436650e6a55e90f2da258"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-profile-replacement.json": {
+      "bytes": 462,
+      "sha256": "9ea9886ada0b80c8014969629240886215f34740b7a436650e6a55e90f2da258"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-profile-seed.json": {
+      "bytes": 343,
+      "sha256": "e8d83fc56179fe1c447fee56aa0b542a701483c44ea82817a063c58d165aefd3"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-school-smoke-assignments.png": {
+      "bytes": 35016,
+      "sha256": "ca0ed317fda52f4816f72eb95037e7c641b1f3c62a089b36f5553d941b7cab7a"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-school-smoke-map.png": {
+      "bytes": 41555,
+      "sha256": "5162a98d7c87f92e22c65234df237b6d1f460d8911e380cf1b4472499a00ecc9"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-school-smoke-notes.png": {
+      "bytes": 52739,
+      "sha256": "af02e5956f78c267e831375e1fde89aee63090424825a7ea91bd17c33a2aaddc"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-school-smoke-plan.png": {
+      "bytes": 61631,
+      "sha256": "cb0280e502b9b22b48e6ec7640b6c54d901cf775f47543ae6e9191fe184eb20c"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-school-smoke.json": {
+      "bytes": 1166,
+      "sha256": "5193e3971ab6e4b465d6892ce338ead00457902a1d28279f0e5790d609e84e44"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-smoke-test.json": {
+      "bytes": 1315,
+      "sha256": "34ae7cc4d803eaac5823f8d23f6f6027bba74883a78a1f987ef7c77a12abb5af"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-student-smoke.json": {
+      "bytes": 871,
+      "sha256": "7c640d027ba689082df1b8566fa5f556e1e1092e3f4ef932bb003302488e1868"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke-avatar.png": {
+      "bytes": 17857,
+      "sha256": "c8e7cf5d755f6919f7152dce2260635825a94c18d73ad48e892c44d6a75c6dea"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke-courses.png": {
+      "bytes": 43957,
+      "sha256": "e112abc1277b1a7ea9827eafc309ef7d11ba399284824b027394f9a4327fda38"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke-menu.png": {
+      "bytes": 22414,
+      "sha256": "cb7ffbd4b2f09d6e8c7ba5f92f51e7697ea0f98f66f4dc5a10191cb542a7c1c2"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke-settings.png": {
+      "bytes": 30424,
+      "sha256": "7854a0bf5dd7cfcee72bae8bbdc928dc4e381d02ad1e6c38eaff4fab7b19693e"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke-weekly.png": {
+      "bytes": 30718,
+      "sha256": "87f959bb091cc85e2eb03859b66adbb0a0112fd3f16fef29eb31116ac57b74b2"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-support-smoke.json": {
+      "bytes": 927,
+      "sha256": "a213577d23f07534d537354472ae5a1f9ff9739316a5ddc704f64582cb2debe8"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-voice-smoke.json": {
+      "bytes": 1117,
+      "sha256": "f282b888f55843c5b5a5aec845325e1d3ac984b012dce019cdeb8b9792db2fc7"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-bubble.png": {
+      "bytes": 9562,
+      "sha256": "8a3644271785ea6acbb105e4ae5b3b6ae08928347966e12825c7b4de6844a557"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-planner.png": {
+      "bytes": 54745,
+      "sha256": "e69a3a54b776d89adeb84078bdd0ca266818948745bc4de4fc5f33e6c2018d64"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-practice.png": {
+      "bytes": 48470,
+      "sha256": "22a4053e5f1e449066fcd559f184847ac118f0ee1ad33b008f1c251ab818fb0f"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-quick.png": {
+      "bytes": 17941,
+      "sha256": "32ba7888d25265f0b8023c6f03752ffa8198c4018ef5d8f6bcd9f734b0bf3809"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-small.png": {
+      "bytes": 54085,
+      "sha256": "3203df5a97a1c043178ec6d0c590a3fb252f46a31175b2575d971bc1df300e54"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-subjects.png": {
+      "bytes": 54711,
+      "sha256": "b7bb65bd2c0738b8ea61996d72cd155bcf42471fda9e17f74b7246e17d32a167"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-syllabus-review.png": {
+      "bytes": 38498,
+      "sha256": "fe47e92f82c9392e52bdeb168265f3ff3306ccf71c65748d06650456402f0d8e"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-today.png": {
+      "bytes": 53698,
+      "sha256": "db30a72f68199df6ead121f7d75e2839ca625eefb68ffc2912a840b6c1be5b0d"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke-voice.png": {
+      "bytes": 51152,
+      "sha256": "7a56c3b50e3ee8edbdcc84cf6bbd117bfc9665be719d15bde3d1ca75513091e9"
+    },
+    "qa/macos-port-0.11.1/arm64/macos-workspace-smoke.json": {
+      "bytes": 2302,
+      "sha256": "502e32f3a14a0e34ffed2a32138ce8fdcdf1d125be32303f4123bb74b60164b6"
+    },
+    "qa/macos-port-0.11.1/arm64/provenance.json": {
+      "bytes": 1098,
+      "sha256": "b590debb9704976a64c1a6885431b4953bba9b5db6566535d66d742c00464c2e"
+    },
+    "qa/macos-port-0.11.1/arm64/updater/macos-public-updater.json": {
+      "bytes": 717,
+      "sha256": "5a309c3168196856541a1899a81cd4b210303bfa6206e1fb9802df3eea1f616e"
+    },
+    "qa/macos-port-0.11.1/x86_64/binary-verification.json": {
+      "bytes": 741,
+      "sha256": "14aa7bced98ba8cf12a8fc2f687a94d47a22a424163a28fd464de7f49093d1ca"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-bundle.json": {
+      "bytes": 205,
+      "sha256": "5d0c8e676e4f08718dd8df9ae2574db219aa3ba194106ecb0d7b1e570c8c83b9"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-package-smoke-avatar.png": {
+      "bytes": 17857,
+      "sha256": "c8e7cf5d755f6919f7152dce2260635825a94c18d73ad48e892c44d6a75c6dea"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-package-smoke-mainframe.png": {
+      "bytes": 58069,
+      "sha256": "b6e9e8d43a6f035d5c76ca76704824763f1c3e9a5fdd25c81ee61f7dee32f3c1"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-package-smoke-updates.png": {
+      "bytes": 51233,
+      "sha256": "cf43c63c974e95935a3162ab1bb34f133f4b475bb72d3a9c6d0f5c16f5fe00d6"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-package-smoke.json": {
+      "bytes": 877,
+      "sha256": "51b6afb5ca591ff9dbbde5a2744a79279cbbd52f82ec69003d63f9f0ea793b7f"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-profile-relaunch.json": {
+      "bytes": 462,
+      "sha256": "9ea9886ada0b80c8014969629240886215f34740b7a436650e6a55e90f2da258"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-profile-replacement.json": {
+      "bytes": 462,
+      "sha256": "9ea9886ada0b80c8014969629240886215f34740b7a436650e6a55e90f2da258"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-profile-seed.json": {
+      "bytes": 343,
+      "sha256": "e8d83fc56179fe1c447fee56aa0b542a701483c44ea82817a063c58d165aefd3"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-school-smoke-assignments.png": {
+      "bytes": 35934,
+      "sha256": "68f116b89f240b296a24611573812e0b80688910911a08e8ec034fa21a333027"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-school-smoke-map.png": {
+      "bytes": 44018,
+      "sha256": "e8c93448b99861a5d447c23666345f365ec96ac22d9199a8a923fd11b873398b"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-school-smoke-notes.png": {
+      "bytes": 53778,
+      "sha256": "b90b7db3f36deea5b50992a01e19817ce4143de35b6e5a671126fb1bc3ef0c2b"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-school-smoke-plan.png": {
+      "bytes": 62478,
+      "sha256": "56a83d263921db4543e95cd1b16c3564563398cee7bc41b3167404e1d3b272bc"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-school-smoke.json": {
+      "bytes": 1166,
+      "sha256": "5193e3971ab6e4b465d6892ce338ead00457902a1d28279f0e5790d609e84e44"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-smoke-test.json": {
+      "bytes": 1315,
+      "sha256": "3c96928334297d3afb822a564bcb511742c520707f18154017c7c952760c8097"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-student-smoke.json": {
+      "bytes": 871,
+      "sha256": "c37406b48cbaa124ce0ad80e5ac128402925ceba02237931fd5b365312923d45"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke-avatar.png": {
+      "bytes": 2524,
+      "sha256": "776ca67ed63c2d4919be8e0f76f3815961f4565599305d87a7ccd62b0020a6cf"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke-courses.png": {
+      "bytes": 46933,
+      "sha256": "d901d99bfb7d99f6ffdf5612a76d2fbe2ab543eede45ef567efacde580debf58"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke-menu.png": {
+      "bytes": 22414,
+      "sha256": "cb7ffbd4b2f09d6e8c7ba5f92f51e7697ea0f98f66f4dc5a10191cb542a7c1c2"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke-settings.png": {
+      "bytes": 30424,
+      "sha256": "7854a0bf5dd7cfcee72bae8bbdc928dc4e381d02ad1e6c38eaff4fab7b19693e"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke-weekly.png": {
+      "bytes": 30718,
+      "sha256": "87f959bb091cc85e2eb03859b66adbb0a0112fd3f16fef29eb31116ac57b74b2"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-support-smoke.json": {
+      "bytes": 927,
+      "sha256": "a213577d23f07534d537354472ae5a1f9ff9739316a5ddc704f64582cb2debe8"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-voice-smoke.json": {
+      "bytes": 1117,
+      "sha256": "3568d11d179dd6603d5cf972f69c1739ac84c2f79a69d98ae53719dcd6a9e424"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-bubble.png": {
+      "bytes": 9562,
+      "sha256": "8a3644271785ea6acbb105e4ae5b3b6ae08928347966e12825c7b4de6844a557"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-planner.png": {
+      "bytes": 55736,
+      "sha256": "9bb51251b6baa9c55e6a6505541181c0e1620e358c8ce73a8f793aa634b47bf3"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-practice.png": {
+      "bytes": 49128,
+      "sha256": "e54094a6cd998483866005d904a9b79a998dc392d54d68a2510426120198a526"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-quick.png": {
+      "bytes": 17941,
+      "sha256": "32ba7888d25265f0b8023c6f03752ffa8198c4018ef5d8f6bcd9f734b0bf3809"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-small.png": {
+      "bytes": 54085,
+      "sha256": "3203df5a97a1c043178ec6d0c590a3fb252f46a31175b2575d971bc1df300e54"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-subjects.png": {
+      "bytes": 65163,
+      "sha256": "63e1e6cad291816cebf75dd98b5d1e1a7b0f80eab3b33faa04ff53e8e5c0c327"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-syllabus-review.png": {
+      "bytes": 38824,
+      "sha256": "03dc713819f74a37f05b6f9e8f6984ddae82f75b8affd26d2024ed7813e87bf6"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-today.png": {
+      "bytes": 63333,
+      "sha256": "71c7f32cef6c048bfdf92927e092a737ea6fa834e431c6ad8a9a6e9eef6a34a7"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke-voice.png": {
+      "bytes": 61841,
+      "sha256": "3ec4f7970d0b797fee1ebbbacf81a4f1cfe7b9ce90db14251a70e3129dfc3bcd"
+    },
+    "qa/macos-port-0.11.1/x86_64/macos-workspace-smoke.json": {
+      "bytes": 2302,
+      "sha256": "c64d631f36a1d79ee5f6d97f4aab04df3060a4f0390564369d8d5dd28055c6e6"
+    },
+    "qa/macos-port-0.11.1/x86_64/pixels/canvas.png": {
+      "bytes": 19984,
+      "sha256": "c6aa672a100687808333a1cb6ce6b6a2d5ecd01fb2381f38af1f21257e524f66"
+    },
+    "qa/macos-port-0.11.1/x86_64/pixels/compositor.png": {
+      "bytes": 18322,
+      "sha256": "e7e82d1b5759a5db4f0687f17b252ce1ff92bb78f228710595202d3263c6d54f"
+    },
+    "qa/macos-port-0.11.1/x86_64/pixels/renderer.json": {
+      "bytes": 271,
+      "sha256": "2b7278924c22d50a1ce428fc407a61b5641f8f114aa2c37631829e25f8b3b04d"
+    },
+    "qa/macos-port-0.11.1/x86_64/pixels/soak.json": {
+      "bytes": 16714,
+      "sha256": "1d07c7dff86cdc4e0d67ac6595797f31c580094e1159782e9b79c9384f5fd349"
+    },
+    "qa/macos-port-0.11.1/x86_64/provenance.json": {
+      "bytes": 1441,
+      "sha256": "8eb75c5d34f0edb158872c46b525ff614b9de800310acb1af5bc92326d3ef11e"
+    },
+    "qa/macos-port-0.11.1/x86_64/updater/macos-public-updater.json": {
+      "bytes": 718,
+      "sha256": "59aef40628ce9f24c3ae39ad43d3d5d4b3272041d65b231d6767d36cb34750c3"
+    },
+    "qa/windows-daily-0.9/provenance.json": {
+      "bytes": 2052,
+      "sha256": "f5f731712e93539b215c54430ce9b95327da3d8ccbc1627f2e67a56c29251099"
+    },
+    "qa/windows-daily-0.9/public-release.json": {
+      "bytes": 848,
+      "sha256": "04f8e04668a59d035d07abc5ea621591d8fa83d0ac7a2ebcfc33f84df171f280"
+    },
+    "qa/windows-daily-0.9/windows-baseline-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-daily-0.9/windows-baseline-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-daily-0.9/windows-baseline-package-updates.png": {
+      "bytes": 42478,
+      "sha256": "92934ff4b888dada54ec8eb327a4538f205d545517639caf93ce1cf9dec5a288"
+    },
+    "qa/windows-daily-0.9/windows-baseline-package.json": {
+      "bytes": 874,
+      "sha256": "21d4803e0cf3ea42362938f0ea1ddcdb78e0a48d6c64bb803f4d710b811c6bfd"
+    },
+    "qa/windows-daily-0.9/windows-baseline-profile.json": {
+      "bytes": 339,
+      "sha256": "058376d7e6e2dd87ac134b60bac24e36534229cf139f3405d8ba03d0657f0008"
+    },
+    "qa/windows-daily-0.9/windows-installed-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-daily-0.9/windows-installed-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-daily-0.9/windows-installed-package-updates.png": {
+      "bytes": 42474,
+      "sha256": "d7205462fad81638bc64361526078bc59fc4c8c280f2310133b743275fc74cb6"
+    },
+    "qa/windows-daily-0.9/windows-installed-package.json": {
+      "bytes": 875,
+      "sha256": "1780ba7cefd0f3e786326ab55383a8f7d161d6a063fa255b36abcac5202c9e93"
+    },
+    "qa/windows-daily-0.9/windows-installer.json": {
+      "bytes": 695,
+      "sha256": "fc1f47b3a4401c86a45415a9779cf52e2f70d943d22711fe0044a64d7295e3c6"
+    },
+    "qa/windows-daily-0.9/windows-portable-native.json": {
+      "bytes": 1379,
+      "sha256": "80b7211805912b9aeef12cb5e0a809a02c4838132cb1ca6869b8f76eee080194"
+    },
+    "qa/windows-daily-0.9/windows-portable-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-daily-0.9/windows-portable-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-daily-0.9/windows-portable-package-updates.png": {
+      "bytes": 42474,
+      "sha256": "d7205462fad81638bc64361526078bc59fc4c8c280f2310133b743275fc74cb6"
+    },
+    "qa/windows-daily-0.9/windows-portable-package.json": {
+      "bytes": 875,
+      "sha256": "391435f6fe6414da07a3c7637a9b95a7386da2deac5c119aa869a7f0cf3a789f"
+    },
+    "qa/windows-daily-0.9/windows-portable-student.json": {
+      "bytes": 870,
+      "sha256": "7f363545a1635dd5d343953ad1c18fe1251979ef3e72a8af6aea927cf312f3ff"
+    },
+    "qa/windows-daily-0.9/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "cd7dfe5604c159cc741cb587ed02499fd0b2eb5356e0aa0f7b0ef1c2cea33dfc"
+    },
+    "qa/windows-daily-0.9/windows-profile-after-install.json": {
+      "bytes": 458,
+      "sha256": "dec4dd343ca14041a7e10a544a21f9c872f40294681dcbc383e0330049b7e9ba"
+    },
+    "qa/windows-daily-0.9/windows-profile-migration.json": {
+      "bytes": 458,
+      "sha256": "dec4dd343ca14041a7e10a544a21f9c872f40294681dcbc383e0330049b7e9ba"
+    },
+    "qa/windows-daily-0.9/windows-profile-relaunch.json": {
+      "bytes": 458,
+      "sha256": "dec4dd343ca14041a7e10a544a21f9c872f40294681dcbc383e0330049b7e9ba"
+    },
+    "qa/windows-daily-0.9/windows-profile-seed.json": {
+      "bytes": 339,
+      "sha256": "e40ec76677664e480bf23471d3be8aec04206bd88d753cd57a846ff7d9f5fde9"
+    },
+    "qa/windows-daily-0.9/windows-public-updater-client-0.8.0.json": {
+      "bytes": 669,
+      "sha256": "5d91cd5f535259c49e40e751b5bf63b4502269660f0550e67643f490e27277b1"
+    },
+    "qa/windows-daily-0.9/windows-public-updater-client-0.9.0.json": {
+      "bytes": 669,
+      "sha256": "92efca1a3460b94be8a1318272c4142783ff499924d4913d339e5d5984130095"
+    },
+    "qa/windows-daily-0.9/windows-taskbar-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-daily-0.9/windows-taskbar-package-mainframe.png": {
+      "bytes": 31377,
+      "sha256": "65a94c8413e47f2185168ad0b6b1c2222711a3007358f312b7226b9c720cd133"
+    },
+    "qa/windows-daily-0.9/windows-taskbar-package-updates.png": {
+      "bytes": 27240,
+      "sha256": "a27185fba4728047bb5c42336e8255dacef1bc2d7fcfb6001d7960181aec89bb"
+    },
+    "qa/windows-daily-0.9/windows-taskbar-package.json": {
+      "bytes": 867,
+      "sha256": "782d0326c7dc5e6dc9ec082fa9966b8ea96f48206bb27bc0baf7361da2eda758"
+    },
+    "qa/windows-daily-0.9/windows-workspace-bubble.png": {
+      "bytes": 9024,
+      "sha256": "c7c4fc6a02a630ae4fb2e87ab122df3763fabf27f32a57100070ce137f7196fa"
+    },
+    "qa/windows-daily-0.9/windows-workspace-planner.png": {
+      "bytes": 46318,
+      "sha256": "111d9b2a363eb576bb76cdc70b25aa74f855d9e616d5e6f7679f8b41608129c5"
+    },
+    "qa/windows-daily-0.9/windows-workspace-practice.png": {
+      "bytes": 39903,
+      "sha256": "f939fa43ef7507ea7c8fc016158e40318466fca76eb273db9e1d77c8e563513c"
+    },
+    "qa/windows-daily-0.9/windows-workspace-quick.png": {
+      "bytes": 17689,
+      "sha256": "226044a8c622b09e0b142f624f3523c5b89f5d7664bde29822c2a61170a6322c"
+    },
+    "qa/windows-daily-0.9/windows-workspace-small.png": {
+      "bytes": 38472,
+      "sha256": "a7f466a1819920bcc995dc95ce858f7ec931273523a5700000c61b473f472484"
+    },
+    "qa/windows-daily-0.9/windows-workspace-subjects.png": {
+      "bytes": 53508,
+      "sha256": "78a49239f163f3c4f5a5ff39658b8d8b7fef2850cd9b72ac75d485c51d66520c"
+    },
+    "qa/windows-daily-0.9/windows-workspace-syllabus-review.png": {
+      "bytes": 27368,
+      "sha256": "452ace1cb1896265e52ce11784ec274feaa4285ea1d384e8198a129b6538ae90"
+    },
+    "qa/windows-daily-0.9/windows-workspace-today.png": {
+      "bytes": 49637,
+      "sha256": "3ba4f0000d61b58e2eacac4d857cbfbeadcbfba6a956b87f936dc0babcbaa332"
+    },
+    "qa/windows-daily-0.9/windows-workspace-voice.png": {
+      "bytes": 47997,
+      "sha256": "1a8ec18bb5152b040e7a93282f470e850e2619d4f3127d8dfc4a2aa619f06b7a"
+    },
+    "qa/windows-daily-0.9/windows-workspace.json": {
+      "bytes": 2494,
+      "sha256": "881eea1a67a28f8b0475c987f579122afd68a9c5f8d5f2f75d92414322c4688e"
+    },
+    "qa/windows-macos-port-0.11.1/binary-verification.json": {
+      "bytes": 1061,
+      "sha256": "f803b6c47467d7650a571d909906d50f569069344636b1e321061cf056703126"
+    },
+    "qa/windows-macos-port-0.11.1/provenance.json": {
+      "bytes": 1375,
+      "sha256": "81e0174e1044d63d7ef7895e5155b0f0a62dbb272328a1219112d6c50194212a"
+    },
+    "qa/windows-macos-port-0.11.1/public-updater-44403892977.json": {
+      "bytes": 716,
+      "sha256": "2407fcf161886c24583399cd5aaa2e96681852794752c1cb7a31ecc8de7ace84"
+    },
+    "qa/windows-macos-port-0.11.1/public-updater-44403898040.json": {
+      "bytes": 671,
+      "sha256": "b723de32098cf1541a072961fd9cbcb36f1ef65fe9fe1c652a47592d071c47ce"
+    },
+    "qa/windows-macos-port-0.11.1/public-updater-mixed-feed.json": {
+      "bytes": 716,
+      "sha256": "2407fcf161886c24583399cd5aaa2e96681852794752c1cb7a31ecc8de7ace84"
+    },
+    "qa/windows-macos-port-0.11.1/windows-baseline-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-macos-port-0.11.1/windows-baseline-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-baseline-package-updates.png": {
+      "bytes": 34551,
+      "sha256": "e5ee8a70d9bbe71704b7f0747d76c197001403aeb2eefc957021590b9d50509a"
+    },
+    "qa/windows-macos-port-0.11.1/windows-baseline-package.json": {
+      "bytes": 877,
+      "sha256": "dcf81f4459c419f72cd4184be7ca5caf1ea1a405455cf1c2ce20a081ca041163"
+    },
+    "qa/windows-macos-port-0.11.1/windows-baseline-profile.json": {
+      "bytes": 341,
+      "sha256": "b4242cf655058b0195e41e5d72da422fa7c5d69b8d33432b61f6c051e81c8fb1"
+    },
+    "qa/windows-macos-port-0.11.1/windows-installed-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-macos-port-0.11.1/windows-installed-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-installed-package-updates.png": {
+      "bytes": 34545,
+      "sha256": "eceb5455f01664384cdae736b4e00250e95c18feef5785ba4163eea4e40bd726"
+    },
+    "qa/windows-macos-port-0.11.1/windows-installed-package.json": {
+      "bytes": 877,
+      "sha256": "620f8523d664532a92d1b378f881670a27d412bbb58017914d4c53bec0b6f0ab"
+    },
+    "qa/windows-macos-port-0.11.1/windows-installer.json": {
+      "bytes": 698,
+      "sha256": "33744110993c99bfa472508873fe31bcc99c99ddb3c4e0d6111a4d637f3a6166"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-native.json": {
+      "bytes": 1381,
+      "sha256": "174130f7aa8b87657bba3e2fd4c300bac8aa39b66c097b2487d1d87d5b39fd0e"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-package-updates.png": {
+      "bytes": 34545,
+      "sha256": "eceb5455f01664384cdae736b4e00250e95c18feef5785ba4163eea4e40bd726"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-package.json": {
+      "bytes": 877,
+      "sha256": "40475072886a5a3e119ffc686cb3ee5c0bfb2531f782fc5e2b7c9cd53ef9783b"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-student.json": {
+      "bytes": 871,
+      "sha256": "d30dc0c2fe3ccbd7464343533fe2815b7bdf27089cf1bd18c839accda4d30846"
+    },
+    "qa/windows-macos-port-0.11.1/windows-portable-voice.json": {
+      "bytes": 1117,
+      "sha256": "0cc2169bf45bea1b33fca999ce9721d909624dbb7e6ca028377d3a4a92a93146"
+    },
+    "qa/windows-macos-port-0.11.1/windows-profile-after-install.json": {
+      "bytes": 460,
+      "sha256": "3966b50724e180643430e0d085a3cdbf05bc09ddb9f9b0d79d7ca9993c4330cf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-profile-migration.json": {
+      "bytes": 460,
+      "sha256": "3966b50724e180643430e0d085a3cdbf05bc09ddb9f9b0d79d7ca9993c4330cf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-profile-relaunch.json": {
+      "bytes": 460,
+      "sha256": "3966b50724e180643430e0d085a3cdbf05bc09ddb9f9b0d79d7ca9993c4330cf"
+    },
+    "qa/windows-macos-port-0.11.1/windows-profile-seed.json": {
+      "bytes": 341,
+      "sha256": "bdaf7a90b2d4d267cc856cdb3d59f4519a1b353fa4c7b33f3c69ce60a2bf7fe4"
+    },
+    "qa/windows-macos-port-0.11.1/windows-school-assignments.png": {
+      "bytes": 26711,
+      "sha256": "601af6a9d94ec734ee50e3aac78a446ef9bb28386deb20d2b7b4be7b5bc8cd84"
+    },
+    "qa/windows-macos-port-0.11.1/windows-school-map.png": {
+      "bytes": 32441,
+      "sha256": "4fa902af67ec82a706e5ec56d1ae89926a8c1380a03451526fd48b39a2010753"
+    },
+    "qa/windows-macos-port-0.11.1/windows-school-notes.png": {
+      "bytes": 40452,
+      "sha256": "14360712be505b3cd93aabc070c528b30d0ee19a6399a7f57110310b9d700f7b"
+    },
+    "qa/windows-macos-port-0.11.1/windows-school-plan.png": {
+      "bytes": 40716,
+      "sha256": "3ca4a454d70f4cfb6f12ba1b14a2fa4fb672e49fc80ebd0517672eff976544c0"
+    },
+    "qa/windows-macos-port-0.11.1/windows-school.json": {
+      "bytes": 1166,
+      "sha256": "5193e3971ab6e4b465d6892ce338ead00457902a1d28279f0e5790d609e84e44"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support-courses.png": {
+      "bytes": 37951,
+      "sha256": "7a3a973b6e4818ba1bb65cc13dbec59bae91872cfd5019473f7cda7ec8f35442"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support-menu.png": {
+      "bytes": 17830,
+      "sha256": "88e4b75c22367be46627eccb45ae53ffa8a27459ec5c15cb537bef872ff87939"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support-settings.png": {
+      "bytes": 26397,
+      "sha256": "5477d4a850fdd7abb2bbc6d852e747a08b965044736132936dad798b787b4625"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support-weekly.png": {
+      "bytes": 20849,
+      "sha256": "bdc810e8d209d696b25a93dbc55537bf9c5a7d9d605c90d663f9d67b24064743"
+    },
+    "qa/windows-macos-port-0.11.1/windows-support.json": {
+      "bytes": 927,
+      "sha256": "a213577d23f07534d537354472ae5a1f9ff9739316a5ddc704f64582cb2debe8"
+    },
+    "qa/windows-macos-port-0.11.1/windows-taskbar-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-macos-port-0.11.1/windows-taskbar-package-mainframe.png": {
+      "bytes": 28760,
+      "sha256": "e0f3de4d782b527d2ed1593fb1a6d1c4e2b332841749a65525b14472589cd5fc"
+    },
+    "qa/windows-macos-port-0.11.1/windows-taskbar-package-updates.png": {
+      "bytes": 23643,
+      "sha256": "7a652037f8232fd593df59fd959e523d2b7113b9b9fb5ab7fc2c192ab9dfe3a0"
+    },
+    "qa/windows-macos-port-0.11.1/windows-taskbar-package.json": {
+      "bytes": 870,
+      "sha256": "28bc39d393a4fe8445fd268721c3cf331973f1cbc65811a98d58666260866d98"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-bubble.png": {
+      "bytes": 7706,
+      "sha256": "4e2fc3f48daa9489378759a49062f67b81aaaf474054d646edd323090de4af2a"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-planner.png": {
+      "bytes": 39339,
+      "sha256": "611edbab0a6441ac92cacc01b03fdadb9cbaa26230002ce8bcf04928f42f1b20"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-practice.png": {
+      "bytes": 35032,
+      "sha256": "54e37f9b27fb7fdd3c4e42d714ab118e5740fc3320671c6fdec75f160f216234"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-quick.png": {
+      "bytes": 13199,
+      "sha256": "f1c5de426db3b9afffa6f3240b527cf2116cffdf31071bde282845f41ed751d9"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-small.png": {
+      "bytes": 37462,
+      "sha256": "ce19d4eb446a6d56cb8751c742d9cdc29d1414a3786c4b911ca4a7be26b16e0a"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-subjects.png": {
+      "bytes": 46860,
+      "sha256": "1214a830e86ff39f266c71250c1e82fc9f516ff0ca6363e884a3263f4bbf827e"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-syllabus-review.png": {
+      "bytes": 26634,
+      "sha256": "d8c01ee8cfa3e9a557edb6a78098b8b141593a7b4d99606c013cdcc6034cea4c"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-today.png": {
+      "bytes": 42290,
+      "sha256": "c40a262544f2eff0d9692219f13a04391d8773d82e0d97c740b6b53747f550d5"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace-voice.png": {
+      "bytes": 40593,
+      "sha256": "69409627e9fc5ab5950da0d895307304289ebd617159827dc9f77246d41062ac"
+    },
+    "qa/windows-macos-port-0.11.1/windows-workspace.json": {
+      "bytes": 2496,
+      "sha256": "536973646cfa46a796a54be4358937fcb2c33c78e7dae91217324a9e25d9214e"
+    },
+    "qa/windows-macos-port-0.11.1/windows-youtube.json": {
+      "bytes": 357,
+      "sha256": "f47d8f3a7300e803a6babad1c4f75c00736c9e4e3f77d79c6494bc3f9c64092e"
+    },
+    "qa/windows-menu-0.10.1/binary-verification.json": {
+      "bytes": 1061,
+      "sha256": "5023e4a6a861c0fbabf98d7a6a8275883e74fd42b13b861a41d817b4a0067230"
+    },
+    "qa/windows-menu-0.10.1/provenance.json": {
+      "bytes": 1202,
+      "sha256": "4f942df59b0763f7723291eded1b7e4ff531dbc94534333bd137129180be1b26"
+    },
+    "qa/windows-menu-0.10.1/public-updater-0.json": {
+      "bytes": 671,
+      "sha256": "2b43253773a8a855fef5b54f55fd2575491094fd62be33d0ae80a12038098bcf"
+    },
+    "qa/windows-menu-0.10.1/public-updater-1.json": {
+      "bytes": 671,
+      "sha256": "672f95603c1c48a29a12c61da7d62ed1bcb05fd671375b0f1d7eef7d46fba268"
+    },
+    "qa/windows-menu-0.10.1/windows-baseline-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-menu-0.10.1/windows-baseline-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-menu-0.10.1/windows-baseline-package-updates.png": {
+      "bytes": 34541,
+      "sha256": "1d93fb5cbbe43503aa42a9e0ae051899e8a2d65d96bfd7a605c71a058c1336ba"
+    },
+    "qa/windows-menu-0.10.1/windows-baseline-package.json": {
+      "bytes": 877,
+      "sha256": "03008241d33caad792d2ef8b349c164d88310cf9acbec66c7e9545adbfb58254"
+    },
+    "qa/windows-menu-0.10.1/windows-baseline-profile.json": {
+      "bytes": 341,
+      "sha256": "3b73dba02a6bbba91f30b6be69df4c587106e7caf8ac79d7bccbffa9167855c4"
+    },
+    "qa/windows-menu-0.10.1/windows-installed-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-menu-0.10.1/windows-installed-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-menu-0.10.1/windows-installed-package-updates.png": {
+      "bytes": 34505,
+      "sha256": "0412779cd602380b4b436ea64c889740cccee8a6f5928d86238c89e55708f661"
+    },
+    "qa/windows-menu-0.10.1/windows-installed-package.json": {
+      "bytes": 877,
+      "sha256": "86fbe7eee8872a9b2b625a3eecd49b0cf51113d58343839f8205ce750c71ae1f"
+    },
+    "qa/windows-menu-0.10.1/windows-installer.json": {
+      "bytes": 698,
+      "sha256": "901a9b5997b4d73a41a704b9fd1549e7f79c58fa2e2fc171c284d018c5426500"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-native.json": {
+      "bytes": 1381,
+      "sha256": "ceb061002a4edbab4959c9827497157d26d92ed9bbfb723816060a14aa46129c"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-package-updates.png": {
+      "bytes": 34505,
+      "sha256": "0412779cd602380b4b436ea64c889740cccee8a6f5928d86238c89e55708f661"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-package.json": {
+      "bytes": 877,
+      "sha256": "a2f138b94ebe182351ce9237a93a60c831e03c851e5ba2071e1ce8e6054b9c48"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-student.json": {
+      "bytes": 871,
+      "sha256": "e1f8f187cb4d69cb4a0f75e253f8b70e361b982b016c2ed24c91f8c1cbb84282"
+    },
+    "qa/windows-menu-0.10.1/windows-portable-voice.json": {
+      "bytes": 1117,
+      "sha256": "2fb469cad99937171d7df6d169581e218c2bdfe4727067e4401aef3ee4786cbc"
+    },
+    "qa/windows-menu-0.10.1/windows-profile-after-install.json": {
+      "bytes": 460,
+      "sha256": "e7a578e3a73993872b3ff2ba8ef3e67a10d536399f7ac0ca6eb129bb368c7b22"
+    },
+    "qa/windows-menu-0.10.1/windows-profile-migration.json": {
+      "bytes": 460,
+      "sha256": "e7a578e3a73993872b3ff2ba8ef3e67a10d536399f7ac0ca6eb129bb368c7b22"
+    },
+    "qa/windows-menu-0.10.1/windows-profile-relaunch.json": {
+      "bytes": 460,
+      "sha256": "e7a578e3a73993872b3ff2ba8ef3e67a10d536399f7ac0ca6eb129bb368c7b22"
+    },
+    "qa/windows-menu-0.10.1/windows-profile-seed.json": {
+      "bytes": 341,
+      "sha256": "3de4b9b8d6a78e20d8c4502f09e65b1c420321f11b52deeb6802c0ebd0ea6dcb"
+    },
+    "qa/windows-menu-0.10.1/windows-support-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-menu-0.10.1/windows-support-courses.png": {
+      "bytes": 37951,
+      "sha256": "7a3a973b6e4818ba1bb65cc13dbec59bae91872cfd5019473f7cda7ec8f35442"
+    },
+    "qa/windows-menu-0.10.1/windows-support-menu.png": {
+      "bytes": 17830,
+      "sha256": "88e4b75c22367be46627eccb45ae53ffa8a27459ec5c15cb537bef872ff87939"
+    },
+    "qa/windows-menu-0.10.1/windows-support-settings.png": {
+      "bytes": 26821,
+      "sha256": "df843251cea9a0a070a37061cfca999961b73f596836efc7d36f68ce8530d3ef"
+    },
+    "qa/windows-menu-0.10.1/windows-support-weekly.png": {
+      "bytes": 20800,
+      "sha256": "40aef35a319863802919a3e58b6ad5c34ddcc9e44653575bfaa31c3c41e850df"
+    },
+    "qa/windows-menu-0.10.1/windows-support.json": {
+      "bytes": 927,
+      "sha256": "3ed01b000404790716227abc5093ece0273a87feb8fde821084e335079c746ee"
+    },
+    "qa/windows-menu-0.10.1/windows-taskbar-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-menu-0.10.1/windows-taskbar-package-mainframe.png": {
+      "bytes": 28760,
+      "sha256": "e0f3de4d782b527d2ed1593fb1a6d1c4e2b332841749a65525b14472589cd5fc"
+    },
+    "qa/windows-menu-0.10.1/windows-taskbar-package-updates.png": {
+      "bytes": 23693,
+      "sha256": "665531e8885f0a16aa41019f8a075db05e0b73e02b9d360c2853f8374ec41e0a"
+    },
+    "qa/windows-menu-0.10.1/windows-taskbar-package.json": {
+      "bytes": 870,
+      "sha256": "3c4e0e430213b2ee27866b9ed355e1dcd071c1493ddc8ec95424233b495fd28c"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-bubble.png": {
+      "bytes": 7706,
+      "sha256": "4e2fc3f48daa9489378759a49062f67b81aaaf474054d646edd323090de4af2a"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-planner.png": {
+      "bytes": 39421,
+      "sha256": "524bbd9e506fbb38a9f6d36ebae5eefaa5fa060c3fde349dfd8ef4eee4ed6ed5"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-practice.png": {
+      "bytes": 35032,
+      "sha256": "54e37f9b27fb7fdd3c4e42d714ab118e5740fc3320671c6fdec75f160f216234"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-quick.png": {
+      "bytes": 13199,
+      "sha256": "f1c5de426db3b9afffa6f3240b527cf2116cffdf31071bde282845f41ed751d9"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-small.png": {
+      "bytes": 37462,
+      "sha256": "ce19d4eb446a6d56cb8751c742d9cdc29d1414a3786c4b911ca4a7be26b16e0a"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-subjects.png": {
+      "bytes": 46860,
+      "sha256": "1214a830e86ff39f266c71250c1e82fc9f516ff0ca6363e884a3263f4bbf827e"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-syllabus-review.png": {
+      "bytes": 26466,
+      "sha256": "a120eacc5defad1d19c8c6a6143319543cf74dee24179a7811f9e3db5177e976"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-today.png": {
+      "bytes": 40418,
+      "sha256": "11fb90a9ac19984f2d4e207eef1f2712ab6550b0c1a81bab41dcca8081cab125"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace-voice.png": {
+      "bytes": 40593,
+      "sha256": "69409627e9fc5ab5950da0d895307304289ebd617159827dc9f77246d41062ac"
+    },
+    "qa/windows-menu-0.10.1/windows-workspace.json": {
+      "bytes": 2495,
+      "sha256": "a9ccc466f4d538304c1c03ebc7f198ac158c95e0d6f4a438f7bee3ccbb34f1b3"
+    },
+    "qa/windows-menu-0.10.1/windows-youtube.json": {
+      "bytes": 357,
+      "sha256": "86f6d4b05225a9c18901d607ffce3191b032f75e0b669cc0792199c0fd3405e5"
+    },
+    "qa/windows-package-verified/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "493415c230b3f57cf7dd7bbdcb53a0b7ff698c517fcd301c15be2a17a04113de"
+    },
+    "qa/windows-package-verified/build-info.json": {
+      "bytes": 242,
+      "sha256": "28335d5e66999b5c2aaa80e12dcbcb33f89d2b8f486988c2dd5f78aa0605d11d"
+    },
+    "qa/windows-package-verified/windows-installed-package.json": {
+      "bytes": 675,
+      "sha256": "64dc474d89bf8a3b3b26e62ecc1d1b649a7707486b9294dfe5193e281f8930ca"
+    },
+    "qa/windows-package-verified/windows-installer.json": {
+      "bytes": 224,
+      "sha256": "791428ce49130e2d8e97286bd45667920f782bd483ff63aa19a86d2489131693"
+    },
+    "qa/windows-package-verified/windows-portable-native.json": {
+      "bytes": 1379,
+      "sha256": "314e8812865875899015391192f51d662231967b919c311a5965c87bf95c8d1a"
+    },
+    "qa/windows-package-verified/windows-portable-package.json": {
+      "bytes": 675,
+      "sha256": "75b11b8d3189eb778f8af03ae323b14cb996d6f49645f2b0db6abd5cc1795eb8"
+    },
+    "qa/windows-package-verified/windows-portable-student.json": {
+      "bytes": 870,
+      "sha256": "971ff8361e68bb3d3b46e2c4e635d40478053621429f7f84bbb3e16a3d6a8311"
+    },
+    "qa/windows-package-verified/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "4996b979369b28c1d27658e5c8865cab5cdd04ba5fc5603544321544dad3d6fc"
+    },
+    "qa/windows-persistence-public-updater/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "da6a186286c7ffe8d2b8c354537b757f2357129232f34335442a09cbe9684780"
+    },
+    "qa/windows-persistence-public-updater/build-info.json": {
+      "bytes": 242,
+      "sha256": "18ea03e9d2909792bb8d255b4f0fbe146fe45d33f13cfec2e3a40b1ecddf8ec3"
+    },
+    "qa/windows-persistence-public-updater/windows-baseline-package.json": {
+      "bytes": 756,
+      "sha256": "1dbe0089eb70ff29544f24042c08b6d4b7dd737fc7b07d3605eb0ed1a032a722"
+    },
+    "qa/windows-persistence-public-updater/windows-installed-package.json": {
+      "bytes": 874,
+      "sha256": "7492f7df3fdd024efcfabf9d796322ccd02f1c825982b7abe7bb42b9d58b7246"
+    },
+    "qa/windows-persistence-public-updater/windows-installer.json": {
+      "bytes": 550,
+      "sha256": "1f33c110e7cbce3c4a0f1b8a24d487e4c8dcc4e73fd60de071dd3525d4b6fc56"
+    },
+    "qa/windows-persistence-public-updater/windows-portable-native.json": {
+      "bytes": 1379,
+      "sha256": "69dfe3431e9e32baa520795a54efa7e588ab54cef1169d4590c7ccc34a2df7b1"
+    },
+    "qa/windows-persistence-public-updater/windows-portable-package.json": {
+      "bytes": 875,
+      "sha256": "cf5fe08f3014361dc00ac1683ab28e563d9506cdb9a283cd651d02c40340265e"
+    },
+    "qa/windows-persistence-public-updater/windows-portable-student.json": {
+      "bytes": 870,
+      "sha256": "842b9109220956f1a1eee3ada2e265c4c8003305b37da5ee4a2839dd3f12f0a6"
+    },
+    "qa/windows-persistence-public-updater/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "cccd9948ad389a129efa417a407959feb7ab202b6671fd68c8683d7a729afc25"
+    },
+    "qa/windows-persistence-public-updater/windows-profile-after-install.json": {
+      "bytes": 415,
+      "sha256": "af34d4f59ef5b6b7105b59345f5fea823f125241d6a7345e64496fd824b09430"
+    },
+    "qa/windows-persistence-public-updater/windows-profile-relaunch.json": {
+      "bytes": 415,
+      "sha256": "af34d4f59ef5b6b7105b59345f5fea823f125241d6a7345e64496fd824b09430"
+    },
+    "qa/windows-persistence-public-updater/windows-profile-seed.json": {
+      "bytes": 293,
+      "sha256": "5d7518916bc4ee8b6674b14e05bbdef0bdd82e870b001ad4ee3baccdae083739"
+    },
+    "qa/windows-persistence-public-updater/windows-public-updater.json": {
+      "bytes": 669,
+      "sha256": "ed959ec510c973d562e5f4d620b50bb0476f325eb1d451edf9996324bb1512a1"
+    },
+    "qa/windows-persistence-public-updater/windows-taskbar-package.json": {
+      "bytes": 867,
+      "sha256": "6a5c19fd8461a8d7f47aefb22152890c00b1e32a39b399fa8666df48bbd0858f"
+    },
+    "qa/windows-school-0.11/binary-verification.json": {
+      "bytes": 1061,
+      "sha256": "ad3bfe4fdbceea497b738e2082bd3d9db0a6ca595a1a55bdb356630000a263c1"
+    },
+    "qa/windows-school-0.11/provenance.json": {
+      "bytes": 1224,
+      "sha256": "00cf9f8ad1aca1ac74dfbf7acb13ccdf9cb5d9ac7255c7bd0548203a142da107"
+    },
+    "qa/windows-school-0.11/public-updater-44136246268.json": {
+      "bytes": 671,
+      "sha256": "554069c59127d7938248cb4cae747fb17ba86dcc781b50d91c81f7229b0443cd"
+    },
+    "qa/windows-school-0.11/public-updater-44136249742.json": {
+      "bytes": 671,
+      "sha256": "a0ec7d9c9610560b377e1c7998b7c59692dadecc0735832668b8c77f6be91f26"
+    },
+    "qa/windows-school-0.11/windows-baseline-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-school-0.11/windows-baseline-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-school-0.11/windows-baseline-package-updates.png": {
+      "bytes": 34505,
+      "sha256": "0412779cd602380b4b436ea64c889740cccee8a6f5928d86238c89e55708f661"
+    },
+    "qa/windows-school-0.11/windows-baseline-package.json": {
+      "bytes": 877,
+      "sha256": "a3d771c77085b9701a5e6338dc0eb25d2614663c8bd45669c2e3c1ee3f508c40"
+    },
+    "qa/windows-school-0.11/windows-baseline-profile.json": {
+      "bytes": 341,
+      "sha256": "3de4b9b8d6a78e20d8c4502f09e65b1c420321f11b52deeb6802c0ebd0ea6dcb"
+    },
+    "qa/windows-school-0.11/windows-installed-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-school-0.11/windows-installed-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-school-0.11/windows-installed-package-updates.png": {
+      "bytes": 34551,
+      "sha256": "e5ee8a70d9bbe71704b7f0747d76c197001403aeb2eefc957021590b9d50509a"
+    },
+    "qa/windows-school-0.11/windows-installed-package.json": {
+      "bytes": 877,
+      "sha256": "1e4688e5cc8841f90d84eb6bd9618b54b2279949b74316349f59610102d3ab9c"
+    },
+    "qa/windows-school-0.11/windows-installer.json": {
+      "bytes": 698,
+      "sha256": "43b4b2edabc698460cca7b150c6879fe04238faebc01b22a0131db6f4cd46ce2"
+    },
+    "qa/windows-school-0.11/windows-portable-native.json": {
+      "bytes": 1382,
+      "sha256": "39f7ccfab6064ed828b6041d99ccc6c7599aecf0080522e855baa6eb45feb2dc"
+    },
+    "qa/windows-school-0.11/windows-portable-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-school-0.11/windows-portable-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-school-0.11/windows-portable-package-updates.png": {
+      "bytes": 34551,
+      "sha256": "e5ee8a70d9bbe71704b7f0747d76c197001403aeb2eefc957021590b9d50509a"
+    },
+    "qa/windows-school-0.11/windows-portable-package.json": {
+      "bytes": 877,
+      "sha256": "a3fdb106fe5c9137c66ef49ea405e3e68150c9f0d337b241e5b1c7379a259106"
+    },
+    "qa/windows-school-0.11/windows-portable-student.json": {
+      "bytes": 871,
+      "sha256": "366617c75f9f2339055179d372f190789b07ba020dc08744ae27dc7d510cc984"
+    },
+    "qa/windows-school-0.11/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "c544f51c1a38612565387c76aa7b37b0c09f9ee8fc78a00d775a4dbb5608a4c1"
+    },
+    "qa/windows-school-0.11/windows-profile-after-install.json": {
+      "bytes": 460,
+      "sha256": "de2115d8753b450b2caff9f1ea908e48b5eebbc2d22bcd3bfcb9ae5772bb9e82"
+    },
+    "qa/windows-school-0.11/windows-profile-migration.json": {
+      "bytes": 460,
+      "sha256": "de2115d8753b450b2caff9f1ea908e48b5eebbc2d22bcd3bfcb9ae5772bb9e82"
+    },
+    "qa/windows-school-0.11/windows-profile-relaunch.json": {
+      "bytes": 460,
+      "sha256": "de2115d8753b450b2caff9f1ea908e48b5eebbc2d22bcd3bfcb9ae5772bb9e82"
+    },
+    "qa/windows-school-0.11/windows-profile-seed.json": {
+      "bytes": 341,
+      "sha256": "b4242cf655058b0195e41e5d72da422fa7c5d69b8d33432b61f6c051e81c8fb1"
+    },
+    "qa/windows-school-0.11/windows-school-assignments.png": {
+      "bytes": 26711,
+      "sha256": "601af6a9d94ec734ee50e3aac78a446ef9bb28386deb20d2b7b4be7b5bc8cd84"
+    },
+    "qa/windows-school-0.11/windows-school-map.png": {
+      "bytes": 32471,
+      "sha256": "de0bf3c740b7c1e5c42c37c3bb73df6ad19f67b5fc80c65674b03b7d705be8a8"
+    },
+    "qa/windows-school-0.11/windows-school-notes.png": {
+      "bytes": 40452,
+      "sha256": "14360712be505b3cd93aabc070c528b30d0ee19a6399a7f57110310b9d700f7b"
+    },
+    "qa/windows-school-0.11/windows-school-plan.png": {
+      "bytes": 40310,
+      "sha256": "723318f0605dd22e8f878510f933ff7857a23b0ac2b3d6e8481f97f41ee873f9"
+    },
+    "qa/windows-school-0.11/windows-school.json": {
+      "bytes": 1166,
+      "sha256": "df23fe5b568878cbd77774d3ebf1a687f485e4c2dcf5189afe69c0a92a4e22d8"
+    },
+    "qa/windows-school-0.11/windows-support-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-school-0.11/windows-support-courses.png": {
+      "bytes": 37951,
+      "sha256": "7a3a973b6e4818ba1bb65cc13dbec59bae91872cfd5019473f7cda7ec8f35442"
+    },
+    "qa/windows-school-0.11/windows-support-menu.png": {
+      "bytes": 17830,
+      "sha256": "88e4b75c22367be46627eccb45ae53ffa8a27459ec5c15cb537bef872ff87939"
+    },
+    "qa/windows-school-0.11/windows-support-settings.png": {
+      "bytes": 26397,
+      "sha256": "5477d4a850fdd7abb2bbc6d852e747a08b965044736132936dad798b787b4625"
+    },
+    "qa/windows-school-0.11/windows-support-weekly.png": {
+      "bytes": 20800,
+      "sha256": "40aef35a319863802919a3e58b6ad5c34ddcc9e44653575bfaa31c3c41e850df"
+    },
+    "qa/windows-school-0.11/windows-support.json": {
+      "bytes": 927,
+      "sha256": "75d22e202b7e020f1883b1b959236270b1ff320547a4b9c74ab3843f7ac103da"
+    },
+    "qa/windows-school-0.11/windows-taskbar-package-avatar.png": {
+      "bytes": 14788,
+      "sha256": "3bfd784a3b2db9067c7133aedc3d3cf678cf481c285c8908e145a45ed80d7d9e"
+    },
+    "qa/windows-school-0.11/windows-taskbar-package-mainframe.png": {
+      "bytes": 28760,
+      "sha256": "e0f3de4d782b527d2ed1593fb1a6d1c4e2b332841749a65525b14472589cd5fc"
+    },
+    "qa/windows-school-0.11/windows-taskbar-package-updates.png": {
+      "bytes": 23716,
+      "sha256": "47762edf0e920617a0ac41786aa7e1524835edfbd5deb45eb7572f246be5f0e1"
+    },
+    "qa/windows-school-0.11/windows-taskbar-package.json": {
+      "bytes": 870,
+      "sha256": "f2ca2edb4e52b992b79c25ac868a16db1159acf53f5d7a9be250b512afcf8e8f"
+    },
+    "qa/windows-school-0.11/windows-workspace-bubble.png": {
+      "bytes": 7706,
+      "sha256": "4e2fc3f48daa9489378759a49062f67b81aaaf474054d646edd323090de4af2a"
+    },
+    "qa/windows-school-0.11/windows-workspace-planner.png": {
+      "bytes": 39352,
+      "sha256": "f48196f902e98faeb5a68a74b1b175f4e66e4a76b9df79002df95561373e66cb"
+    },
+    "qa/windows-school-0.11/windows-workspace-practice.png": {
+      "bytes": 35032,
+      "sha256": "54e37f9b27fb7fdd3c4e42d714ab118e5740fc3320671c6fdec75f160f216234"
+    },
+    "qa/windows-school-0.11/windows-workspace-quick.png": {
+      "bytes": 13199,
+      "sha256": "f1c5de426db3b9afffa6f3240b527cf2116cffdf31071bde282845f41ed751d9"
+    },
+    "qa/windows-school-0.11/windows-workspace-small.png": {
+      "bytes": 37462,
+      "sha256": "ce19d4eb446a6d56cb8751c742d9cdc29d1414a3786c4b911ca4a7be26b16e0a"
+    },
+    "qa/windows-school-0.11/windows-workspace-subjects.png": {
+      "bytes": 46860,
+      "sha256": "1214a830e86ff39f266c71250c1e82fc9f516ff0ca6363e884a3263f4bbf827e"
+    },
+    "qa/windows-school-0.11/windows-workspace-syllabus-review.png": {
+      "bytes": 26571,
+      "sha256": "b86908157b2297c0055013509a66ba65d578b904c4b8d0d36d8ab125a44b8329"
+    },
+    "qa/windows-school-0.11/windows-workspace-today.png": {
+      "bytes": 42213,
+      "sha256": "7360e2591b70ef400ebce84b8ad0c58267b15398fb97b6834d31bf382428a980"
+    },
+    "qa/windows-school-0.11/windows-workspace-voice.png": {
+      "bytes": 40593,
+      "sha256": "69409627e9fc5ab5950da0d895307304289ebd617159827dc9f77246d41062ac"
+    },
+    "qa/windows-school-0.11/windows-workspace.json": {
+      "bytes": 2496,
+      "sha256": "49928fafbd8c6379e7333a68bd52d4b9544cb2aece490d1981005ec3e8659240"
+    },
+    "qa/windows-school-0.11/windows-youtube.json": {
+      "bytes": 357,
+      "sha256": "a1e8f371fe8ba4fa658d66140598b72e3e2709a059f10b6a08e77f78a58630f9"
+    },
+    "qa/windows-student-0.10/binary-verification.json": {
+      "bytes": 1061,
+      "sha256": "c9e0ddebbcc53b179af9aaf4cf6ac5d66b7212f8ea4791df6d1d6e17003a64b5"
+    },
+    "qa/windows-student-0.10/provenance.json": {
+      "bytes": 1389,
+      "sha256": "4e8bf0fa92a1855ba6731f619150efe51d2fd7ac1c0eb51f8fecbc0f46af9ed2"
+    },
+    "qa/windows-student-0.10/public-updater-0.json": {
+      "bytes": 671,
+      "sha256": "a6d306517785611fd979b65ae2baaceab3eac72dd46062d42f6716afffcdadef"
+    },
+    "qa/windows-student-0.10/public-updater-1.json": {
+      "bytes": 670,
+      "sha256": "2925d11d2d3548a54c3e9efff984891e40c0aacb9ddf55ceb61d8505a07d79d1"
+    },
+    "qa/windows-student-0.10/windows-baseline-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-student-0.10/windows-baseline-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-student-0.10/windows-baseline-package-updates.png": {
+      "bytes": 42474,
+      "sha256": "d7205462fad81638bc64361526078bc59fc4c8c280f2310133b743275fc74cb6"
+    },
+    "qa/windows-student-0.10/windows-baseline-package.json": {
+      "bytes": 876,
+      "sha256": "2532d3027d695310610e53584f08f5072f0157f008d32b8bab5f3cd57adb15db"
+    },
+    "qa/windows-student-0.10/windows-baseline-profile.json": {
+      "bytes": 340,
+      "sha256": "20f72b804fd0ed00891d8c9f7736165a0aa027fa9049428dedf21eda61de72bf"
+    },
+    "qa/windows-student-0.10/windows-installed-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-student-0.10/windows-installed-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-student-0.10/windows-installed-package-updates.png": {
+      "bytes": 34541,
+      "sha256": "1d93fb5cbbe43503aa42a9e0ae051899e8a2d65d96bfd7a605c71a058c1336ba"
+    },
+    "qa/windows-student-0.10/windows-installed-package.json": {
+      "bytes": 877,
+      "sha256": "9024f8ab9f3894e16538cbceb8be2b13656bda644c998f68736e7190943c5c2d"
+    },
+    "qa/windows-student-0.10/windows-installer.json": {
+      "bytes": 697,
+      "sha256": "b060a0e1f85496037a96b7c56c6f075bb1a63b6a3aa6681741cfd242f472a382"
+    },
+    "qa/windows-student-0.10/windows-portable-native.json": {
+      "bytes": 1361,
+      "sha256": "164d438bc9c27934b9112d7986eab39d949d4dc9d0cde5cf90bd33e0d3ccbde9"
+    },
+    "qa/windows-student-0.10/windows-portable-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-student-0.10/windows-portable-package-mainframe.png": {
+      "bytes": 41259,
+      "sha256": "9e23434b2927b321c42a580cbb41d22c01618f48e0c3851a9860ae2c31be6bdf"
+    },
+    "qa/windows-student-0.10/windows-portable-package-updates.png": {
+      "bytes": 34541,
+      "sha256": "1d93fb5cbbe43503aa42a9e0ae051899e8a2d65d96bfd7a605c71a058c1336ba"
+    },
+    "qa/windows-student-0.10/windows-portable-package.json": {
+      "bytes": 877,
+      "sha256": "1875caf938187faaf8c988329af08f4a40ea16cd12fab02a36eee81ebe93d8d7"
+    },
+    "qa/windows-student-0.10/windows-portable-student.json": {
+      "bytes": 871,
+      "sha256": "4b794c51a7c041465ffcf461f566c309ef261294549921a5a67e97b82aae4cd7"
+    },
+    "qa/windows-student-0.10/windows-portable-voice.json": {
+      "bytes": 1117,
+      "sha256": "2fb469cad99937171d7df6d169581e218c2bdfe4727067e4401aef3ee4786cbc"
+    },
+    "qa/windows-student-0.10/windows-profile-after-install.json": {
+      "bytes": 460,
+      "sha256": "39c2476f6adf331399716eca1ce3bd977039104b26bfc0b340dbb2c90dd41917"
+    },
+    "qa/windows-student-0.10/windows-profile-migration.json": {
+      "bytes": 460,
+      "sha256": "39c2476f6adf331399716eca1ce3bd977039104b26bfc0b340dbb2c90dd41917"
+    },
+    "qa/windows-student-0.10/windows-profile-relaunch.json": {
+      "bytes": 460,
+      "sha256": "39c2476f6adf331399716eca1ce3bd977039104b26bfc0b340dbb2c90dd41917"
+    },
+    "qa/windows-student-0.10/windows-profile-seed.json": {
+      "bytes": 341,
+      "sha256": "3b73dba02a6bbba91f30b6be69df4c587106e7caf8ac79d7bccbffa9167855c4"
+    },
+    "qa/windows-student-0.10/windows-support-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-student-0.10/windows-support-courses.png": {
+      "bytes": 37510,
+      "sha256": "fdb7e7c23e407416f8ed7fe585fc7f0352b71a7e765e4bfa488b1d239f060f31"
+    },
+    "qa/windows-student-0.10/windows-support-weekly.png": {
+      "bytes": 20800,
+      "sha256": "40aef35a319863802919a3e58b6ad5c34ddcc9e44653575bfaa31c3c41e850df"
+    },
+    "qa/windows-student-0.10/windows-support.json": {
+      "bytes": 821,
+      "sha256": "8adf65d8b36f25530dc4a2601c0e24e82e4c8eb38fda90fbf7a59c6395a6d883"
+    },
+    "qa/windows-student-0.10/windows-taskbar-package-avatar.png": {
+      "bytes": 17943,
+      "sha256": "aeaf20a565b12bf20b10a36529e7f249b3ff91a27bce7ae62b9db84e2d1daeeb"
+    },
+    "qa/windows-student-0.10/windows-taskbar-package-mainframe.png": {
+      "bytes": 28760,
+      "sha256": "e0f3de4d782b527d2ed1593fb1a6d1c4e2b332841749a65525b14472589cd5fc"
+    },
+    "qa/windows-student-0.10/windows-taskbar-package-updates.png": {
+      "bytes": 23722,
+      "sha256": "6ee726e9be49b9577400eddf4e37eee11fbbc549cd4b5aa9301f6bf49c752b99"
+    },
+    "qa/windows-student-0.10/windows-taskbar-package.json": {
+      "bytes": 870,
+      "sha256": "611a78d0b7c16f8bd10773f24dc61a0c9e73cae74d36d1a9d3786dbf6ba0b079"
+    },
+    "qa/windows-student-0.10/windows-workspace-bubble.png": {
+      "bytes": 7706,
+      "sha256": "4e2fc3f48daa9489378759a49062f67b81aaaf474054d646edd323090de4af2a"
+    },
+    "qa/windows-student-0.10/windows-workspace-planner.png": {
+      "bytes": 39417,
+      "sha256": "3cccd1305cc83339caa8d3b22432fb0b5a4b000f14a6e8bba5d3f91ebb4fac51"
+    },
+    "qa/windows-student-0.10/windows-workspace-practice.png": {
+      "bytes": 35032,
+      "sha256": "54e37f9b27fb7fdd3c4e42d714ab118e5740fc3320671c6fdec75f160f216234"
+    },
+    "qa/windows-student-0.10/windows-workspace-quick.png": {
+      "bytes": 13199,
+      "sha256": "f1c5de426db3b9afffa6f3240b527cf2116cffdf31071bde282845f41ed751d9"
+    },
+    "qa/windows-student-0.10/windows-workspace-small.png": {
+      "bytes": 37462,
+      "sha256": "ce19d4eb446a6d56cb8751c742d9cdc29d1414a3786c4b911ca4a7be26b16e0a"
+    },
+    "qa/windows-student-0.10/windows-workspace-subjects.png": {
+      "bytes": 46860,
+      "sha256": "1214a830e86ff39f266c71250c1e82fc9f516ff0ca6363e884a3263f4bbf827e"
+    },
+    "qa/windows-student-0.10/windows-workspace-syllabus-review.png": {
+      "bytes": 26445,
+      "sha256": "4ebf60bc9c7800a2c8980ef2bad97ed407552d5cc9c1f68efc31973aabc6caed"
+    },
+    "qa/windows-student-0.10/windows-workspace-today.png": {
+      "bytes": 39989,
+      "sha256": "2db346271c7ff9681cc6a417c03ee4dfb8e1e0810156d033ae276b9887a92d81"
+    },
+    "qa/windows-student-0.10/windows-workspace-voice.png": {
+      "bytes": 40593,
+      "sha256": "69409627e9fc5ab5950da0d895307304289ebd617159827dc9f77246d41062ac"
+    },
+    "qa/windows-student-0.10/windows-workspace.json": {
+      "bytes": 2496,
+      "sha256": "acd8de32c70c7e0d51700f04772badad3c5c48f9fa8c34be14b927b9b1c3e320"
+    },
+    "qa/windows-student-0.10/windows-youtube.json": {
+      "bytes": 357,
+      "sha256": "59207610cc3d069138e7c7dab95895471a5028df6255ca3030ce21f178fe3404"
+    },
+    "qa/windows-updater-verified/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "3d7987f144aebf54f9ef4607c2673fca81ef1a12fb63d84a0615121fb72693f4"
+    },
+    "qa/windows-updater-verified/build-info.json": {
+      "bytes": 242,
+      "sha256": "a2eb9beee17430079a9e910ce8ba5ca3e6aa4ff8a4e1980877061e0524b99596"
+    },
+    "qa/windows-updater-verified/windows-baseline-package.json": {
+      "bytes": 675,
+      "sha256": "64dc474d89bf8a3b3b26e62ecc1d1b649a7707486b9294dfe5193e281f8930ca"
+    },
+    "qa/windows-updater-verified/windows-installed-package.json": {
+      "bytes": 756,
+      "sha256": "04bb18865f0429dc00d16718ccda2902a3a34a53a7fab9e37bf199e1e406ad9d"
+    },
+    "qa/windows-updater-verified/windows-installer.json": {
+      "bytes": 391,
+      "sha256": "5e956d14d28f8e96a582710011bc0a787709510123f243db3e3535436ced0e52"
+    },
+    "qa/windows-updater-verified/windows-portable-native.json": {
+      "bytes": 1379,
+      "sha256": "4dcc6809dda1f9111478e9446a508fe5a4d1ebc8f5fa542e4209a9a60bb21f10"
+    },
+    "qa/windows-updater-verified/windows-portable-package.json": {
+      "bytes": 756,
+      "sha256": "2e98eb09f77ff2d0e92278c7459e442d235cd52e2fefee5a373e1683bc057448"
+    },
+    "qa/windows-updater-verified/windows-portable-student.json": {
+      "bytes": 870,
+      "sha256": "8244cc4952f1d7e3346310db4fbb96d8ba71457f35ab0372da6fa8dfe45499e5"
+    },
+    "qa/windows-updater-verified/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "cd7dfe5604c159cc741cb587ed02499fd0b2eb5356e0aa0f7b0ef1c2cea33dfc"
+    },
+    "qa/windows-workspace-0.8/provenance.json": {
+      "bytes": 1978,
+      "sha256": "51245d502d3257ee9cf7020d149fc148444d4675cc3867c50c36d741e97a49cf"
+    },
+    "qa/windows-workspace-0.8/public-release.json": {
+      "bytes": 848,
+      "sha256": "0772d4d59926b99262183b73a11cfd8928c14f1d7d090547ad46b123de42ad65"
+    },
+    "qa/windows-workspace-0.8/windows-baseline-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-workspace-0.8/windows-baseline-package-mainframe.png": {
+      "bytes": 41167,
+      "sha256": "4e57ad92addafd6684efe86ed2a37164901a97c9496f80a3ecf676055d7d7122"
+    },
+    "qa/windows-workspace-0.8/windows-baseline-package-updates.png": {
+      "bytes": 45846,
+      "sha256": "e7d294d3b70755d6849ece7a9e970e47ba207024dcb965f16c0e80cabd800343"
+    },
+    "qa/windows-workspace-0.8/windows-baseline-package.json": {
+      "bytes": 875,
+      "sha256": "a87d6bb8c9b2bb6c0fcb3c00973c162fb5740ad61085ab258120f5ab36d9769e"
+    },
+    "qa/windows-workspace-0.8/windows-baseline-profile.json": {
+      "bytes": 293,
+      "sha256": "5d7518916bc4ee8b6674b14e05bbdef0bdd82e870b001ad4ee3baccdae083739"
+    },
+    "qa/windows-workspace-0.8/windows-installed-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-workspace-0.8/windows-installed-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-workspace-0.8/windows-installed-package-updates.png": {
+      "bytes": 42478,
+      "sha256": "92934ff4b888dada54ec8eb327a4538f205d545517639caf93ce1cf9dec5a288"
+    },
+    "qa/windows-workspace-0.8/windows-installed-package.json": {
+      "bytes": 875,
+      "sha256": "b7b4457c27597bb3b176e0e9f8e1732a590534b568e0545320931159103c2d48"
+    },
+    "qa/windows-workspace-0.8/windows-installer.json": {
+      "bytes": 695,
+      "sha256": "610f86c754c213e8350d7bb880dbe6ba2d933a0b43205a24ca1cb7030a4abc17"
+    },
+    "qa/windows-workspace-0.8/windows-portable-native.json": {
+      "bytes": 1381,
+      "sha256": "dbdbd0fb967a0a4c11f379d183e12bf1f081ad76e80efb521f05cdd2083fbc5c"
+    },
+    "qa/windows-workspace-0.8/windows-portable-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-workspace-0.8/windows-portable-package-mainframe.png": {
+      "bytes": 46231,
+      "sha256": "c595b7d5b56eaeee655b3d30e7908c2f696018be27d8ce0ccf9ff543418a06dc"
+    },
+    "qa/windows-workspace-0.8/windows-portable-package-updates.png": {
+      "bytes": 42478,
+      "sha256": "92934ff4b888dada54ec8eb327a4538f205d545517639caf93ce1cf9dec5a288"
+    },
+    "qa/windows-workspace-0.8/windows-portable-package.json": {
+      "bytes": 875,
+      "sha256": "3fc18120fe45ca2c537b5cc715d909d85e17bfee9e0b6ab8d755748db105d24a"
+    },
+    "qa/windows-workspace-0.8/windows-portable-student.json": {
+      "bytes": 870,
+      "sha256": "842b9109220956f1a1eee3ada2e265c4c8003305b37da5ee4a2839dd3f12f0a6"
+    },
+    "qa/windows-workspace-0.8/windows-portable-voice.json": {
+      "bytes": 1116,
+      "sha256": "cf7209aea28341285b526ebb6d6d5e1e2b8bc9d97095570eb7fc4cd0e559585e"
+    },
+    "qa/windows-workspace-0.8/windows-profile-after-install.json": {
+      "bytes": 458,
+      "sha256": "65c354f74ec3727a337a7c82334f3b10ea1044bc896d857394428bda2180e322"
+    },
+    "qa/windows-workspace-0.8/windows-profile-migration.json": {
+      "bytes": 458,
+      "sha256": "2b5046dac054b33cdd56a82b3bdc58b0e4bd6648224f39c72a1d04348d50d26d"
+    },
+    "qa/windows-workspace-0.8/windows-profile-relaunch.json": {
+      "bytes": 458,
+      "sha256": "65c354f74ec3727a337a7c82334f3b10ea1044bc896d857394428bda2180e322"
+    },
+    "qa/windows-workspace-0.8/windows-profile-seed.json": {
+      "bytes": 339,
+      "sha256": "058376d7e6e2dd87ac134b60bac24e36534229cf139f3405d8ba03d0657f0008"
+    },
+    "qa/windows-workspace-0.8/windows-public-updater-client-0.7.2.json": {
+      "bytes": 669,
+      "sha256": "1d159c1c66d304b625fd17bc6014f5667f6b5e20bbf910f6eea64e58ed84e0ec"
+    },
+    "qa/windows-workspace-0.8/windows-public-updater-client-0.8.0.json": {
+      "bytes": 669,
+      "sha256": "495cc25cc566fcaf94af63d8ac5ff3280c2d92db8e36cdc0e81e5b284af7c901"
+    },
+    "qa/windows-workspace-0.8/windows-taskbar-package-avatar.png": {
+      "bytes": 16078,
+      "sha256": "40936672b9a7f55ab0bc55f3afc9ec223faef84a768a10ea35bfa1ab2b53d96a"
+    },
+    "qa/windows-workspace-0.8/windows-taskbar-package-mainframe.png": {
+      "bytes": 31377,
+      "sha256": "65a94c8413e47f2185168ad0b6b1c2222711a3007358f312b7226b9c720cd133"
+    },
+    "qa/windows-workspace-0.8/windows-taskbar-package-updates.png": {
+      "bytes": 27217,
+      "sha256": "75c7f18505f6c815b2cf2e466f9119682fa048865c13b811b90297d5b679ddbf"
+    },
+    "qa/windows-workspace-0.8/windows-taskbar-package.json": {
+      "bytes": 868,
+      "sha256": "e710097b1cf4398582a1ef02e25fb2e3c10709ee0461263604565a3f6e0cfbe9"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-bubble.png": {
+      "bytes": 9024,
+      "sha256": "c7c4fc6a02a630ae4fb2e87ab122df3763fabf27f32a57100070ce137f7196fa"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-planner.png": {
+      "bytes": 40366,
+      "sha256": "11b08d47ef2a2e1cac7531e53aa6d8db588d5db74ceddfa168446b8c54de6c53"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-practice.png": {
+      "bytes": 39903,
+      "sha256": "f939fa43ef7507ea7c8fc016158e40318466fca76eb273db9e1d77c8e563513c"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-quick.png": {
+      "bytes": 14051,
+      "sha256": "753ed4dffed19506fd58746dba4d0519885311bcdf69db3c850f48e3157763fd"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-small.png": {
+      "bytes": 38472,
+      "sha256": "a7f466a1819920bcc995dc95ce858f7ec931273523a5700000c61b473f472484"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-subjects.png": {
+      "bytes": 53508,
+      "sha256": "78a49239f163f3c4f5a5ff39658b8d8b7fef2850cd9b72ac75d485c51d66520c"
+    },
+    "qa/windows-workspace-0.8/windows-workspace-voice.png": {
+      "bytes": 47997,
+      "sha256": "1a8ec18bb5152b040e7a93282f470e850e2619d4f3127d8dfc4a2aa619f06b7a"
+    },
+    "qa/windows-workspace-0.8/windows-workspace.json": {
+      "bytes": 1635,
+      "sha256": "86f0fefc5cdf510a5de6b663163a3c2dbe0acb6a39db3c0d6207f132ff34be80"
+    },
+    "requirements-build.txt": {
+      "bytes": 40,
+      "sha256": "3170943aed74e3a39ef5f646e1224161f89e9b6f9c6550ddcb07b886ac8d6b7b"
+    },
+    "requirements.txt": {
+      "bytes": 178,
+      "sha256": "8a7ea74efdaf0b79b528a0061d38d14c7bbeb07a2b7eed3da995a38dbb438679"
+    },
+    "scripts/macos/launch-macos.command": {
+      "bytes": 108,
+      "sha256": "0fc3ffc7d68687882c5226e616e0587c8d7b8508b510bf417c456c44a924917c"
+    },
+    "scripts/macos/setup-macos.command": {
+      "bytes": 203,
+      "sha256": "c25eecf52700fe2ed7b75beaa07616d1f6d79ae7f7ba99b125a088fa7da3328f"
+    },
+    "scripts/windows/build-installer-windows.cmd": {
+      "bytes": 857,
+      "sha256": "2a12d7e89f4445981ff2f0f236f3af33e19a4d9a18b6f32d2e3b19061ea0bab8"
+    },
+    "scripts/windows/build-windows.cmd": {
+      "bytes": 1257,
+      "sha256": "9891cb341865a0098d11388aa9d9cb8fc5c3f348f18e6985c294f4b9cf52c270"
+    },
+    "scripts/windows/check-release-windows.cmd": {
+      "bytes": 532,
+      "sha256": "da2b4960df56850c6536ddc29af608b26426c0ce4079d83c92b1a986fe46ff70"
+    },
+    "scripts/windows/diagnose-windows.cmd": {
+      "bytes": 281,
+      "sha256": "23c2e77d22c8988a93718e74dd82e0d89add9200882dee0342ec90126e6098d4"
+    },
+    "scripts/windows/launch-windows.cmd": {
+      "bytes": 213,
+      "sha256": "b426dd9af68706251c14e5946b752ecdda00d7a18867a92e3af319f126677456"
+    },
+    "scripts/windows/safe-mode-windows.cmd": {
+      "bytes": 440,
+      "sha256": "710a14b23150ab004145412ec83c5b467630f388ea5f835c2538a51532878c66"
+    },
+    "scripts/windows/setup-windows.cmd": {
+      "bytes": 621,
+      "sha256": "2c644ade090ebae544f05b8b49bfe0fd6e9f470c86729f04186263a9d8ae500b"
+    },
+    "scripts/windows/smoke-test-windows.cmd": {
+      "bytes": 543,
+      "sha256": "e89ba77d50c660b28953ccff040ffbf60521937058e8d64388299c463bc2ab49"
+    },
+    "scripts/windows/test-prototype-windows.cmd": {
+      "bytes": 1388,
+      "sha256": "6ff0b5abdffa37747d3a15e4a09ddcb2331a4ecbf3526f5b853f79bc416ff698"
+    },
+    "seneca_desktop/__init__.py": {
+      "bytes": 89,
+      "sha256": "47667165a1fb8b92eb002e232d961de2ffeda7e03d35428ef3f8e74f7bde2efa"
+    },
+    "seneca_desktop/__main__.py": {
+      "bytes": 6051,
+      "sha256": "6f6f3327bb18a9cf82b747adf8c7180e21a15deb9f37f06fee2d3232b84327e9"
+    },
+    "seneca_desktop/account_client.py": {
+      "bytes": 5647,
+      "sha256": "070a0064fb6ff529e972782f4d4ee1cefe3a377a54b9663c625a7592ff15da8d"
+    },
+    "seneca_desktop/account_controller.py": {
+      "bytes": 6283,
+      "sha256": "50c1a6d34a2d2c82359852dcf1220630c746e81b2d3532eab71a4849ccfab7f6"
+    },
+    "seneca_desktop/app_commands.py": {
+      "bytes": 5368,
+      "sha256": "650b1aa02eb52977c480e51da229fbf0108f550ec5d416b80f8b7d1f201cdd99"
+    },
+    "seneca_desktop/appearance_page.py": {
+      "bytes": 4916,
+      "sha256": "7887a6ceef5ae0f1111293c637a9117c87e4d47bd10aa3dcb56b3f6fb0f4eed0"
+    },
+    "seneca_desktop/assets/fonts/AtkinsonHyperlegibleNext.ttf": {
+      "bytes": 114552,
+      "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745"
+    },
+    "seneca_desktop/assets/fonts/JetBrainsMono-Regular.ttf": {
+      "bytes": 114904,
+      "sha256": "b6b1ff4ddefe36d7f2a6174e1d001cab374e594519ee9049af028d577b64c5f5"
+    },
+    "seneca_desktop/assets/fonts/JetBrainsMono-SemiBold.ttf": {
+      "bytes": 114900,
+      "sha256": "55987f26bab41b3fc9f13ce5ca9db9d99a75e3be4bba0f7341d3c026ff6e4706"
+    },
+    "seneca_desktop/assets/fonts/Oxanium.ttf": {
+      "bytes": 43536,
+      "sha256": "2ce01d946e1e1ffc8d7eecfffbda8623bedd63eaf811a20488c4b69af45babb0"
+    },
+    "seneca_desktop/assets/interface/check.svg": {
+      "bytes": 183,
+      "sha256": "e0ffc08aefc35a3647f335c644aa892250e73e54fe9747be970f2c5917cd74dc"
+    },
+    "seneca_desktop/assets/interface/down.svg": {
+      "bytes": 161,
+      "sha256": "1ae223b3c147a9646e3d51d5a4bf8c3463d81a767a21ddc27dab12d331b0c3c1"
+    },
+    "seneca_desktop/assets/interface/up.svg": {
+      "bytes": 162,
+      "sha256": "3f76885328211dbf2fd4e4ed17dbcdfa3ddaf946e24e0c84e8b29e8db6d40462"
+    },
+    "seneca_desktop/assets/math-fontlist-v390.json": {
+      "bytes": 24399,
+      "sha256": "81f3028ad5cf93407620d4ed75457f04ccc4174d21d5cdf14a224ccbd1bec4ca"
+    },
+    "seneca_desktop/assets/seneca.ico": {
+      "bytes": 55578,
+      "sha256": "8a03a20129f47c0861366c442595011d6941f1d527f6393207755a7587fdb8f7"
+    },
+    "seneca_desktop/assets/seneca.png": {
+      "bytes": 541638,
+      "sha256": "8ba34cf72ac94942395db5fed6c4e53396735f1a4cbcc1ec682994bf206585ad"
+    },
+    "seneca_desktop/assets/seneca.svg": {
+      "bytes": 540,
+      "sha256": "df6134fa8d23999a5966a3a245dfd8fdaa1279eb7f899d0163bf328a0e36a89e"
+    },
+    "seneca_desktop/audio_output.py": {
+      "bytes": 2275,
+      "sha256": "2597d18143ea216d92354cfecd956b778567a56aa7d557b032b9661cb7990dbb"
+    },
+    "seneca_desktop/backup_core.py": {
+      "bytes": 27923,
+      "sha256": "881a25aea8a0b0708d78f647dc8a95bd33ad0b72ec61e083f59d10256b4686cc"
+    },
+    "seneca_desktop/backup_crypto.py": {
+      "bytes": 2453,
+      "sha256": "a8c3cd120a8545cb280c4983bc8b214ab9547a6e4a13b1939530b0912ca114fa"
+    },
+    "seneca_desktop/backup_window.py": {
+      "bytes": 8034,
+      "sha256": "99338e5e0ec969057339fc4716d5f089d7d9d1530a1742452856d08f2ec79d61"
+    },
+    "seneca_desktop/beta_core.py": {
+      "bytes": 3701,
+      "sha256": "443388443ea05c4f17a10005b0434a3219f542bdd5b734a8ab158f325f0ab8b3"
+    },
+    "seneca_desktop/board_window.py": {
+      "bytes": 10894,
+      "sha256": "d24e7bb48d7d1b6e4ed379e28057d6f9f97f1ac291dcb942e29acb629061f87f"
+    },
+    "seneca_desktop/brain_core.py": {
+      "bytes": 18387,
+      "sha256": "358ab3555d10e60d63af7b6a37c686faf9f48473288c0fccea732434a74decc3"
+    },
+    "seneca_desktop/calendar_page.py": {
+      "bytes": 38888,
+      "sha256": "d4c8d7547beaf0456addebde585a20d93db768f70ea9d2a96bda024ab8fcaffe"
+    },
+    "seneca_desktop/capture_core.py": {
+      "bytes": 1972,
+      "sha256": "51ab585d7e5ed82a93be88c529f2ec2ce89d3e23f1e75e41990bea9c38f7215a"
+    },
+    "seneca_desktop/capture_strip.py": {
+      "bytes": 19285,
+      "sha256": "c943d58169e1140856719f598d14496a477f72a360dbc030b00ec6853eafb7f2"
+    },
+    "seneca_desktop/chat_history.py": {
+      "bytes": 3046,
+      "sha256": "4ea19fd3e8dd134f315ff1181aa838001896d6eea53d24fd895f33bf7634483a"
+    },
+    "seneca_desktop/classes_page.py": {
+      "bytes": 48148,
+      "sha256": "2a53a61c6fbe8570dd75fd567a8d2657d62db6b88e123b71626dcce9f75c6368"
+    },
+    "seneca_desktop/connection_window.py": {
+      "bytes": 5954,
+      "sha256": "8f7ce1aa9f8e525588a053b8c9fb08325915dc790b07c930543e08f4007c695c"
+    },
+    "seneca_desktop/constellation.py": {
+      "bytes": 12721,
+      "sha256": "ea399c1c9a438320df006c8b0057fb53676f242d927a87c2812bd6d3cbbd32a5"
+    },
+    "seneca_desktop/controls.py": {
+      "bytes": 17211,
+      "sha256": "07120ae157f45c218497f7b392efe31622201a4226be7b93c7fc12069c186bbb"
+    },
+    "seneca_desktop/conversation_view.py": {
+      "bytes": 5792,
+      "sha256": "674cdd7bda89eef1f8b0e25e73e3ecbf5409931cd4b3cd005bc8936370a34693"
+    },
+    "seneca_desktop/course_core.py": {
+      "bytes": 7364,
+      "sha256": "76f88602ab7a19bb30bde2607f886dc8536f8f59a5502c97df70820c932fc08a"
+    },
+    "seneca_desktop/crash_core.py": {
+      "bytes": 9785,
+      "sha256": "015d41712ea523dd00599e48b6b3e71d8b2523fb97d464a297497d6fa1b203a4"
+    },
+    "seneca_desktop/crash_window.py": {
+      "bytes": 5761,
+      "sha256": "c3cf693802d5e56d4f4798f17061d8e1ddbb438d9b1fdd1199f1ad85a84fd0eb"
+    },
+    "seneca_desktop/daily_core.py": {
+      "bytes": 8768,
+      "sha256": "3194c94c995e9fc4abae7bd1b8c58ea46905b00355e79a9d8f81f9eab18037ac"
+    },
+    "seneca_desktop/daily_extras.py": {
+      "bytes": 8521,
+      "sha256": "21279d7049e6ff4b4af55f0940de0c0cce2e2b7c07180ba6baf726ef9b8c32e8"
+    },
+    "seneca_desktop/dev_main.py": {
+      "bytes": 3554,
+      "sha256": "3eb6a682772dcb6d21c8d65ac905614064dc31591ccef9a61948ffa4733ab10a"
+    },
+    "seneca_desktop/diagnostics.py": {
+      "bytes": 4711,
+      "sha256": "e89707b165e43729f3aebba2a4a2e948f61fdee17608706b175736e9c2e35c72"
+    },
+    "seneca_desktop/document_core.py": {
+      "bytes": 8517,
+      "sha256": "ed2c0a0ff5a4d1c247b130c2a382ad741404f2afc6f64d9b3d1a6a33fd4e65c0"
+    },
+    "seneca_desktop/document_ocr.py": {
+      "bytes": 7828,
+      "sha256": "1eeaf641e8e0f2c3fac49054b6170de74c9de0b3fd07e0430a9a758a41063f8d"
+    },
+    "seneca_desktop/document_window.py": {
+      "bytes": 7956,
+      "sha256": "0167397af5342ba9bd7c83bffeb1f0c85aa80e1629dadc69d48566969f123231"
+    },
+    "seneca_desktop/exchange_files.py": {
+      "bytes": 1669,
+      "sha256": "51cb3ce9ea16c22a8717b1607c74e5fad215a030c2a8e347a0987511c6678362"
+    },
+    "seneca_desktop/feedback.py": {
+      "bytes": 3428,
+      "sha256": "908181487906177e7055faa20ace6a68fc3c88632934d9c91b9616cee79156a7"
+    },
+    "seneca_desktop/fish_audio.py": {
+      "bytes": 5175,
+      "sha256": "02522b73e3aad4cdc8a9eef18f021ca80163a6852a62adf6324919be1f2a8053"
+    },
+    "seneca_desktop/fish_window.py": {
+      "bytes": 3694,
+      "sha256": "83caad0b67731f94951d4f97f8ce145e75da7e6221716c00c6497079867aed75"
+    },
+    "seneca_desktop/focus_timer.py": {
+      "bytes": 2194,
+      "sha256": "77fba708177155c0c3dcb1037319640dad293a4126a0677d9a1d5dc7da00c75c"
+    },
+    "seneca_desktop/geometry.py": {
+      "bytes": 2846,
+      "sha256": "99344d9e747246f7b072c4139d16fe489a67a13ea9a42c9352f825700d927797"
+    },
+    "seneca_desktop/global_help.py": {
+      "bytes": 3734,
+      "sha256": "cbc504c1e0f482e3e42dbf560586446a817d86c35d4b1281843af07802fd0e3f"
+    },
+    "seneca_desktop/graph_layout.py": {
+      "bytes": 2623,
+      "sha256": "4bdf900cfd1714c043932a8ef9b8853c4c2d07c7656370f053a4f34da6785487"
+    },
+    "seneca_desktop/group_core.py": {
+      "bytes": 12291,
+      "sha256": "00c1e41197e10647e85f1fc63426011113cae28a9025b5bad9ad548057efa5f6"
+    },
+    "seneca_desktop/group_window.py": {
+      "bytes": 15522,
+      "sha256": "e4f38019b5f0651f030745daeace371af691169fb7123f52b5dcfcc91c67030a"
+    },
+    "seneca_desktop/health_smoke.py": {
+      "bytes": 5363,
+      "sha256": "73dd64f8c750ccd468637883d7b2c0c2c5b6f7a4048eff0537f4688580b04f68"
+    },
+    "seneca_desktop/health_window.py": {
+      "bytes": 3139,
+      "sha256": "39d7f1b29233c38bfdc0426d5b9c6946a9598812675852e056b7a1783dfd0570"
+    },
+    "seneca_desktop/home_window.py": {
+      "bytes": 6464,
+      "sha256": "d47f206201c9852e70e376d9ba2f0170e33576fe0a45dd9fdb1ef05ffc64fb55"
+    },
+    "seneca_desktop/learning_core.py": {
+      "bytes": 9581,
+      "sha256": "0cceb7bb36fe3929a5aa2087b94b643cd6971bf1cd4e6272d22f0a16066baa51"
+    },
+    "seneca_desktop/learning_window.py": {
+      "bytes": 50957,
+      "sha256": "a2920da463a17d7eb15188b38cabf6ef8fa0d271a62eeb01a7c1376eff2ca352"
+    },
+    "seneca_desktop/mac_hotkey.py": {
+      "bytes": 2475,
+      "sha256": "2977870199128e0e5fe943d15875f4a7ef17606d5590c8234d05502a74aaa6a8"
+    },
+    "seneca_desktop/mac_platform.py": {
+      "bytes": 1692,
+      "sha256": "b3f663091cc2c6b96137a2287c5f114eaf75848e47b1809a38429c2058b1bc2f"
+    },
+    "seneca_desktop/mac_protection.py": {
+      "bytes": 4224,
+      "sha256": "f0c4a497f46e1f9a2551ee89ec382c709569c5526e9e0f7edd8b69f999a16892"
+    },
+    "seneca_desktop/map_view.py": {
+      "bytes": 5555,
+      "sha256": "7c918fe0f0f14276d9f84f712455b16ebc3896fa183107cd208ca33ee47af380"
+    },
+    "seneca_desktop/math_render.py": {
+      "bytes": 4004,
+      "sha256": "96b2ac95b58b28b2686676b068d149c722b6878fa51310f1a3d64dfe3ec4f503"
+    },
+    "seneca_desktop/meeting_form.py": {
+      "bytes": 3513,
+      "sha256": "0d87e352d8adc0f7599709fdf46163b359054bc7699460931f583d73b19db7ad"
+    },
+    "seneca_desktop/night_review.py": {
+      "bytes": 5487,
+      "sha256": "11582a349b84880f3e6ebcf73c14c46b861b25b161d9c3cc9912b1f2af86155e"
+    },
+    "seneca_desktop/notebook_core.py": {
+      "bytes": 16740,
+      "sha256": "196709253347358573ec56b5a49e786dfc0ca41c795a3c7aff9b5601c9607623"
+    },
+    "seneca_desktop/notebook_editor.py": {
+      "bytes": 8032,
+      "sha256": "d43a6c3ba8abf2ec961682e1c6b1a1986692f0fcc9b24db0e7f9b808067655da"
+    },
+    "seneca_desktop/notebook_sync.py": {
+      "bytes": 8604,
+      "sha256": "160d6d04ea5a3345c86d2807a8f3a2638ab9e1f8716ec20d7a681f8a50e94d7f"
+    },
+    "seneca_desktop/notes_page.py": {
+      "bytes": 52759,
+      "sha256": "a1da5b5425d127926d6da50f4d72b130e4cb43c7a9add1d2ecd3752ad04602cf"
+    },
+    "seneca_desktop/nudge.py": {
+      "bytes": 6313,
+      "sha256": "ce9550f9063e12f0c93c595a8c89f2b2788aaeba2ccafb9ff05b849a9984dfca"
+    },
+    "seneca_desktop/onboarding.py": {
+      "bytes": 11374,
+      "sha256": "5986cc099db87cb0d6ab1e301b8bdd80c462932ab68d2402e89213c363d4295f"
+    },
+    "seneca_desktop/open_practice.py": {
+      "bytes": 5938,
+      "sha256": "dbee12eb083d4a5b94a7e57964801ea4ffc7e503271ffa777db0c09bb61b3f28"
+    },
+    "seneca_desktop/opportunity_core.py": {
+      "bytes": 19825,
+      "sha256": "03e05e739ec9ad74ad75caf5897b33eefab1fadc491bba1e458ffd44d0d2b7e6"
+    },
+    "seneca_desktop/opportunity_page.py": {
+      "bytes": 23168,
+      "sha256": "ed31f1346152c0240afeb84ad212fad77176c2ce6b3482bad75003d3df4ee7dd"
+    },
+    "seneca_desktop/package_smoke.py": {
+      "bytes": 7938,
+      "sha256": "189e3b1e7e04c95321f5493359a57089d6da0675ca33d45e58186578ff044d62"
+    },
+    "seneca_desktop/perching.py": {
+      "bytes": 8105,
+      "sha256": "1ec73c0f2cfc4202a3550b5ef911fdae744f5e6c1b13fd85388ddea10808642d"
+    },
+    "seneca_desktop/personal_window.py": {
+      "bytes": 3154,
+      "sha256": "f129f57d1b8132b05957fe2cfc57be1482cd6ceae6dc143936f9144737bdfaa0"
+    },
+    "seneca_desktop/pilot_core.py": {
+      "bytes": 10328,
+      "sha256": "a713fbb6827d5a67f41cf2c2b5fe93f29f4e5ab20277a97c922f1d7f7227ec13"
+    },
+    "seneca_desktop/pilot_window.py": {
+      "bytes": 23546,
+      "sha256": "972de8cbd86bc8a92ce4fe28dc12b1c20b12457b132850f815a0940dbfe0fa82"
+    },
+    "seneca_desktop/practice_learning.py": {
+      "bytes": 2248,
+      "sha256": "e0f7c417592b32f027b052958f60f44397e3a8b85ed0ed2f56bb9fffc49351c5"
+    },
+    "seneca_desktop/practice_review.py": {
+      "bytes": 12637,
+      "sha256": "6e97fe7324dc7b926e9a5542f05129b4d78e85d64e59255af0def8565674ab21"
+    },
+    "seneca_desktop/privacy.py": {
+      "bytes": 4623,
+      "sha256": "f7c07789e884d87cd0623ae5cc72ea08ca4f16641688286743dd8539eaa0ee75"
+    },
+    "seneca_desktop/privacy_window.py": {
+      "bytes": 2709,
+      "sha256": "9d50349e71dc724f486f39b223077e212e588e83182e8507e42ede52c1a222bb"
+    },
+    "seneca_desktop/profile.py": {
+      "bytes": 9370,
+      "sha256": "b04d6e0443fab8f78b483470907dc555f6396137cf06830f1fab9154bdde8d74"
+    },
+    "seneca_desktop/profile_migrations.py": {
+      "bytes": 918,
+      "sha256": "9e73f6a61bdf53bd4019154a4e27e1fde6085bb9f68745da53cc5ee82a110f82"
+    },
+    "seneca_desktop/profile_smoke.py": {
+      "bytes": 5554,
+      "sha256": "3770f5c219a6bcb961657971c7014b78703fb5c14c65fd0123f1058dd0538fa3"
+    },
+    "seneca_desktop/quick_chat.py": {
+      "bytes": 14985,
+      "sha256": "4f9f1161d55daa476e19ae5319f00241e6202c22c96517718c1d409c8d69d661"
+    },
+    "seneca_desktop/release_core.py": {
+      "bytes": 9053,
+      "sha256": "7daf32bc72c57b27505942921eb832b2903f82e45b8a75fb28b5b1024eac10cd"
+    },
+    "seneca_desktop/response_format.py": {
+      "bytes": 6022,
+      "sha256": "bc7883e448f7f2bf58609ffd2be5d90a5a88d6c9ac18d6ef1584448bc6093ef7"
+    },
+    "seneca_desktop/saved_state.py": {
+      "bytes": 2640,
+      "sha256": "bfdb744f568304c4c19ac38d621a821c15966a000312324950489eb4776567fc"
+    },
+    "seneca_desktop/school_core.py": {
+      "bytes": 16002,
+      "sha256": "8bc29cb1e262021735390377220f722145042ec752bac9809cf0c5276994d61d"
+    },
+    "seneca_desktop/school_smoke.py": {
+      "bytes": 32522,
+      "sha256": "b58ee1ee1b34eb802f494e6e4007ddeafd28b40d5f917efd67ff5f181c888aae"
+    },
+    "seneca_desktop/scratch_canvas.py": {
+      "bytes": 2722,
+      "sha256": "9d8a4da25dbeb0d64c273c21da87a9ed1645019e689f0cce2477c8f04c0dac59"
+    },
+    "seneca_desktop/screen_context.py": {
+      "bytes": 8950,
+      "sha256": "51ded7d0458c7d6cb4a69fee50c561d008d6420fcec837132ed5320f5f4bf814"
+    },
+    "seneca_desktop/security_core.py": {
+      "bytes": 2856,
+      "sha256": "61f082bb0f325244d8ada89ffe3673e4f3569081e121c093ee1de31e2cfb1ce5"
+    },
+    "seneca_desktop/security_window.py": {
+      "bytes": 8234,
+      "sha256": "7e857712823137e0228c59c01be716e6fb7ef154a31dcfe5e2d0a381d9a3c2c8"
+    },
+    "seneca_desktop/single_instance.py": {
+      "bytes": 2868,
+      "sha256": "c2325f5a89ba3dfbdde0a29ced8a64af03baabd0e233b3608565290760792dfc"
+    },
+    "seneca_desktop/smoke.py": {
+      "bytes": 11396,
+      "sha256": "e8f82769fb00eff7765f2191c93da5e0957c5936ce628cefb2f719847b97d08a"
+    },
+    "seneca_desktop/soak.py": {
+      "bytes": 2523,
+      "sha256": "6809672c4a576e2cfe46ac63e4318d52cf1a85485520518bc1381c16b661992c"
+    },
+    "seneca_desktop/source_evidence.py": {
+      "bytes": 3427,
+      "sha256": "5b43ad8f249f002d20ba351cc3670e70e85cfbc89b4a32b53e8640cb096b05f1"
+    },
+    "seneca_desktop/speech_router.py": {
+      "bytes": 1768,
+      "sha256": "078ddc4174c1eeb5a90f2cec9d91fb58f14701e70a63b840dd77ae4c38d3fbb7"
+    },
+    "seneca_desktop/startup.py": {
+      "bytes": 1069,
+      "sha256": "4d26e2c1c5a52123dfd8867a6733b4873d3236e7665b5466ca92ed210212416a"
+    },
+    "seneca_desktop/strings.py": {
+      "bytes": 924,
+      "sha256": "ac2e9db33ed1a4eda2f8bc542b6694b284de23b9ef26a0879a675e2cd58faa59"
+    },
+    "seneca_desktop/student_smoke.py": {
+      "bytes": 6369,
+      "sha256": "9d49c422288260155e79ea4e19be1245ff83683eb11d864f33b8933547bc05cb"
+    },
+    "seneca_desktop/study_request.py": {
+      "bytes": 4934,
+      "sha256": "23a50d6e6a3b1a8380fa0aca9c08139afe6ab6ee61b53e3d279c2d787ad8b50a"
+    },
+    "seneca_desktop/study_window.py": {
+      "bytes": 53842,
+      "sha256": "667db911d77b9de39657213c5902db0d145e4b2b95874f853c146776c2aca73f"
+    },
+    "seneca_desktop/support_smoke.py": {
+      "bytes": 9387,
+      "sha256": "23c8fa4e7d19af2534e52a7100da807d40b0f4185dc64bcfade7ecb48a85e374"
+    },
+    "seneca_desktop/syllabus_window.py": {
+      "bytes": 10096,
+      "sha256": "11df767510bcade0b11ff27117eb4b3fb99c531dc2e0345867743be1b27939f7"
+    },
+    "seneca_desktop/sync_store.py": {
+      "bytes": 4621,
+      "sha256": "ab3cda72a926686af472751a9b97cc868ad28d10bdf21651a7d3412b8beb8eaa"
+    },
+    "seneca_desktop/system_wave.py": {
+      "bytes": 3217,
+      "sha256": "7d2a6a796f5835f497a3661f38e175c49261df312afacf88768c4497ba7c39d2"
+    },
+    "seneca_desktop/teach_window.py": {
+      "bytes": 13277,
+      "sha256": "c8db000eaf043c2cef9c8e8b1f3f7cb26959358f3d07c2d26bc0d66c5af5f865"
+    },
+    "seneca_desktop/teleport.py": {
+      "bytes": 648,
+      "sha256": "9d97d1820b2fffc7929fc9c68e28cc1bb222f3acf0b73456c49ff1ef0dc70290"
+    },
+    "seneca_desktop/theme.py": {
+      "bytes": 166,
+      "sha256": "8e048fc39d4735ac07b13ebc9a8654d6b169c2251d03c0cdcef8cc5b7ded0a12"
+    },
+    "seneca_desktop/today_page.py": {
+      "bytes": 14255,
+      "sha256": "e5cca3650eec30d8868a28660565d3340139c3ab8dbfcbcab7b2062a0b50f6a4"
+    },
+    "seneca_desktop/tool_files.py": {
+      "bytes": 9144,
+      "sha256": "f9a31b37eb526b0c12a3c1e687b5df481cffcc79f3f45c6b0d5884522157c0c1"
+    },
+    "seneca_desktop/tools_core.py": {
+      "bytes": 3684,
+      "sha256": "f9be13b0bc698cd59e10f0da07920676400f89ddcbe76f7bfe5b3ec1f09bf0f8"
+    },
+    "seneca_desktop/tools_runner.py": {
+      "bytes": 3413,
+      "sha256": "9f38c73949a9c775fff2049d9ec7ff1ac28f09547e13f5538d4001ab7e3df34b"
+    },
+    "seneca_desktop/tools_smoke.py": {
+      "bytes": 8404,
+      "sha256": "4cb8a5d97d31e17879109a6d881c0a071029a5a32991c30ba21dc018a306bddc"
+    },
+    "seneca_desktop/tools_window.py": {
+      "bytes": 12584,
+      "sha256": "eaa4d5ff676e67cc63354d8dd9c8241c768d0816a095880a10d765e46638e615"
+    },
+    "seneca_desktop/topic_status.py": {
+      "bytes": 660,
+      "sha256": "5948e90e3cb0931e0a26acc5826c0483a61aa70837b0cb6a7ad8192506dc142b"
+    },
+    "seneca_desktop/tutor_cards.py": {
+      "bytes": 847,
+      "sha256": "2406c2837f2b13f13bc26c52e898ded84aaa8df4e09d8083e29f961064bcdc7f"
+    },
+    "seneca_desktop/tutor_core.py": {
+      "bytes": 10036,
+      "sha256": "076dd2429afeca2fd2b8be9bbd123442fcada3b5e035233092ef9e7e2051ffe9"
+    },
+    "seneca_desktop/tutor_guidance.py": {
+      "bytes": 2555,
+      "sha256": "41773fcc7b7c515ca1fe8373f81cb34cd4ef4f147daf0650be4e441505603a5a"
+    },
+    "seneca_desktop/tutor_transport.py": {
+      "bytes": 6418,
+      "sha256": "94e25b95a563dac18205b8c77843122e30ce75b9f21b8c832b3b363362ad6aef"
+    },
+    "seneca_desktop/typography.py": {
+      "bytes": 103,
+      "sha256": "f66f67a7e872eb1f07f33b9595a9143e8d3b2df4d0115aaeb05e28c2a8299d2b"
+    },
+    "seneca_desktop/ui/__init__.py": {
+      "bytes": 75,
+      "sha256": "d4e5ea6b8d5c85464482e27fe9c36e5771b7c529d5e836ac70b16fc382f4d817"
+    },
+    "seneca_desktop/ui/components.py": {
+      "bytes": 9879,
+      "sha256": "20d6e5a626896ceaac02da1e62040c7e52de5f6e68f1b648254e3743dae01095"
+    },
+    "seneca_desktop/ui/style.py": {
+      "bytes": 12642,
+      "sha256": "8bd21ba179f18cf0cb6d7ec146cd8bb12963b950bce0326da527681e170d62ae"
+    },
+    "seneca_desktop/ui/themes.py": {
+      "bytes": 7137,
+      "sha256": "7a8d6365b0effc0ab75e23b33b57254342828dfdc9732941e60f648f6724a322"
+    },
+    "seneca_desktop/ui/tokens.py": {
+      "bytes": 1886,
+      "sha256": "c770e0cef2f66b648d21c12366fbdb4e45938473feb39ae68509511498a88834"
+    },
+    "seneca_desktop/ui/typography.py": {
+      "bytes": 2603,
+      "sha256": "addebcf686e76c838cb095aef559532288dd2d08066a9f16a03ec37a35c0b641"
+    },
+    "seneca_desktop/update_core.py": {
+      "bytes": 2855,
+      "sha256": "a8c4e6e542c4d85fb397a72e145f8b6dd194736606aef3fce83ff6b2ca36c479"
+    },
+    "seneca_desktop/update_smoke.py": {
+      "bytes": 2719,
+      "sha256": "581053c726691017959925e8171d6820550f994db78422b6cd6eae5667fdacdc"
+    },
+    "seneca_desktop/update_window.py": {
+      "bytes": 10151,
+      "sha256": "c52b2ff6010ae70c385ce0a1836573190aa1ed7682ca01142f46f25ee5a95ff6"
+    },
+    "seneca_desktop/updater.py": {
+      "bytes": 14712,
+      "sha256": "fbf70d20bd12baf94e287d5ec4235e448d5500a9136df7c0a67b2c395961fabe"
+    },
+    "seneca_desktop/usage.py": {
+      "bytes": 7659,
+      "sha256": "6451fefc9779b4e4bc32802b7d5a70daee2d11d4a371db22b0a3e89abbb93741"
+    },
+    "seneca_desktop/video_core.py": {
+      "bytes": 5280,
+      "sha256": "d88be642a1b9f77cc2a80bc7cb78c0f7bbdc5850bbc0d72b61f17e3b1147f047"
+    },
+    "seneca_desktop/video_window.py": {
+      "bytes": 13793,
+      "sha256": "b62223699679f8355685156f65f9e6f3ecf39dfe62e61cde3cc034019af0948e"
+    },
+    "seneca_desktop/voice_core.py": {
+      "bytes": 2199,
+      "sha256": "630514042be01848485ed633726dcd7dd00c47ff1b9ad841d2a1ce5d77269f58"
+    },
+    "seneca_desktop/voice_devices.py": {
+      "bytes": 6477,
+      "sha256": "dfd211987aa7221908d59ae4c8a0e0b41b7feaee69f2579df8f209156a05d93e"
+    },
+    "seneca_desktop/voice_smoke.py": {
+      "bytes": 8901,
+      "sha256": "7c186f8fdaaa4a8ed2137a2ade42c9f20e769acf8196b40f00181ca73061c67e"
+    },
+    "seneca_desktop/voice_transport.py": {
+      "bytes": 4587,
+      "sha256": "b0aef4ea9e4810afd768c7ba89c4968e222acad7c051a6771451e3d99f454a10"
+    },
+    "seneca_desktop/voice_window.py": {
+      "bytes": 25374,
+      "sha256": "a13eef2b9e78e991894a006f065f5976284a4c92cf9ca68e2815908cde96fc7a"
+    },
+    "seneca_desktop/web/desktop.bundle.js": {
+      "bytes": 1378349,
+      "sha256": "a3429806f1eeff686519d9e363db02ac61a1681bcc1b1fc55db1d6d943b5df9e"
+    },
+    "seneca_desktop/web/desktop.css": {
+      "bytes": 1021,
+      "sha256": "e5f755b47eb2b639f4b1761edd5efdc34645e87bb8d73bd55ea0da7c198c7e17"
+    },
+    "seneca_desktop/web/index.html": {
+      "bytes": 737,
+      "sha256": "74e45454fdb071411c253d7342555b47f297868f6e0a6cdffb34695beabc1ee3"
+    },
+    "seneca_desktop/web/models/seneca.glb": {
+      "bytes": 1423156,
+      "sha256": "89efb9748c5e096a2eeb2b7604105c929b1b07bd7fc606eeceb7273b4e62cdc4"
+    },
+    "seneca_desktop/web/notebook/index.html": {
+      "bytes": 648,
+      "sha256": "3e374521fadb82ed4aebd16f8f343e2a7787038c12eeb3eaefcab7830835597d"
+    },
+    "seneca_desktop/web/notebook/notebook.css": {
+      "bytes": 370354,
+      "sha256": "03ebac3348e0e97e6ab4de9331c1ee039c804d3f1df6f7dccd5f5c7592fdf4a3"
+    },
+    "seneca_desktop/web/notebook/notebook.js": {
+      "bytes": 860764,
+      "sha256": "b614d8606586066bf67797b9e52297f8ba748545ffbb85c2ab532757d1a57a31"
+    },
+    "seneca_desktop/web_runtime.py": {
+      "bytes": 7899,
+      "sha256": "a53907c24eec5b77d20530e7f4d8bece97411b3795e178648039706dbfbe0dcc"
+    },
+    "seneca_desktop/window.py": {
+      "bytes": 58674,
+      "sha256": "06ac9edd8759ec02d32faefffdf309674db3531d1601f52d21328cffc2a93d54"
+    },
+    "seneca_desktop/windows_identity.py": {
+      "bytes": 1008,
+      "sha256": "36a0f32b7515e119d9542961918838354d1d5ac255a1c359f9bccaa0692b4b2d"
+    },
+    "seneca_desktop/windows_tools.py": {
+      "bytes": 587,
+      "sha256": "36c2354f3dd5415311799c3e9209e6a263de88a2f2372cd7a2f7b70c251fbdd9"
+    },
+    "seneca_desktop/workspace_core.py": {
+      "bytes": 8706,
+      "sha256": "949405b96f3bb3e6550b78e5f89d178f66271542afb07bca591b7bcf69597fd1"
+    },
+    "seneca_desktop/workspace_smoke.py": {
+      "bytes": 26954,
+      "sha256": "5bc6e7c2ac41cb7c5a2f4cf8250c5fdc7a6c7866223e4307c61e34ef86843deb"
+    },
+    "seneca_desktop/workspace_window.py": {
+      "bytes": 40452,
+      "sha256": "ea38c6d8f1964ae2ffa48d55b854031922e308a1ce03e1c71762e42707c2a01a"
+    },
+    "tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/avatar.test.mjs": {
+      "bytes": 10550,
+      "sha256": "b05abe7893bdb4d1d73c6850994dc64611e960a4637f9290c997c05404391960"
+    },
+    "tests/fixtures/profile-0.12.json": {
+      "bytes": 10215,
+      "sha256": "add4db648a52662bd8ac70fc05a57f8320042d0dbf4af6b16477a7a811d2ac73"
+    },
+    "tests/fixtures/profile-0.14.1.json": {
+      "bytes": 10175,
+      "sha256": "df548c6b65fcc0126d86ebf8d1d7bbd7bab4d5c067caf981ea06f63aa17f86c6"
+    },
+    "tests/support.py": {
+      "bytes": 4027,
+      "sha256": "7b84347475c33cd7911566405f51b64b87a5cc20dea4c5699d4abe45c3761200"
+    },
+    "tests/test_backup.py": {
+      "bytes": 5678,
+      "sha256": "9fce140243b610be9f9467c65b32852765d8314fc814a4b4a6c772ea2e8dd0cb"
+    },
+    "tests/test_beta_experience.py": {
+      "bytes": 3668,
+      "sha256": "59f92a2824bc5ca892b4cc5d07316a9aeed6bb8dc4bf7d15f864624ccfd93a05"
+    },
+    "tests/test_beta_phase_zero.py": {
+      "bytes": 2046,
+      "sha256": "3bb3418bf6016c492199d87af3b22d4c61b52c07db91e9bf5677a85231fa25db"
+    },
+    "tests/test_beta_profile.py": {
+      "bytes": 1995,
+      "sha256": "bbee158850026e87317d9c5c8dc38666c3590485a0c38eaa48ba8ffc112c6eda"
+    },
+    "tests/test_capture_review.py": {
+      "bytes": 3864,
+      "sha256": "ebad052083515fdd0404123cccbef74f6b10b25e8991f98b5c3b8b56c91844ec"
+    },
+    "tests/test_companion_policy.py": {
+      "bytes": 5055,
+      "sha256": "77a81b8669189e3058fad8f9c1db10ba6749eea4d84f4aa0eff9d82e846bab82"
+    },
+    "tests/test_connections_history.py": {
+      "bytes": 2315,
+      "sha256": "c9ea39ae02ed138f4613474f425469617c02bf912afdde05c4e25b5cdda6eae0"
+    },
+    "tests/test_conversation_view.py": {
+      "bytes": 2545,
+      "sha256": "0b9af1044e188fe39b0b390e12f6ef5f8dd317387b11a2f7568634d78d0a516a"
+    },
+    "tests/test_daily.py": {
+      "bytes": 2483,
+      "sha256": "7c4c45cdaa71e2a2db4b50de697a79ed3d05a48e76b0ef4594e32eb206e4952c"
+    },
+    "tests/test_documents.py": {
+      "bytes": 4484,
+      "sha256": "128275e9a8bbf8bf2c39b8f54f7a9d1920489e4e54407b0468a0c4fe92fa8865"
+    },
+    "tests/test_fish_audio.py": {
+      "bytes": 5645,
+      "sha256": "4303503cd4112af63c97a5deef6b2b4302cbc06fb71963d2aba757cb8566918f"
+    },
+    "tests/test_global_help.py": {
+      "bytes": 1531,
+      "sha256": "70f7e4bb83f8fce618b226b040b374a811e7b2bb3df0b43ef0050d8529d09c38"
+    },
+    "tests/test_home_today.py": {
+      "bytes": 918,
+      "sha256": "8095193fa1d3c96bfcde300144517ffbaec079db88656182b6d9e36ff8f400f4"
+    },
+    "tests/test_learning_roadmap.py": {
+      "bytes": 5819,
+      "sha256": "a30a24ddde2c410d74240f6b6aab7e0718742e3dd6d5e6c1bbaca3b928d8756a"
+    },
+    "tests/test_mac_support.py": {
+      "bytes": 4347,
+      "sha256": "d1684c4b3a0c295add022e9f4d29166bc5273ee35410ffc065c3be058f8fe041"
+    },
+    "tests/test_math_render.py": {
+      "bytes": 3912,
+      "sha256": "9cf4a366e789d9fc2aec57345cea7e2c969969ad3a6ad1360e2f7e4cefe12de1"
+    },
+    "tests/test_native_core.py": {
+      "bytes": 4165,
+      "sha256": "e48b5b4faf9c6dd8b0c7b4c39ac371332993f02a7eee7547d21a2214e54d58fa"
+    },
+    "tests/test_notebook.py": {
+      "bytes": 7874,
+      "sha256": "ed186cd558c467a1c7a3ba1ce5bc46fdcb72574cd74c0948e5ddd63b0d2ffab9"
+    },
+    "tests/test_nudge.py": {
+      "bytes": 3339,
+      "sha256": "fba6107edc58dd2832e972f81799a0b72493a42077a2f01eb0d17f47007a55ad"
+    },
+    "tests/test_openrouter.py": {
+      "bytes": 5105,
+      "sha256": "a7f682e36daec36e2408a99cc75e9f51c4cfe81350e5aa16d7b3bd801bff4e1e"
+    },
+    "tests/test_openrouter_ui.py": {
+      "bytes": 2662,
+      "sha256": "7b2c4526394b3c77e4857f6a3ac54c7bed13ee34d263ec3618268d10e2d23f9b"
+    },
+    "tests/test_opportunities.py": {
+      "bytes": 26502,
+      "sha256": "ac58135b3877cf79ff4d8024dc123181f7a2b381ac194918281be100e67e2c84"
+    },
+    "tests/test_perching.py": {
+      "bytes": 1593,
+      "sha256": "542048369ff5ddb6c29d168217bf9008fa6a73c3302ecb4d06ed6afe0cb9fc91"
+    },
+    "tests/test_phase2_profile.py": {
+      "bytes": 1960,
+      "sha256": "533b8e3ccf093fb654db94e98fa3b3a8026a81fdd1194ed37a30d126ce521d3d"
+    },
+    "tests/test_pilot_followup.py": {
+      "bytes": 5204,
+      "sha256": "d549aa3b5525b158ed7097a31f05479198713706c5fc226cb435d8331e4fb328"
+    },
+    "tests/test_private_release.py": {
+      "bytes": 2932,
+      "sha256": "157165e7dbebfa42466c5f53df63de98e9b73215f3edf15af02168e317dfc630"
+    },
+    "tests/test_profile.py": {
+      "bytes": 6855,
+      "sha256": "4b3cb03d0ed667abfd2ae04a99a2afb3f0c63b41cf2b12f76ca94c1f25e59ec9"
+    },
+    "tests/test_quick_voice.py": {
+      "bytes": 2640,
+      "sha256": "ee5bf546299d04eb47dff80d22ef25d14ae610746f6f81dfccb830fa4eb0d578"
+    },
+    "tests/test_release_health.py": {
+      "bytes": 2975,
+      "sha256": "c578f08c04e74e31dd622dc72f0edee8504567ac61ed85f80a3a5b7d9513d2ea"
+    },
+    "tests/test_research_tutoring.py": {
+      "bytes": 13923,
+      "sha256": "ad79d3c1a101e0886e08a6d942ac733dd78802bc528ab4c3f1fec8bacfdfb166"
+    },
+    "tests/test_response_format.py": {
+      "bytes": 2369,
+      "sha256": "2ca8873ecac6359c63987a0dc2fda3c5195b52662e8a66b2ff051561eb73e672"
+    },
+    "tests/test_second_brain_school.py": {
+      "bytes": 11010,
+      "sha256": "22b73dc1627460c6e038c28f82358b5c0146a5ca348daaf08225fadecd8639b6"
+    },
+    "tests/test_security.py": {
+      "bytes": 1634,
+      "sha256": "dc61fc2e988f61044477abb9a55855e49df0061b9d5fd08acdefe1f1b4f3e3e6"
+    },
+    "tests/test_single_instance.py": {
+      "bytes": 2860,
+      "sha256": "ffa435098313f2435efb776373beefac2192a5092a373eee191a1bd0e7cc787a"
+    },
+    "tests/test_startup_onboarding.py": {
+      "bytes": 3792,
+      "sha256": "b748d1f04654c1f8adb38c39788417ad359ee37bbb3545c7f61ae04f8e37e7bc"
+    },
+    "tests/test_student_update.py": {
+      "bytes": 7943,
+      "sha256": "8597c9ef833c1a022d51689c10876bd1493daf5b7dcafe97fffcadf41b7f03db"
+    },
+    "tests/test_study_tools.py": {
+      "bytes": 6466,
+      "sha256": "e85794e13b90cdda6fe353dace6c9cc5bb5d878ba17c02e49391dcfc5dd72f3a"
+    },
+    "tests/test_teleport.py": {
+      "bytes": 1319,
+      "sha256": "0c91b5c74935a403be045aec72d4704b19815a019a91e7d2c2a249ae3d37bfd3"
+    },
+    "tests/test_themes.py": {
+      "bytes": 2914,
+      "sha256": "3cd807b84aa322fbd2879004de75e39885f3f53945c2239c179b650fc40c753b"
+    },
+    "tests/test_tutor_core.py": {
+      "bytes": 3664,
+      "sha256": "aa6dd2351d045ad2cf69ffe4d29dd2074c156d63532ea285ce605466af4e4c27"
+    },
+    "tests/test_tutor_transport.py": {
+      "bytes": 2382,
+      "sha256": "78b0ac083d5022e203c4094370aba9bb1d987d8d46481be850410da7f670aa6c"
+    },
+    "tests/test_update_core.py": {
+      "bytes": 1893,
+      "sha256": "3f9130f0fd78f11f94bfa69fd2c6236f706ddc7028df2569cc82698b8c1c5da6"
+    },
+    "tests/test_updater.py": {
+      "bytes": 7000,
+      "sha256": "a87e6ed8269a569aa4ef09fc50848e365ee6c6c72a4ef6dab81ed97bca62e786"
+    },
+    "tests/test_updates.py": {
+      "bytes": 2250,
+      "sha256": "5132723a5dd29a100eaba849caa5699bc01f6d304ee0867a8cab8dd30e07fc35"
+    },
+    "tests/test_video_resources.py": {
+      "bytes": 6955,
+      "sha256": "9fbb51bf19bdf3dd1ebc84f3959d99fde54016f4707360baf74bd8e05dc20b70"
+    },
+    "tests/test_voice_core.py": {
+      "bytes": 1601,
+      "sha256": "36ec8156c737413907b1ff6ec76661edb04fe1f3f9cb17869679916501c114cd"
+    },
+    "tests/test_voice_devices.py": {
+      "bytes": 1631,
+      "sha256": "402367e772b17bcb6f1a2f44a423382ad2dd14bc89df8b664d131834efd10292"
+    },
+    "tests/test_voice_transport.py": {
+      "bytes": 2347,
+      "sha256": "cd41757ed75ed33be48d189f1e2bd86e268530234a245fe2a22a132f97a63c3b"
+    },
+    "tests/test_workspace.py": {
+      "bytes": 4013,
+      "sha256": "c7502ace0b99f3abb095d9d65942e5eb5b5b230ca682cdfa3869bb647d1c2c30"
+    },
+    "tools/audit_macos_runtime.py": {
+      "bytes": 1276,
+      "sha256": "d3e3e23bf674f701245fa78f9c1fb4bf2b6c7d00c367227b8ca116a01f5cf842"
+    },
+    "tools/beta_installer.ps1": {
+      "bytes": 1617,
+      "sha256": "100115fe99e02ecd806e64967df070f8961a58b3fb57233454a3f43e91a1b92f"
+    },
+    "tools/build_bundle.py": {
+      "bytes": 810,
+      "sha256": "5e351cbf31007d89301a161e8c27c77554ef06c8ce290af9a86fb0b7489403b3"
+    },
+    "tools/check_macos_package.py": {
+      "bytes": 3477,
+      "sha256": "3a53653a5a16a5c351e7b728409a1e04146edbd984007c2fe784163459091c40"
+    },
+    "tools/check_windows_package.ps1": {
+      "bytes": 1179,
+      "sha256": "75d07aadcc79788294d788835c30b174417b77b57a4b9057c6a4b9eecac41252"
+    },
+    "tools/collect_dependency_notices.py": {
+      "bytes": 2462,
+      "sha256": "3beec78cf67ba57ff4eb90aa6433888cec9fbc1c1cb57d2c26ae29dda3e380cb"
+    },
+    "tools/package_macos.py": {
+      "bytes": 1422,
+      "sha256": "ea2fcff8635c1f12fb3fd421687142a0a4c399c1f6a86cca5989ce77140c3e2a"
+    },
+    "tools/portable_readme.py": {
+      "bytes": 2375,
+      "sha256": "e74c7377d7eee548701364ebcd138115225169588514c20059f96aa39c4f09cd"
+    },
+    "tools/probe_macos_canvas.mjs": {
+      "bytes": 3555,
+      "sha256": "38824dd922a0dbb5d8ae883be0afcdef41267223a98ea4ff259abd435d865921"
+    },
+    "tools/probe_youtube.py": {
+      "bytes": 2022,
+      "sha256": "e32bc6c28b101ec78fea255c779bf0de94a2a8b64da55f09dc747022894db08d"
+    },
+    "tools/publish_private_release.py": {
+      "bytes": 3804,
+      "sha256": "6d0a4e45f6a7a49d88ba547fc13ea9614eafcb510581f616065b2944cc2965d0"
+    },
+    "tools/test_windows_installer.ps1": {
+      "bytes": 6564,
+      "sha256": "2de117f8a020fa680d537afadd35ed7e1e4371086d04533585c8bbdced23cff9"
+    },
+    "tools/verify_frozen_beta.py": {
+      "bytes": 1530,
+      "sha256": "273d4dcce695285f41bd6f79cbaae9d6439235174982d04c25b468ec1a95a9eb"
+    },
+    "websrc/avatar.js": {
+      "bytes": 11332,
+      "sha256": "9e2d845966af0fa6fd9ffaa4207c5c1fb041fec928ac9b649b5795adf87f57e4"
+    },
+    "websrc/build-notebook.mjs": {
+      "bytes": 1556,
+      "sha256": "e2f46281d662e2315249ce6860eb41fd0dbf09ab64cdff2a4e743cf723adf03a"
+    },
+    "websrc/cyber_details.js": {
+      "bytes": 3586,
+      "sha256": "5b808dadfd97d406b7d0c4c5c0d2bafba9c48b3c08b5ae7b2373fd72398e41a4"
+    },
+    "websrc/desktop.js": {
+      "bytes": 7739,
+      "sha256": "5738149017880c1860f7248044bf130f4cee49faba1aa325ba0fc5625a1ab82c"
+    },
+    "websrc/expressions.js": {
+      "bytes": 1265,
+      "sha256": "574df94bb1a837071e37d5fe5f48c9a119b246e744ed6baef8a9ee71ef33ba2b"
+    },
+    "websrc/illustration.js": {
+      "bytes": 4922,
+      "sha256": "2b065c6673e7bdb5b05237e02ed63974f0c364c6cd500920ec00a2f125813b1e"
+    },
+    "websrc/notebook.css": {
+      "bytes": 1660,
+      "sha256": "85dca0e3c5004e7f2d50ea184f7b70d7e350c5c67a81a9ca26189101755bd574"
+    },
+    "websrc/notebook.js": {
+      "bytes": 11614,
+      "sha256": "8cc4fe18e436f291cd7d8e9b42285818dad052536ed2719b1d03750d5c592f7d"
+    },
+    "websrc/render_policy.js": {
+      "bytes": 496,
+      "sha256": "f3c11499464e40dc9fc8bd8c707725775d2af891a696df60596a44fcb488be71"
+    },
+    "websrc/student_avatar.js": {
+      "bytes": 3418,
+      "sha256": "b16b63aaeda8e12ea087ea0eb157351d2a5eb74718b8efcdfed7aa15b91f7f11"
+    },
+    "websrc/teleport.js": {
+      "bytes": 836,
+      "sha256": "5a6aa5c0c40b8ed1d4490b79e461ad4d4b390e59c15446a128e55437b0067c4f"
+    }
+  }
+}

@@ -11,7 +11,7 @@
 
 Set the Vercel project root to `web` and framework to Next.js. Configure the environment names in [web/.env.example](../web/.env.example) using Vercel's environment settings. Set `SENECA_SITE_URL` to the canonical HTTPS origin. Keep `SUPABASE_SERVICE_ROLE_KEY` and `CRON_SECRET` in Vercel's server environment. The daily Vercel Cron job retries account deletions that were interrupted or had too many objects for an immediate response.
 
-For desktop, set the four public configuration variables in the [root example](../.env.example). Source runs read them from the process environment. Windows and macOS packaging workflows read them from GitHub repository variables. Packaged builds require an `sb_publishable_` key when cloud configuration is supplied. Windows setup and the macOS bundle register the native callback. A source run or portable Windows binary requires its own OS protocol registration for browser handoff.
+For desktop, set the four public configuration variables in the [desktop example](../desktop/.env.example). Source runs read them from the process environment. Windows and macOS packaging workflows read them from GitHub repository variables. Packaged builds require an `sb_publishable_` key when cloud configuration is supplied. Windows setup and the macOS bundle register the native callback. A source run or portable Windows binary requires its own OS protocol registration for browser handoff.
 
 ## Verify
 

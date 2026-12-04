@@ -23,6 +23,9 @@ jobs:
       SENECA_SITE_URL: ${{ vars.SENECA_SITE_URL }}
       QT_MAC_WANTS_LAYER: '1'
       SENECA_ARCH: ${{ matrix.arch }}
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +35,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: desktop/package-lock.json
       - name: Create disposable QA keychain and local temp directory
         shell: bash
         run: |
@@ -87,14 +91,14 @@ jobs:
         with:
           name: Seneca-macOS-${{ matrix.arch }}
           compression-level: 0
-          path: dist/Seneca-*-macOS-*.zip
+          path: desktop/dist/Seneca-*-macOS-*.zip
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Seneca-macOS-${{ matrix.arch }}-QA
-          path: qa/macos/
+          path: desktop/qa/macos/
           retention-days: 14
           if-no-files-found: ignore
       - name: Remove disposable QA keychain

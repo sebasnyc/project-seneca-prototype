@@ -39,6 +39,9 @@ jobs:
       SENECA_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SENECA_SUPABASE_PUBLISHABLE_KEY }}
       SENECA_OAUTH_CLIENT_ID: ${{ vars.SENECA_OAUTH_CLIENT_ID }}
       SENECA_SITE_URL: ${{ vars.SENECA_SITE_URL }}
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,6 +51,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: desktop/package-lock.json
       - name: Use the pinned optional dependencies for Intel Mac
         if: matrix.arch == 'x86_64'
         shell: bash
@@ -153,11 +157,11 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           path: |
-            dist/*-Portable.zip
-            dist/*-Portable.7z
-            dist/SHA256SUMS.txt
-            dist/build-info.json
-            installer/output/*-Setup.exe
+            desktop/dist/*-Portable.zip
+            desktop/dist/*-Portable.7z
+            desktop/dist/SHA256SUMS.txt
+            desktop/dist/build-info.json
+            desktop/installer/output/*-Setup.exe
       - name: Upload Mac package
         if: matrix.platform == 'macos'
         uses: actions/upload-artifact@v4
@@ -166,7 +170,7 @@ jobs:
           retention-days: 14
           compression-level: 0
           if-no-files-found: error
-          path: dist/Seneca-*-macOS-*.zip
+          path: desktop/dist/Seneca-*-macOS-*.zip
       - name: Exercise the native source entry point with disposable fixtures
         shell: bash
         run: |
@@ -198,4 +202,4 @@ jobs:
         with:
           name: ${{ matrix.bundle }}-QA
           retention-days: 14
-          path: qa/beta/
+          path: desktop/qa/beta/

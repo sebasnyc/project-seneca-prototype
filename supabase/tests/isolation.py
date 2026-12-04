@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, build_opener, urlopen
 from uuid import uuid4
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "desktop"))
 from seneca_desktop.account_client import AccountClient, NoRedirect, SessionEnded
 from seneca_desktop.sync_store import SyncStore, setting_id
 

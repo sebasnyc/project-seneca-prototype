@@ -17,6 +17,9 @@ jobs:
     timeout-minutes: 15
     env:
       QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - name: Download verified executable
@@ -40,6 +43,6 @@ jobs:
         if: always()
         with:
           name: Seneca-Public-Updater-QA
-          path: qa/windows-public-updater.json
+          path: desktop/qa/windows-public-updater.json
           if-no-files-found: ignore
           retention-days: 14

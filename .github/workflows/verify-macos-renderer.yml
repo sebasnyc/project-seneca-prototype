@@ -15,6 +15,9 @@ jobs:
   pixels:
     runs-on: ${{ inputs.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,5 +41,5 @@ jobs:
         if: always()
         with:
           name: Seneca-Mac-Renderer-${{ inputs.arch }}-QA
-          path: qa/mac-pixels/
+          path: desktop/qa/mac-pixels/
           retention-days: 14

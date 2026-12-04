@@ -1,0 +1,10 @@
+# Keep source manifests reproducible on Windows and Unix checkouts.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.glb binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.exe binary
+*.dll binary

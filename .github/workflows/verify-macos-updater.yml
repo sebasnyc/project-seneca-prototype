@@ -23,6 +23,9 @@ jobs:
             arch: x86_64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
       - name: Download checked Mac bundle
@@ -49,5 +52,5 @@ jobs:
         if: always()
         with:
           name: Seneca-Mac-Updater-${{ matrix.arch }}-QA
-          path: qa/mac-update/
+          path: desktop/qa/mac-update/
           retention-days: 14

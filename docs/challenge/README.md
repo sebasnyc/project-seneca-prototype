@@ -17,11 +17,12 @@ Seneca keeps the ask, the evidence and the next practice task in one desktop wor
 | Accessible study flow | Use zoom, keyboard navigation, quiet focus, selectable contrast-tested themes and flexible reply languages. Open the same study workspace from the companion or Home. |
 | AI design | Compare a guiding question with a requested hint, step check or full solution. The help action is scoped to a single request. Inspect cloud text before sending. |
 | Source grounding | Search Markdown with SQLite FTS5, select an exact passage and follow a citation back to the note. Quote checks compare text and show unsupported excerpts for review. |
-| Correctness | Use the [test record](../../TEST_STATUS.md) and run the tests below. Profile and sync tests use disposable data. |
+| Correctness | Use the [test record](../../desktop/docs/testing/TEST_STATUS.md) and run the tests below. Profile and sync tests use disposable data. |
 | Privacy | Markdown and the local search index stay on the device. Optional cloud AI uses an explicit approval step. Encrypted shared-folder sync retains separately named copies when note edits conflict. |
 | Clear feedback | A missed practice item offers a prompt before its stored explanation. A topic estimate shows which reviewed quiz attempts it used. The timer and effort history are separate from correctness. |
 
 ```sh
+cd desktop
 python -m unittest discover -s tests -q
 npm run check
 npm run test:avatar

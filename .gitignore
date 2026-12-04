@@ -6,7 +6,7 @@ build/
 dist/
 core
 core.*
-qa/*.log
+desktop/qa/*.log
 .env
 .env.*
 !.env.example
@@ -14,7 +14,7 @@ qa/*.log
 *.key
 *.log
 .DS_Store
-installer/output/
+desktop/installer/output/
 
 # User data is never part of source or release inputs.
 profile.dat
@@ -24,3 +24,5 @@ profile.sqlite3*
 cloud.sqlite3*
 supabase/.temp/
 supabase/.branches/
+
+/Seneca-Student-Prototype-*-Source.zip
