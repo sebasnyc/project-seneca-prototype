@@ -9,7 +9,7 @@ export const metadata = {
 export default function Layout({ children }) {
   return <html lang="en"><body>
     <a className="skip" href="#main">Skip to content</a>
-    <header><nav aria-label="Main"><Link className="brand" href="/">Seneca</Link>
+    <header><nav aria-label="Main"><Link className="brand" href="/"><span className="brand-mark" aria-hidden="true" />Seneca</Link>
       <div><Link href="/download">Download</Link><Link href="/account">Account</Link></div>
     </nav></header>
     <main id="main">{children}</main>
