@@ -29,6 +29,15 @@ const walkthrough = [
     height: 830,
     alt: 'Seneca interactive knowledge graph highlighting Fourier Series and connected study notes',
   },
+  {
+    step: '04 / Opportunities',
+    title: 'Apply for what comes after class',
+    body: 'Track internships, jobs, research projects, and scholarships with a deadline, a step-by-step checklist, and an unsent draft for Seneca to help with each application.',
+    src: '/images/opportunities.png',
+    width: 1100,
+    height: 720,
+    alt: 'Seneca Opportunities view listing a saved internship and scholarship, with deadline, status, and application steps',
+  },
 ];
 
 const pillars = [
@@ -103,7 +112,7 @@ export default function Home() {
               src={item.src}
               width={item.width}
               height={item.height}
-              sizes="(max-width: 63rem) 100vw, 33vw"
+              sizes="(max-width: 63rem) 100vw, 50vw"
               alt={item.alt}
             />
           </div>

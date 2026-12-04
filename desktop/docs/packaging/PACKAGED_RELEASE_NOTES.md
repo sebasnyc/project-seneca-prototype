@@ -1,3 +1,9 @@
+# Seneca 0.16.4
+
+- Open **Opportunities** in Home to track internships, jobs, research projects and scholarships, each with a deadline, status, notes and a seven-step application checklist.
+- **Add deadline to Calendar** adds one assignment due at 9:00 AM on the deadline day. **Find** shows the exact search address before opening your browser.
+- **Ask Seneca for help** opens an unsent Chat draft in the **Opportunity guide** mode. The guide works only from the posting details you paste.
+
 # Seneca 0.16.3
 
 - Cloud Study syncs notes and assignments you create or copy into your Seneca account.

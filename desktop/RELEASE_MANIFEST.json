@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.3",
+  "version": "0.16.4",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -824,8 +824,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 2855,
-      "sha256": "ffcddda2e021eb7d799855366bc30201ad9de448bf2a6816a8059e26bd6b2a28"
+      "bytes": 3347,
+      "sha256": "b711f0f19294aa84d5464e2b98b7865cef98554aa1d48caac5de49ff9923f236"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 7040,
@@ -869,11 +869,11 @@
     },
     "installer/Seneca.iss": {
       "bytes": 2360,
-      "sha256": "ff684b9d666a7f9aae1ccd0d776e6196b251cc307e87cb8ce4c6b533858a910c"
+      "sha256": "2b1c904bb173bfe700c848621bb12140f2e571d2468c9809f3306defe6914f57"
     },
     "installer/version_info.txt": {
       "bytes": 739,
-      "sha256": "9f497ff30f421a75402f5e2220499dfba95d4fb05244aadfb8e43159aab14c2e"
+      "sha256": "b5e91ef34e9ee8b268b1b28c7cb96532296dddb4a66732e491cb45e04023c83c"
     },
     "native_entry.py": {
       "bytes": 162,
@@ -881,11 +881,11 @@
     },
     "package-lock.json": {
       "bytes": 26799,
-      "sha256": "5ced534f0ca1739411334193fd0ba75cfebe7f38f9d4e7baa5a1297c1a441426"
+      "sha256": "11ed353fae56681580c04ee2cf267716abeb3cdb838407bd0804cc1b64491cb5"
     },
     "package.json": {
       "bytes": 1260,
-      "sha256": "c934e627482d0fe828c26b3c501fa30b2c4312cb927c13a7284365de63285e30"
+      "sha256": "b416b09f0f44a201069aa33e61fe34179f9481b8886acff977564e0bb903c21f"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2781,7 +2781,7 @@
     },
     "seneca_desktop/__init__.py": {
       "bytes": 89,
-      "sha256": "8d598e788a6c7dc3828bb4a9ba6aeafa2ad25c610ac04c9f34690020686a12b8"
+      "sha256": "2c49a18379734cac524de8f625e2ea6a8fd2c2d827f6758d378d158be61ca743"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,

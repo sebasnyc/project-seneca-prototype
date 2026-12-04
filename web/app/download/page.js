@@ -2,8 +2,9 @@ import Link from 'next/link';
 
 const releases = 'https://github.com/sebasnyc/project-seneca-downloads/releases';
 const releaseApi = 'https://api.github.com/repos/sebasnyc/project-seneca-downloads/releases';
-const previewRelease = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases/tags/desktop-preview-0.16.3';
-const previewPage = 'https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.3';
+const previewApi = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases/tags/';
+// Newest first. A tag is skipped until its preview release is published with assets.
+const previewTags = ['desktop-preview-0.16.4', 'desktop-preview-0.16.3'];
 export const metadata = { title: 'Download' };
 
 async function getRelease(url) {
@@ -34,8 +35,14 @@ function describeAsset(name) {
 }
 
 export default async function Download() {
-  const [release, preview] = await Promise.all([getRelease(releaseApi + '/latest'), getRelease(previewRelease)]);
-  const showPreview = preview?.prerelease && !preview.draft && preview.assets?.length > 0;
+  const [release, ...previews] = await Promise.all([
+    getRelease(releaseApi + '/latest'),
+    ...previewTags.map((tag) => getRelease(previewApi + tag)),
+  ]);
+  const preview = previews.find((item) => item?.prerelease && !item.draft && item.assets?.length > 0);
+  const showPreview = Boolean(preview);
+  const previewPage = preview?.html_url;
+  const previewVersion = preview?.tag_name?.replace('desktop-preview-', '');
   const packages = (release?.assets ?? []).filter(({ name, browser_download_url }) =>
     /\.(exe|dmg|zip|7z|pkg)$/i.test(name) && browser_download_url.startsWith(releases + '/download/'));
 
@@ -106,9 +113,9 @@ export default async function Download() {
     </section>}
 
     {showPreview && <section className="panel framed">
-      <h2>Cloud Study desktop preview</h2>
-      <p>Testing cross-device sync? Use this preview build on Windows x64 or Apple Silicon to sync notes and assignments with your <Link href="/study">Cloud Study</Link> library.</p>
-      <a className="button" href={previewPage}>Download the Cloud Study preview</a>
+      <h2>Seneca {previewVersion} desktop preview</h2>
+      <p>Try the newest features before the stable release: <strong>Opportunities</strong> for tracking internships, jobs, research projects, and scholarships, and <Link href="/study">Cloud Study</Link> sync for notes and assignments. Available for Windows x64 and Apple Silicon.</p>
+      <a className="button" href={previewPage}>Download the {previewVersion} preview</a>
     </section>}
 
     <section className="landing-section" aria-labelledby="first-run-heading">
