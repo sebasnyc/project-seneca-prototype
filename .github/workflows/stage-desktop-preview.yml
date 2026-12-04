@@ -44,15 +44,19 @@ jobs:
           windows=packages/Seneca-Windows-x64
           tag="desktop-preview-$SENECA_VERSION"
           sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" --jq .head_sha)
-          jq -e --arg version "$SENECA_VERSION" --arg sha "$sha" '.version == $version and .commit == $sha' "$windows/build-info.json"
-          (cd "$windows" && sha256sum --check SHA256SUMS.txt)
-          assets=("$windows"/Seneca-"$SENECA_VERSION"-Windows-* "$windows/SHA256SUMS.txt" "$windows/build-info.json")
+          mkdir release
+          find "$windows" -type f \( -name "Seneca-$SENECA_VERSION-Windows-*" -o -name SHA256SUMS.txt -o -name build-info.json \) -exec cp --target-directory=release {} +
+          jq -e --arg version "$SENECA_VERSION" --arg sha "$sha" '.version == $version and .commit == $sha' release/build-info.json
+          (cd release && sha256sum --check SHA256SUMS.txt)
+          assets=(release/Seneca-"$SENECA_VERSION"-Windows-* release/SHA256SUMS.txt release/build-info.json)
+          (( ${#assets[@]} == 5 ))
           for arch in arm64 x86_64; do
             archive="Seneca-$SENECA_VERSION-macOS-$arch.zip"
             mac="packages/Seneca-macOS-$arch"
-            unzip -tq "$mac/$archive"
-            (cd "$mac" && sha256sum "$archive") > "SHA256SUMS-macOS-$arch.txt"
-            assets+=("$mac/$archive" "SHA256SUMS-macOS-$arch.txt")
+            find "$mac" -type f -name "$archive" -exec cp --target-directory=release {} +
+            unzip -tq "release/$archive"
+            (cd release && sha256sum "$archive") > "release/SHA256SUMS-macOS-$arch.txt"
+            assets+=("release/$archive" "release/SHA256SUMS-macOS-$arch.txt")
           done
           gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft --prerelease \
             --title "Seneca $SENECA_VERSION desktop preview" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."
