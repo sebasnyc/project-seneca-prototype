@@ -1,3 +1,8 @@
+# Seneca 0.16.6
+
+- Desktop update checks and installer downloads now use the prototype repository. Install this version once to move an older copy to the new feed.
+- Published stable desktop releases use the existing Windows and macOS package formats and GitHub SHA-256 verification.
+
 # Seneca 0.16.5
 
 - Open **Opportunities** in Home to track internships, jobs, research projects and scholarships, each with a deadline, status, notes and a seven-step application checklist.

@@ -16,7 +16,7 @@ The ivory-and-gold interface uses Oxanium for titles and Atkinson Hyperlegible N
 
 ## Desktop app builds
 
-**[Download the latest Seneca release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest).** Choose the Windows x64 Setup/portable ZIP, Apple Silicon `macOS-arm64.zip`, or Intel `macOS-x86_64.zip`. Windows and Mac select separate update assets; Mac never receives a Windows installer. Both Mac downloads passed their individual frozen-app checks and require macOS 14 or newer. See [Mac setup and acceptance](../packaging/MACOS_PACKAGING.md) for the declared OS minimum and first-launch instructions.
+**[Download the latest Seneca release](https://github.com/sebasnyc/project-seneca-prototype/releases).** Choose the Windows x64 Setup/portable ZIP, Apple Silicon `macOS-arm64.zip`, or Intel `macOS-x86_64.zip`. Windows and Mac select separate update assets; Mac never receives a Windows installer. Both Mac downloads passed their individual frozen-app checks and require macOS 14 or newer. See [Mac setup and acceptance](../packaging/MACOS_PACKAGING.md) for the declared OS minimum and first-launch instructions.
 
 For Windows packaging details, see [WINDOWS_PACKAGING.md](../packaging/WINDOWS_PACKAGING.md). The **Windows package** workflow creates a portable ZIP and per-user installer, then checks the actual standalone and installed executables. Builds remain unsigned prototype candidates, with real Windows 11 acceptance tracked separately.
 
@@ -24,7 +24,7 @@ The app icon uses the friendly tilted-head mark in ivory, gold and charcoal.
 
 ## Updating Seneca
 
-I publish stable Windows and Mac installers in [project-seneca-downloads](https://github.com/sebasnyc/project-seneca-downloads/releases/latest). Your team can download and test it without access to the source repo.
+Stable Windows and Mac installers are published in [project-seneca-prototype](https://github.com/sebasnyc/project-seneca-prototype/releases). Your team can download and test it without access to the source repo.
 
 Installed Windows copies check for updates shortly after launch and every six hours. They download a newer stable release, verify its GitHub SHA-256 digest, and install after at least two minutes of inactivity, once tutoring, focus, voice and file operations have finished. Seneca saves your data before installation and restarts afterward. **Help & About → Updates** lets you check immediately, install a verified download, or switch automatic updates off. Portable copies use the manual download path.
 

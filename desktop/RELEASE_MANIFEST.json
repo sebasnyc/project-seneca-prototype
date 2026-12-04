@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.5",
+  "version": "0.16.6",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -121,7 +121,7 @@
     },
     "docs/architecture/ARCHITECTURE.md": {
       "bytes": 42893,
-      "sha256": "5e7e0e6a1ffcc66e3c0ffb964c9b8394d6476ecacc0fbd682d23ccf43919e204"
+      "sha256": "8b3f08f1e241dd1428086618b5f5fb1bbd188f5c7a3c4527947a408beb0efd88"
     },
     "docs/architecture/PROTOTYPE_SCOPE.md": {
       "bytes": 9816,
@@ -784,8 +784,8 @@
       "sha256": "b8ce433bf498bb5f2b89e130e0345ab1a13a84d3cc16d9f910553844382391ba"
     },
     "docs/guides/DESKTOP.md": {
-      "bytes": 41673,
-      "sha256": "6536de7131d63103cabf48e6323125060f3db7c78603f2a32533f29c76403661"
+      "bytes": 41663,
+      "sha256": "c690a183f434383cf1ae6992b18f7a4ba7392bdebb4489dbf7ff92a1d9677734"
     },
     "docs/guides/LOCAL_TUTOR.md": {
       "bytes": 3186,
@@ -824,12 +824,12 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 3728,
-      "sha256": "5728fed73180934c2236e3ce6a45cfc976f2b166d59c4be6f73e979713318d0f"
+      "bytes": 4013,
+      "sha256": "224bec0ca678f3e21a0700e85c0e5f323cd755ad3c2579f9ce4377e1509a7576"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
-      "bytes": 7040,
-      "sha256": "407e71364761a9740aa6fb3cd600d7b59a71e25b0e2503dc932e579711e8e7d1"
+      "bytes": 6996,
+      "sha256": "b92bfa1808b0206d1add315f808b25c8d8761af1303df0b0904cb56fff926ee6"
     },
     "docs/planning/PRODUCT_REVIEW.md": {
       "bytes": 7185,
@@ -869,11 +869,11 @@
     },
     "installer/Seneca.iss": {
       "bytes": 2360,
-      "sha256": "2d652ec963e4284e6965053a50d85683a1dfa3f6617085d88b09b82882dc7d0e"
+      "sha256": "dda186d20549e3c19a1f5b951f42fee816be8a9b3cd27d74b90af92d119f0ad6"
     },
     "installer/version_info.txt": {
       "bytes": 739,
-      "sha256": "bfbdc0667e635e56084afb4bbee8f994d82b3b68216c9d0c2ec3a3378b8e4fcb"
+      "sha256": "3baad5e34a6d5a0c749df654ebf00f9a96b4640edfcbf15fcc6d0f76d48c4623"
     },
     "native_entry.py": {
       "bytes": 162,
@@ -881,11 +881,11 @@
     },
     "package-lock.json": {
       "bytes": 26799,
-      "sha256": "e5b38d1efa06d56628f5a3e49c8e0f12ae18d38de8f9d3c935d7bdd03195759a"
+      "sha256": "cb9cf0760156371b38d0df0b108dce63785971496b92b01d040a0cd207cb8bac"
     },
     "package.json": {
       "bytes": 1260,
-      "sha256": "5772835fe1f7d0b08e43c4d37af7c480a4efc48b84d129017a1c20f8b79f4135"
+      "sha256": "3f5fe061d0a94156ca1b0b9bba84e60c0a597a29490682c27f655e25b0fb52ad"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2781,7 +2781,7 @@
     },
     "seneca_desktop/__init__.py": {
       "bytes": 89,
-      "sha256": "fc7fd11e6d87bf5f7a5414f5b715daf173f63d5a382a324bbda5c7217b9905d8"
+      "sha256": "8b1e9b99e3e5b41d2f3c04081f22a01b788259bf74a95efb149ffff6ce155d88"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,
@@ -3325,7 +3325,7 @@
     },
     "seneca_desktop/update_core.py": {
       "bytes": 2855,
-      "sha256": "a8c4e6e542c4d85fb397a72e145f8b6dd194736606aef3fce83ff6b2ca36c479"
+      "sha256": "ca5d77cfd145469e2c8d6e01aab32c8f7a2a01ef877e833886bce13b2abc744d"
     },
     "seneca_desktop/update_smoke.py": {
       "bytes": 2719,
@@ -3616,8 +3616,8 @@
       "sha256": "78b0ac083d5022e203c4094370aba9bb1d987d8d46481be850410da7f670aa6c"
     },
     "tests/test_update_core.py": {
-      "bytes": 1893,
-      "sha256": "3f9130f0fd78f11f94bfa69fd2c6236f706ddc7028df2569cc82698b8c1c5da6"
+      "bytes": 2369,
+      "sha256": "a1ab6d7135b5862e0721c63c27c83e06919694bc8421f2b34f3406580700aecf"
     },
     "tests/test_updater.py": {
       "bytes": 7000,

@@ -1,10 +1,7 @@
 import Link from 'next/link';
 
-const releases = 'https://github.com/sebasnyc/project-seneca-downloads/releases';
-const releaseApi = 'https://api.github.com/repos/sebasnyc/project-seneca-downloads/releases';
-const previewApi = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases/tags/';
-// Newest first. A tag is skipped until its preview release is published with assets.
-const previewTags = ['desktop-preview-0.16.5', 'desktop-preview-0.16.3'];
+const releases = 'https://github.com/sebasnyc/project-seneca-prototype/releases';
+const releaseApi = 'https://api.github.com/repos/sebasnyc/project-seneca-prototype/releases';
 export const metadata = { title: 'Download' };
 
 async function getRelease(url) {
@@ -35,14 +32,17 @@ function describeAsset(name) {
 }
 
 export default async function Download() {
-  const [release, ...previews] = await Promise.all([
+  const [stable, recent] = await Promise.all([
     getRelease(releaseApi + '/latest'),
-    ...previewTags.map((tag) => getRelease(previewApi + tag)),
+    getRelease(releaseApi + '?per_page=20'),
   ]);
-  const preview = previews.find((item) => item?.prerelease && !item.draft && item.assets?.length > 0);
-  const showPreview = Boolean(preview);
-  const previewPage = preview?.html_url;
-  const previewVersion = preview?.tag_name?.replace('desktop-preview-', '');
+  const preview = Array.isArray(recent) && recent.find((item) =>
+    item.prerelease && !item.draft && /^desktop-preview-\d+\.\d+\.\d+$/.test(item.tag_name) &&
+    item.assets?.some(({ name, browser_download_url }) =>
+      /-Windows-x64-Setup\.exe$|-macOS-(arm64|x86_64)\.zip$/.test(name) &&
+      browser_download_url.startsWith(releases + '/download/')));
+  const release = stable ?? (preview || null);
+  const previewVersion = preview && preview.tag_name.replace('desktop-preview-', '');
   const packages = (release?.assets ?? []).filter(({ name, browser_download_url }) =>
     /\.(exe|dmg|zip|7z|pkg)$/i.test(name) && browser_download_url.startsWith(releases + '/download/'));
 
@@ -61,7 +61,7 @@ export default async function Download() {
       <h1>Download Seneca</h1>
       <p className="study-intro">
         {release?.tag_name
-          ? <>Latest stable release: <strong>{release.tag_name}</strong>. Everything you need runs locally on your laptop—no Python, Node, or sign-in required.</>
+          ? <>{stable ? 'Latest stable release' : 'Desktop preview'}: <strong>{stable ? release.tag_name : previewVersion}</strong>. Everything you need runs locally on your laptop—no Python, Node, or sign-in required.</>
           : <>Everything you need runs locally on your laptop—no Python, Node, or sign-in required. Open GitHub Releases for the latest installers.</>}
       </p>
     </div>
@@ -112,11 +112,11 @@ export default async function Download() {
       </li>)}</ul>
     </section>}
 
-    {showPreview && <section className="panel framed">
-      <h2>Seneca {previewVersion} desktop preview</h2>
-      <p>Try the newest features before the stable release: <strong>Opportunities</strong> for tracking internships, jobs, research projects, and scholarships, and <Link href="/study">Cloud Study</Link> sync for notes and assignments. Available for Windows x64 and Apple Silicon.</p>
-      <a className="button" href={previewPage}>Download the {previewVersion} preview</a>
-    </section>}
+    {stable && preview && previewVersion.localeCompare(stable.tag_name.replace(/^v/, ''), undefined, { numeric: true }) > 0 &&
+      <section className="panel framed">
+        <h2>Seneca {previewVersion} desktop preview</h2>
+        <a className="button" href={releases + '/tag/' + preview.tag_name}>Download the {previewVersion} preview</a>
+      </section>}
 
     <section className="landing-section" aria-labelledby="first-run-heading">
       <h2 id="first-run-heading">Your first two minutes</h2>
@@ -140,7 +140,7 @@ export default async function Download() {
     </section>
 
     <div className="row links">
-      <a className="button" href={releases + '/latest'}>View release notes &amp; checksums on GitHub</a>
+      <a className="button" href={stable ? releases + '/latest' : releases}>View release notes &amp; checksums on GitHub</a>
       <Link className="button" href="/login?next=/study">Optional: Sign in to Cloud Study</Link>
     </div>
   </section>;

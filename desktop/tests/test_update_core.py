@@ -23,6 +23,15 @@ class UpdateCoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):latest_update(data,'0.7.2')
         data=release();data['assets']*=2
         with self.assertRaises(ValueError):latest_update(data,'0.7.2')
+    def test_updates_accept_prototype_assets_only(self):
+        data = release()
+        asset = data['assets'][0]
+        self.assertIn('/sebasnyc/project-seneca-prototype/', latest_update(data, '0.16.5').url)
+        asset['browser_download_url'] = asset['browser_download_url'].replace(
+            'project-seneca-prototype', 'project-seneca-downloads')
+        with self.assertRaisesRegex(ValueError, 'could not be verified'):
+            latest_update(data, '0.16.5')
+
     def test_redirect_hosts_are_https_only_without_embedded_credentials(self):
         self.assertTrue(download_url_allowed('https://release-assets.githubusercontent.com/fixture?signature=fixture'))
         for url in ['http://github.com/a','https://github.com.evil.invalid/a','https://user:pass@github.com/a','https://github.com:444/a','file:///tmp/test','https://example.org/a']:

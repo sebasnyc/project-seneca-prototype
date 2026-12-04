@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import re
 from urllib.parse import urlsplit
 
-REPOSITORY = 'sebasnyc/project-seneca-downloads'
+REPOSITORY = 'sebasnyc/project-seneca-prototype'
 RELEASES_URL = f'https://github.com/{REPOSITORY}/releases/latest'
 API_URL = f'https://api.github.com/repos/{REPOSITORY}/releases/latest'
 MAX_INSTALLER = 512 * 1024 * 1024

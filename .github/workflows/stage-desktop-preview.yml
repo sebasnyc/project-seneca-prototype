@@ -1,4 +1,4 @@
-name: Stage desktop preview
+name: Stage desktop release
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +10,11 @@ on:
         description: Desktop version to stage
         required: true
         type: string
+      channel:
+        description: Release channel
+        type: choice
+        default: preview
+        options: [preview, stable]
 permissions:
   actions: read
   contents: write
@@ -21,6 +26,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       SENECA_BUILD_RUN: ${{ inputs.build_run }}
       SENECA_VERSION: ${{ inputs.version }}
+      SENECA_CHANNEL: ${{ inputs.channel }}
     steps:
       - name: Verify package run
         shell: bash
@@ -48,6 +54,15 @@ jobs:
           passed Seneca-Windows-x64
           windows=packages/Seneca-Windows-x64
           tag="desktop-preview-$SENECA_VERSION"
+          title="Seneca $SENECA_VERSION desktop preview"
+          channel_args=(--prerelease)
+          if [[ "$SENECA_CHANNEL" == stable ]]; then
+            passed Seneca-macOS-arm64
+            passed Seneca-macOS-x86_64
+            tag="v$SENECA_VERSION"
+            title="Seneca $SENECA_VERSION"
+            channel_args=()
+          fi
           sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" --jq .head_sha)
           mkdir release
           find "$windows" -type f \( -name "Seneca-$SENECA_VERSION-Windows-*" -o -name SHA256SUMS.txt -o -name build-info.json \) -exec cp --target-directory=release {} +
@@ -67,5 +82,5 @@ jobs:
             (cd release && sha256sum "$archive") > "release/SHA256SUMS-macOS-$arch.txt"
             assets+=("release/$archive" "release/SHA256SUMS-macOS-$arch.txt")
           done
-          gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft --prerelease \
-            --title "Seneca $SENECA_VERSION desktop preview" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."
+          gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft "${channel_args[@]}" \
+            --title "$title" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."

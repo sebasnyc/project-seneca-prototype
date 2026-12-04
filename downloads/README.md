@@ -8,7 +8,7 @@
 
 ## Download Seneca
 
-[Open the latest stable release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)
+[Open the prototype repository’s releases](https://github.com/sebasnyc/project-seneca-prototype/releases)
 
 Choose the file for your device under **Assets**.
 
@@ -18,11 +18,11 @@ Choose the file for your device under **Assets**.
 | Mac with Apple Silicon | `macOS-arm64.zip` |
 | Mac with Intel | `macOS-x86_64.zip` |
 
-Installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
+Install 0.16.6 or newer once from the prototype repository to switch an older installation to the new release feed. After that, installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
-**Desktop preview:** [Seneca 0.16.5](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.5) includes Opportunities, Cloud Study and local tutor training in one app. [Release notes](release-notes/0.16.5.md) Download it manually from the releases page. The in-app updater serves stable releases from project-seneca-downloads. [Desktop previews](https://github.com/sebasnyc/project-seneca-prototype/releases)
+**Desktop preview:** [Seneca 0.16.5](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.5) includes Opportunities, Cloud Study and local tutor training in one app. [Release notes](release-notes/0.16.5.md) Download it manually from the releases page. Starting with 0.16.6, the in-app updater checks the prototype repository for stable releases. [Desktop previews](https://github.com/sebasnyc/project-seneca-prototype/releases)
 
-[All releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
+[Legacy releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
 
 **Windows 11 x64.** Choose Setup.exe to install or the complete Portable.zip to run without installing.
 
@@ -31,3 +31,7 @@ Installed copies can check for the latest stable release in Settings → Updates
 Seneca saves study data on your device. You review the text before sending a cloud tutor request.
 
 [Challenge source and demo guide](https://github.com/sebasnyc/project-seneca-prototype) · [Release history](CHANGELOG.md) · [License](LICENSE.md) · [Artwork and credit](NOTICE.txt)
+
+## Publish a desktop release
+
+Run **Seneca desktop packages** on `main`. When it finishes, run **Stage desktop release** with its run ID, the package version, and the desired channel. The stable channel requires successful Windows x64, Apple Silicon, and Intel Mac jobs. Review the draft and publish the stable release as **Latest** in this repository. Desktop updates and the website use the latest stable release. Previews are available as manual downloads.

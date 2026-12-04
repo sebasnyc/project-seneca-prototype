@@ -1,6 +1,6 @@
 # Windows builds, saved data and updates
 
-Seneca’s source stays private. Team members can install from the public [downloads repo](https://github.com/sebasnyc/project-seneca-downloads/releases/latest) without GitHub access to the source. The same binary can also be shared through private release/build artifacts. It needs no Python or Node installation.
+Seneca desktop installers are available in [the prototype repository’s GitHub Releases](https://github.com/sebasnyc/project-seneca-prototype/releases). The same binary can also be shared through private release/build artifacts. It needs no Python or Node installation.
 
 ## Install
 
@@ -16,7 +16,7 @@ Installer replacement and uninstall leave this data directory alone. Versions 0.
 
 ## Automatic updates
 
-Installed Windows copies check the fixed public `sebasnyc/project-seneca-downloads` latest-release endpoint ten seconds after startup and every six hours while enabled. No GitHub login/token, chat or API credentials are sent. Only newer stable versions with an exact installer URL/name, bounded size and GitHub SHA-256 digest are accepted. Installer downloads follow only allowed HTTPS GitHub release hosts. Hash/size failure or cancellation discards the download.
+Installed Windows copies check the fixed public `sebasnyc/project-seneca-prototype` latest-release endpoint ten seconds after startup and every six hours while enabled. No GitHub login/token, chat or API credentials are sent. Only newer stable versions with an exact installer URL/name, bounded size and GitHub SHA-256 digest are accepted. Installer downloads follow only allowed HTTPS GitHub release hosts. Hash/size failure or cancellation discards the download.
 
 Automatic installation waits for two minutes of Windows input inactivity, no modal dialog, and no active tutor, focus, voice or file operation. Seneca flushes the current profile and rehashes the downloaded bytes before launching the fixed per-user installer command, quitting and restarting. Settings → Updates provides immediate check/download/install, cancellation and an automatic-update toggle. Portable/source copies use browser/manual installation.
 
