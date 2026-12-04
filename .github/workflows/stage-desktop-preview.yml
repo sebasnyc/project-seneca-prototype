@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       build_run:
-        description: Successful Seneca desktop packages run ID
+        description: Finished Seneca desktop packages run ID
         required: true
         type: string
       version:
@@ -29,7 +29,7 @@ jobs:
           [[ "$SENECA_BUILD_RUN" =~ ^[0-9]+$ ]]
           [[ "$SENECA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" |
-            jq -e '.path == ".github/workflows/windows-package.yml" and .head_branch == "main" and .conclusion == "success"'
+            jq -e '.path == ".github/workflows/windows-package.yml" and .head_branch == "main" and .status == "completed"'
       - name: Download verified desktop packages
         uses: actions/download-artifact@v4
         with:
@@ -41,6 +41,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN/jobs")
+          passed() {
+            jq -e --arg package "$1" 'any(.jobs[]; (.name | endswith(", " + $package + ")")) and .conclusion == "success")' <<< "$jobs" >/dev/null
+          }
+          passed Seneca-Windows-x64
           windows=packages/Seneca-Windows-x64
           tag="desktop-preview-$SENECA_VERSION"
           sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" --jq .head_sha)
@@ -51,6 +56,10 @@ jobs:
           assets=(release/Seneca-"$SENECA_VERSION"-Windows-* release/SHA256SUMS.txt release/build-info.json)
           (( ${#assets[@]} == 5 ))
           for arch in arm64 x86_64; do
+            if ! passed "Seneca-macOS-$arch"; then
+              printf 'Skipping %s because its platform checks did not pass.\n' "$arch"
+              continue
+            fi
             archive="Seneca-$SENECA_VERSION-macOS-$arch.zip"
             mac="packages/Seneca-macOS-$arch"
             find "$mac" -type f -name "$archive" -exec cp --target-directory=release {} +
