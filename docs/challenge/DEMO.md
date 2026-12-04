@@ -13,6 +13,14 @@ Record one video under five minutes. Use disposable course notes. Use a live mod
 
 Keep a copy of any live-model response out of the repo unless you deliberately author a fixture. Use **Opportunities** or the optional website as a brief closing slide if time permits.
 
+## Preview the demo
+
+The screenshots use fictional class notes.
+
+![Markdown note with a Fourier series, code and links](editor.png)
+
+![Constellation graph with the Fourier Series note and its connections selected](graph.png)
+
 ## Questions to prepare for
 
 - **Why use AI here?** Finding notes, linking them and scheduling practice are deterministic. AI helps interpret an explanation and guide a next step in the student’s chosen language.
