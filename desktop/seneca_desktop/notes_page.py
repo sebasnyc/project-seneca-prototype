@@ -67,6 +67,11 @@ class NotesPane(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
         self.index = NoteIndex()
         self.open_epochs = {}
+        self.note_history = []
+        self.history_cursor = -1
+        self.replaying_history = False
+        self.graph_positions = {}
+        self.map_geometry = None
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 10, 12, 8)
         layout.setSpacing(8)
@@ -75,6 +80,8 @@ class NotesPane(QWidget):
         heading.setObjectName('notebookHeader')
         row.addWidget(heading)
         row.addStretch(1)
+        switcher = self.button(row, 'Open note…', self.quick_switch)
+        switcher.setToolTip('Find a note by title or path (' + QKeySequence(QKeySequence.StandardKey.Open).toString(QKeySequence.SequenceFormat.NativeText) + ')')
         self.scope = QComboBox()
         self.scope.setAccessibleName('Filter notes and graph by class')
         self.scope.addItem('All classes', None)
@@ -107,7 +114,11 @@ class NotesPane(QWidget):
         if self.owner.profile:
             self.owner.profile.changed.connect(self.profile_saved)
         self.tabs.currentChanged.connect(self.tab_changed)
-        QShortcut(QKeySequence.StandardKey.Save, self, activated=self.save)
+        for shortcut, action in ((QKeySequence.StandardKey.Save, self.save),
+                                 (QKeySequence.StandardKey.Open, self.quick_switch),
+                                 (QKeySequence('Alt+Left'), lambda: self.step_history(-1)),
+                                 (QKeySequence('Alt+Right'), lambda: self.step_history(1))):
+            QShortcut(shortcut, self, activated=action, context=Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self.refresh_list(select_id=self.resume_note, save_current=False)
         for label in self.findChildren(QLabel):
             label.setWordWrap(True)
@@ -177,12 +188,22 @@ class NotesPane(QWidget):
         editor = QWidget()
         rr = QVBoxLayout(editor)
         rr.setContentsMargins(6, 0, 2, 0)
+        header = QHBoxLayout()
+        self.note_back = self.button(header, '←', lambda: self.step_history(-1))
+        self.note_back.setAccessibleName('Previous note (Alt+Left)')
+        self.note_back.setToolTip('Previous note (Alt+Left)')
+        self.note_forward = self.button(header, '→', lambda: self.step_history(1))
+        self.note_forward.setAccessibleName('Next note (Alt+Right)')
+        self.note_forward.setToolTip('Next note (Alt+Right)')
         self.title = QLineEdit()
         self.title.setObjectName('notebookTitle')
         self.title.setPlaceholderText('Note title')
         self.title.setAccessibleName('Note title')
         self.title.setMaxLength(120)
-        rr.addWidget(self.title)
+        header.addWidget(self.title, 1)
+        local_graph = self.button(header, 'Local graph', self.open_note_graph)
+        local_graph.setToolTip('Show the notes directly connected to this one')
+        rr.addLayout(header)
         metadata = QHBoxLayout()
         self.folder = QLineEdit()
         self.folder.setPlaceholderText('Folder path')
@@ -218,7 +239,7 @@ class NotesPane(QWidget):
         actions=QHBoxLayout()
         self.note_buttons=[
             self.button(actions,'Link note…',self.link_note),self.button(actions,'Ask tutor',self.ask),
-            self.button(actions,'Practice…',self.practice_note),
+            self.button(actions,'Practice…',self.practice_note), local_graph,
         ]
         self.note_menu=self.menu_button(actions,'Note actions',[
             ('Save now',self.save),('Capture selected text',self.capture_selection),
@@ -402,11 +423,6 @@ class NotesPane(QWidget):
         self.timer.stop()
         item=self.list.currentItem()
         previous=self.current
-        if previous:
-            self.open_epochs[self.body.epoch] = (previous, {
-                'title':self.title.text(), 'body':self.body.toPlainText(),
-                'tags':self.tags.text(), 'folder':self.folder.text()})
-            self.open_epochs = dict(list(self.open_epochs.items())[-12:])
         self.current=item.data(Qt.ItemDataRole.UserRole) if item else None
         note=self.active_note()
         self.loading=True
@@ -415,11 +431,21 @@ class NotesPane(QWidget):
         body=draft.get('body',note['body']) if note else ''
         tags=draft.get('tags',', '.join(note.get('tags',[]))) if note else ''
         folder = draft.get('folder',note.get('folder','')) if note else ''
+        assets = self.data.get('brain_assets', {})
+        old_body = self.body.toPlainText()
+        reload_editor = (previous != self.current or old_body != body
+                         or self.body.assets != assets or self.body.isEnabled() != bool(note))
+        if reload_editor and previous:
+            self.open_epochs[self.body.epoch] = (previous, {
+                'title':self.title.text(), 'body':old_body,
+                'tags':self.tags.text(), 'folder':self.folder.text()})
+            self.open_epochs = dict(list(self.open_epochs.items())[-12:])
         for field,value in ((self.title,title),(self.tags,tags),(self.folder,folder)):
             if field.text()!=value:
                 field.setText(value)
         self.body.update_catalog(self.data.get('brain_notes', []), note.get('subject') if note else None, self.current)
-        self.body.load_note(body, self.data.get('brain_assets', {}), bool(note))
+        if reload_editor:
+            self.body.load_note(body, assets, bool(note))
         from .capture_strip import decode_capture_image
         self.note_image = decode_capture_image(note['capture_image']) if note and note.get('capture_image') else None
         has_image = self.note_image is not None and not self.note_image.isNull()
@@ -447,6 +473,7 @@ class NotesPane(QWidget):
         if previous!=self.current:
             self.status.setText('Unfinished draft' if draft else 'Saved locally' if note else 'Create a note to start.')
         self.loading=False
+        self.record_note_visit()
 
     def view_image(self):
         dialog = QDialog(self)
@@ -514,6 +541,94 @@ class NotesPane(QWidget):
         self.folder_filter.blockSignals(False)
         self.refresh_list(select_id=identity,save_current=False)
         self.tabs.setCurrentIndex(0)
+
+    def quick_switch(self):
+        self.save()
+        notes = sorted(self.data.get('brain_notes', []), key=lambda note: note['title'].casefold())
+        courses = {course['id']: course['name'] for course in self.data['subjects']}
+        rows = []
+        for note in notes:
+            title = note['title']
+            folder = note.get('folder', '')
+            course = courses.get(note.get('subject'), 'Unfiled')
+            location = f'{folder} · {course}' if folder else course
+            rows.append((note['id'], title, location, f'{title} {location} {note_path(note)}'.casefold()))
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle('Open note')
+        dialog.resize(570, 360)
+        layout = QVBoxLayout(dialog)
+        query = QLineEdit(placeholderText='Find a note by title, folder or class')
+        query.setAccessibleName(query.placeholderText())
+        layout.addWidget(query)
+        results = QListWidget()
+        results.setAccessibleName('Matching notes')
+        results.setTextElideMode(Qt.TextElideMode.ElideRight)
+        layout.addWidget(results, 1)
+        empty = QLabel('No matching notes.')
+        layout.addWidget(empty)
+        open_button = self.button(layout, 'Open note', dialog.accept)
+
+        def search(text):
+            terms = text.casefold().split()
+            results.clear()
+            matches = (row for row in rows if all(term in row[3] for term in terms))
+            for identity, title, location, _ in matches:
+                item = QListWidgetItem(f'{title}  ·  {location}')
+                item.setData(Qt.ItemDataRole.UserRole, identity)
+                item.setToolTip(item.text())
+                results.addItem(item)
+                if results.count() == 100:
+                    break
+            results.setCurrentRow(0)
+            empty.setVisible(not results.count())
+            open_button.setEnabled(bool(results.count()))
+
+        query.textChanged.connect(search)
+        query.returnPressed.connect(open_button.click)
+        results.itemActivated.connect(dialog.accept)
+        QShortcut(QKeySequence('Down'), query, activated=results.setFocus, context=Qt.ShortcutContext.WidgetShortcut)
+        search('')
+        query.setFocus()
+        accepted = dialog.exec() == QDialog.DialogCode.Accepted
+        selected = results.currentItem()
+        identity = selected.data(Qt.ItemDataRole.UserRole) if accepted and selected else None
+        dialog.deleteLater()
+        if identity:
+            self.open_note(identity)
+
+    def record_note_visit(self):
+        if self.current and not self.replaying_history:
+            last = self.note_history[self.history_cursor] if self.note_history else None
+            if self.current != last:
+                self.note_history = (self.note_history[:self.history_cursor + 1] + [self.current])[-100:]
+                self.history_cursor = len(self.note_history) - 1
+        self.note_back.setEnabled(self.history_cursor > 0)
+        self.note_forward.setEnabled(self.history_cursor + 1 < len(self.note_history))
+
+    def step_history(self, direction):
+        available = {note['id'] for note in self.data.get('brain_notes', [])}
+        cursor = self.history_cursor + direction
+        while 0 <= cursor < len(self.note_history):
+            identity = self.note_history[cursor]
+            if identity in available:
+                self.history_cursor = cursor
+                self.replaying_history = True
+                try:
+                    self.open_note(identity)
+                finally:
+                    self.replaying_history = False
+                return
+            cursor += direction
+
+    def open_note_graph(self):
+        if not self.active_note():
+            return
+        self.tabs.setCurrentIndex(2)
+        self.map_depth.setCurrentIndex(1)
+        self.select_map_node(self.current)
+        self.map.fit_nodes()
+        self.map.setFocus()
 
     def follow_link(self,item):
         identity=item.data(Qt.ItemDataRole.UserRole)
@@ -749,6 +864,7 @@ class NotesPane(QWidget):
         self.map = Constellation()
         self.map.selected.connect(self.select_map_node)
         self.map.opened.connect(lambda identity: self.open_map_node(self.map_lookup[identity]))
+        self.map.layout_changed.connect(self.save_graph_positions)
         panes=QSplitter(Qt.Orientation.Horizontal)
         panes.addWidget(self.map)
         inspector=QWidget()
@@ -783,19 +899,28 @@ class NotesPane(QWidget):
         self.button(tools,'−',lambda:self.map.zoom(.83)).setAccessibleName('Zoom out')
         self.button(tools,'Fit map',self.map.fit_nodes)
         self.button(tools,'+',lambda:self.map.zoom(1.2)).setAccessibleName('Zoom in')
+        self.menu_button(tools, 'View', [
+            ('Center selected item', self.map.center_selection),
+            ('Restore star positions', self.map.restore_positions),
+        ])
         tools.addStretch(1)
         self.button(tools,'Add link',self.relationship)
         self.button(tools,'Across classes',lambda:self.owner.open_learning('connections'))
         layout.addLayout(tools)
+        help_text = role(QLabel('Drag a star to move it. Drag empty space to pan. Scroll to zoom.'), 'muted')
+        help_text.setWordWrap(True)
+        layout.addWidget(help_text)
         self.map_focus.currentIndexChanged.connect(self.render_map)
+        self.map_focus.activated.connect(lambda _: self.map.center_selection())
         self.map_depth.currentIndexChanged.connect(self.render_map)
 
     def open_link_in_map(self,item):
         self.select_map_node(item.data(Qt.ItemDataRole.UserRole+1))
+        self.map.center_selection()
 
     def select_map_node(self,identity):
         index=self.map_focus.findData(identity)
-        if identity is not None and index != self.map_focus.currentIndex():
+        if index >= 0 and index != self.map_focus.currentIndex():
             self.map_focus.setCurrentIndex(max(0, index))
 
     def open_map_selection(self):
@@ -878,10 +1003,27 @@ class NotesPane(QWidget):
             self.map_focus.addItem(node['label'] + ('  ·  ' + folder if folder else ''), node['id'])
         self.map_focus.setCurrentIndex(max(0, self.map_focus.findData(selected)))
         self.map_focus.blockSignals(False)
-        self.map_geometry = None
-        self.render_map()
+        self.render_map(rebuild=True)
 
-    def render_map(self, *_):
+    def graph_scope(self):
+        return self.scope.currentData() or 'all'
+
+    def save_graph_positions(self):
+        if self.map_geometry is None or self.map_geometry[1]:
+            return
+        profile = self.owner.profile
+        saved = profile.data.get('notebook_graph_positions', {}) if profile else self.graph_positions
+        saved = dict(saved) if isinstance(saved, dict) else {}
+        scope = self.graph_scope()
+        if self.map.manual_positions:
+            saved[scope] = self.map.manual_positions.copy()
+        else:
+            saved.pop(scope, None)
+        self.graph_positions = saved
+        if profile:
+            profile.put('notebook_graph_positions', saved)
+
+    def render_map(self, *_, rebuild=False):
         records = getattr(self, 'map_records', [])
         lookup = getattr(self, 'map_lookup', {})
         edges = getattr(self, 'map_edges', [])
@@ -895,10 +1037,16 @@ class NotesPane(QWidget):
             for _ in range(subset):
                 frontier = {other for node in frontier for other in self.map_neighbors[node]} - visible
                 visible.update(frontier)
-        layout = (subset, active if subset else None)
-        if layout != getattr(self, 'map_geometry', None):
+        layout = (self.graph_scope(), subset, active if subset else None)
+        same_layout = layout == getattr(self, 'map_geometry', None)
+        if rebuild or not same_layout:
             shown = [node for node in records if node['id'] in visible]
-            self.map.set_graph(shown, edges, active)
+            positions = self.map.manual_positions if same_layout else {}
+            if not subset:
+                profile = self.owner.profile
+                layouts = profile.data.get('notebook_graph_positions', {}) if profile else self.graph_positions
+                positions = layouts.get(layout[0], {}) if isinstance(layouts, dict) else {}
+            self.map.set_graph(shown, edges, active, refit=not same_layout, positions=positions)
             self.map_geometry = layout
         else:
             self.map.set_selection(active)

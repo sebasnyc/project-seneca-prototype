@@ -792,8 +792,8 @@
       "sha256": "5cdab9a99381df8420bfc8f19d13ccff09942a04872da3d81ec5e28297d59bcf"
     },
     "docs/guides/SECOND_BRAIN.md": {
-      "bytes": 4680,
-      "sha256": "0387981be6fb4b183cf593bfc27820a2ad62f3bd301691364457e718d1546c6b"
+      "bytes": 5412,
+      "sha256": "9b85eb9e9a538ad50592ab3de1a76f607429f77cb137856dda913ee7bd5e9582"
     },
     "docs/guides/TOOLS_GUIDE.md": {
       "bytes": 4832,
@@ -2888,8 +2888,8 @@
       "sha256": "8f7ce1aa9f8e525588a053b8c9fb08325915dc790b07c930543e08f4007c695c"
     },
     "seneca_desktop/constellation.py": {
-      "bytes": 12721,
-      "sha256": "ea399c1c9a438320df006c8b0057fb53676f242d927a87c2812bd6d3cbbd32a5"
+      "bytes": 20326,
+      "sha256": "5d77c0e1b9db1f690c04112479dd90315c795c165cede6c8ea3afcb0834a9d9c"
     },
     "seneca_desktop/controls.py": {
       "bytes": 17211,
@@ -3040,8 +3040,8 @@
       "sha256": "160d6d04ea5a3345c86d2807a8f3a2638ab9e1f8716ec20d7a681f8a50e94d7f"
     },
     "seneca_desktop/notes_page.py": {
-      "bytes": 52759,
-      "sha256": "a1da5b5425d127926d6da50f4d72b130e4cb43c7a9add1d2ecd3752ad04602cf"
+      "bytes": 60109,
+      "sha256": "777009a1f1d8170ed6f5dea55af60ae8c90d3f430350338f166ffc285363d7f0"
     },
     "seneca_desktop/nudge.py": {
       "bytes": 6313,
@@ -3132,8 +3132,8 @@
       "sha256": "8bc29cb1e262021735390377220f722145042ec752bac9809cf0c5276994d61d"
     },
     "seneca_desktop/school_smoke.py": {
-      "bytes": 32522,
-      "sha256": "b58ee1ee1b34eb802f494e6e4007ddeafd28b40d5f917efd67ff5f181c888aae"
+      "bytes": 35589,
+      "sha256": "6015569ea94e75c2f178c5f29bf23506e9e30c91e3d76de0bec137af93a57f61"
     },
     "seneca_desktop/scratch_canvas.py": {
       "bytes": 2722,

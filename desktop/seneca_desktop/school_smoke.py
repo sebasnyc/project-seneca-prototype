@@ -3,7 +3,7 @@ import json,sys,tempfile,time,traceback
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
 from unittest.mock import patch
-from PySide6.QtCore import QObject,QTimer,Qt
+from PySide6.QtCore import QObject,QPoint,QPointF,QTimer,Qt
 from PySide6.QtWidgets import QApplication,QDialog,QDialogButtonBox,QInputDialog,QLineEdit,QPlainTextEdit
 from . import __version__
 from .saved_state import SavedState
@@ -113,6 +113,61 @@ class SchoolSmoke(QObject):
                 assert brain.map_focus.currentData()==b['id']
                 brain.open_map_selection()
                 assert brain.current==b['id'] and brain.tabs.currentIndex()==0
+                brain.open_note(a['id'])
+                previous_epoch = brain.body.epoch
+                brain.open_note_graph()
+                assert brain.map_depth.currentData() == 1 and brain.map.chosen == a['id']
+                assert b['id'] in brain.map.position
+                brain.open_map_selection()
+                assert brain.body.epoch == previous_epoch
+
+                def choose_note():
+                    dialog = QApplication.activeModalWidget()
+                    query = dialog.findChild(QLineEdit)
+                    query.setText('cells biology')
+                    QTest.keyClick(query, Qt.Key.Key_Return)
+
+                QTimer.singleShot(45, choose_note)
+                brain.quick_switch()
+                assert brain.current == b['id']
+                brain.note_back.click()
+                assert brain.current == a['id']
+                brain.note_forward.click()
+                assert brain.current == b['id']
+                self.mark('local graph opens for the current note, and the title switcher and history navigate notes without resetting the current editor on a roundtrip')
+
+                brain.tabs.setCurrentIndex(2)
+                brain.map_depth.setCurrentIndex(0)
+                graph = brain.map
+                graph.fit_nodes()
+                star = graph.canvas_point(b['id']).toPoint()
+                target = star + QPoint(35, 32)
+                original_camera = graph.offset
+                QTest.mousePress(graph, Qt.MouseButton.LeftButton, pos=star)
+                QTest.mouseMove(graph, target, 20)
+                QTest.mouseRelease(graph, Qt.MouseButton.LeftButton, pos=target)
+                assert graph.offset == original_camera and graph.hit(target) == b['id']
+                assert w.profile.flush()
+                reloaded = SavedState(root=temp, protection=protection)
+                position = list(graph.manual_positions[b['id']])
+                assert reloaded.data['notebook_graph_positions'][s['id']][b['id']] == position
+                brain.tabs.setCurrentIndex(0)
+                brain.tabs.setCurrentIndex(2)
+                assert graph.manual_positions[b['id']] == position
+                QTest.qWait(60)
+                center = graph.rect().center()
+                delta = QPoint(30, 22)
+                pan_origin = graph.offset
+                QTest.mousePress(graph, Qt.MouseButton.MiddleButton, pos=center)
+                QTest.mouseMove(graph, center + delta, 30)
+                QTest.qWait(40)
+                QTest.mouseRelease(graph, Qt.MouseButton.MiddleButton, pos=center + delta)
+                assert graph.offset == pan_origin + QPointF(delta)
+                assert graph.manual_positions[b['id']] == position
+                graph.restore_positions(b['id'])
+                assert s['id'] not in w.profile.data['notebook_graph_positions']
+                self.mark('dragging individual stars updates their links and saved positions; panning and restoring positions do not edit notes')
+                brain.open_note(b['id'])
                 brain.title.setText('Cell Foundations')
                 assert brain.save()
                 brain.open_note(a['id'])
