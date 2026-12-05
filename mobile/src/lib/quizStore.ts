@@ -16,6 +16,35 @@ import {
 import { SUPABASE_ANON_KEY, SUPABASE_URL, configured } from './config';
 import { emitChange, onChange } from './db';
 import { accessToken } from './supabase';
+import { snapshot, type Snapshot } from './study';
+import { getStatus, watchStatus, type SyncStatus } from './sync';
+
+export function useSnapshot(): Snapshot | null {
+  const [snap, setSnap] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    let live = true;
+    const refresh = () => {
+      snapshot()
+        .then(next => {
+          if (live) setSnap(next);
+        })
+        .catch(() => {});
+    };
+    refresh();
+    const off = onChange(refresh);
+    return () => {
+      live = false;
+      off();
+    };
+  }, []);
+  return snap;
+}
+
+export function useSyncStatus(): SyncStatus {
+  const [status, setStatus] = useState<SyncStatus>(() => getStatus());
+  useEffect(() => watchStatus(setStatus), []);
+  return status;
+}
 
 let storePromise: Promise<OfflineQuizStore> | null = null;
 

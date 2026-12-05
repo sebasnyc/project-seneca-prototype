@@ -10,15 +10,16 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSnapshot } from '../../lib/study';
-import { generateServerQuiz } from '../../lib/quizStore';
+import { generateServerQuiz, useSnapshot } from '../../lib/quizStore';
 import { c, font, radius, space } from '../../lib/theme';
+
+const S = { sm: space, md: space * 1.5, lg: space * 2, xl: space * 3 };
 
 export default function GenerateQuizScreen() {
   const router = useRouter();
   const snap = useSnapshot();
   const notes = useMemo(
-    () => (snap ? [...snap.notes].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)) : []),
+    () => (snap ? [...snap.notes].sort((a, b) => b.updated_at.localeCompare(a.updated_at)) : []),
     [snap],
   );
 
@@ -150,7 +151,7 @@ export default function GenerateQuizScreen() {
 }
 
 const s = StyleSheet.create({
-  container: { padding: space.lg, gap: space.md, paddingBottom: 48 },
+  container: { padding: S.lg, gap: S.md, paddingBottom: 48 },
   heading: { fontSize: font.page, fontWeight: '700', color: c.ink },
   sub: { fontSize: font.label + 1, color: c.muted, lineHeight: 19 },
   label: { fontSize: font.label, fontWeight: '700', color: c.ink, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
@@ -159,16 +160,16 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm + 2,
+    paddingHorizontal: S.md,
+    paddingVertical: S.sm + 2,
     fontSize: font.body - 1,
     color: c.ink,
   },
   multiline: { minHeight: 110 },
-  chipsRow: { flexDirection: 'row', gap: space.sm },
+  chipsRow: { flexDirection: 'row', gap: S.sm },
   chip: {
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
+    paddingHorizontal: S.md,
+    paddingVertical: S.sm,
     borderRadius: radius,
     borderWidth: 1,
     borderColor: c.border,
@@ -177,14 +178,14 @@ const s = StyleSheet.create({
   chipActive: { backgroundColor: c.goldWash, borderColor: c.goldDeep },
   chipText: { color: c.muted, fontWeight: '600' },
   chipTextActive: { color: c.ink },
-  list: { gap: space.sm },
+  list: { gap: S.sm },
   empty: { color: c.muted, fontStyle: 'italic' },
   noteCard: {
     backgroundColor: c.paper,
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    padding: space.md,
+    padding: S.md,
     gap: 4,
   },
   noteCardChecked: { borderColor: c.teal, backgroundColor: c.tealWash },
@@ -194,9 +195,9 @@ const s = StyleSheet.create({
   button: {
     backgroundColor: c.night,
     borderRadius: radius,
-    paddingVertical: space.md + 2,
+    paddingVertical: S.md + 2,
     alignItems: 'center',
-    marginTop: space.sm,
+    marginTop: S.sm,
   },
   buttonDisabled: { opacity: 0.6 },
   buttonText: { color: c.nightInk, fontWeight: '700', fontSize: font.body },

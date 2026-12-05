@@ -10,12 +10,13 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MathText } from '../../components/MathView';
-import { queue, useSnapshot } from '../../lib/study';
-import { syncNow, useSyncStatus } from '../../lib/sync';
-import { syncQuizzesNow, useQuizDashboard } from '../../lib/quizStore';
+import { queue } from '../../lib/study';
+import { syncNow } from '../../lib/sync';
+import { syncQuizzesNow, useQuizDashboard, useSnapshot, useSyncStatus } from '../../lib/quizStore';
 import { c, font, radius, space } from '../../lib/theme';
 
 const MICRO_SIZES = [5, 10, 20] as const;
+const S = { sm: space, md: space * 1.5, lg: space * 2, xl: space * 3 };
 
 export default function Today() {
   const router = useRouter();
@@ -121,11 +122,12 @@ export default function Today() {
         ) : (
           rows.slice(0, 6).map(r => (
             <Pressable
-              key={r.card.id}
+              key={`${r.deck}:${r.index}`}
               style={s.rowCard}
-              onPress={() => router.push(`/quiz/${encodeURIComponent(r.card.deckId)}`)}
+              onPress={() => router.push(`/quiz/${encodeURIComponent(r.deck)}`)}
             >
-              <MathText text={r.card.front} size={15} bold />
+              <Text style={s.topicBadge}>{r.name}</Text>
+              <MathText text={r.prompt} size={15} bold />
             </Pressable>
           ))
         )}
@@ -135,8 +137,8 @@ export default function Today() {
 }
 
 const s = StyleSheet.create({
-  container: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  container: { padding: S.lg, gap: S.lg, paddingBottom: 40 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: S.md },
   title: { fontSize: font.hero, fontWeight: '700', color: c.ink },
   sub: { fontSize: font.label + 1, color: c.muted, marginTop: 2 },
   syncPill: {
@@ -144,8 +146,8 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.strong,
     borderRadius: 999,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
+    paddingHorizontal: S.md,
+    paddingVertical: S.sm,
   },
   syncText: { fontSize: font.label, fontWeight: '700', color: c.ink },
   card: {
@@ -153,14 +155,14 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    padding: space.lg,
-    gap: space.md,
+    padding: S.lg,
+    gap: S.md,
   },
   kicker: { fontSize: font.label, fontWeight: '700', color: c.goldDeep, letterSpacing: 0.7 },
   cardTitle: { fontSize: font.section, fontWeight: '700', color: c.ink },
-  chipsRow: { flexDirection: 'row', gap: space.sm },
+  chipsRow: { flexDirection: 'row', gap: S.sm },
   chip: {
-    paddingHorizontal: space.md,
+    paddingHorizontal: S.md,
     paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
@@ -170,12 +172,12 @@ const s = StyleSheet.create({
   chipActive: { backgroundColor: c.goldWash, borderColor: c.goldDeep },
   chipText: { fontSize: font.label, fontWeight: '600', color: c.muted },
   chipTextActive: { color: c.ink },
-  actionsRow: { flexDirection: 'row', gap: space.sm },
+  actionsRow: { flexDirection: 'row', gap: S.sm },
   primaryBtn: {
     flex: 1,
     backgroundColor: c.night,
     borderRadius: radius,
-    paddingVertical: space.md,
+    paddingVertical: S.md,
     alignItems: 'center',
   },
   btnDisabled: { opacity: 0.45 },
@@ -183,19 +185,19 @@ const s = StyleSheet.create({
   secondaryBtn: {
     backgroundColor: c.tealWash,
     borderRadius: radius,
-    paddingHorizontal: space.md,
-    paddingVertical: space.md,
+    paddingHorizontal: S.md,
+    paddingVertical: S.md,
     alignItems: 'center',
   },
   secondaryText: { color: c.teal, fontWeight: '700', fontSize: font.body - 1 },
-  section: { gap: space.sm },
+  section: { gap: S.sm },
   sectionTitle: { fontSize: font.section, fontWeight: '700', color: c.ink },
   rowCard: {
     backgroundColor: c.paper,
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    padding: space.md,
+    padding: S.md,
     gap: 6,
   },
   rowMeta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

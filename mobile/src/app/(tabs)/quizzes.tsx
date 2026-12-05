@@ -9,9 +9,10 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSnapshot } from '../../lib/study';
-import { syncQuizzesNow, useQuizDashboard } from '../../lib/quizStore';
+import { syncQuizzesNow, useQuizDashboard, useSnapshot } from '../../lib/quizStore';
 import { c, font, radius, space } from '../../lib/theme';
+
+const S = { sm: space, md: space * 1.5, lg: space * 2, xl: space * 3 };
 
 export default function Quizzes() {
   const router = useRouter();
@@ -125,7 +126,7 @@ export default function Quizzes() {
             >
               <Text style={s.itemTitle}>{d.name}</Text>
               <Text style={s.meta}>
-                {snap?.cards.filter(card => card.deckId === d.id).length ?? 0} flashcards
+                {d.items.length} {d.kind === 'quiz' ? 'questions' : 'flashcards'}
               </Text>
             </Pressable>
           ))
@@ -136,13 +137,13 @@ export default function Quizzes() {
 }
 
 const s = StyleSheet.create({
-  container: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
-  topRow: { flexDirection: 'row', gap: space.sm },
+  container: { padding: S.lg, gap: S.lg, paddingBottom: 40 },
+  topRow: { flexDirection: 'row', gap: S.sm },
   genBtn: {
     flex: 1,
     backgroundColor: c.night,
     borderRadius: radius,
-    paddingVertical: space.md,
+    paddingVertical: S.md,
     alignItems: 'center',
   },
   genBtnText: { color: c.nightInk, fontWeight: '700', fontSize: font.body - 1 },
@@ -151,26 +152,26 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.strong,
     borderRadius: radius,
-    paddingHorizontal: space.md,
+    paddingHorizontal: S.md,
     justifyContent: 'center',
     alignItems: 'center',
   },
   syncBtnText: { color: c.ink, fontWeight: '700', fontSize: font.label + 1 },
-  section: { gap: space.sm },
+  section: { gap: S.sm },
   sectionTitle: { fontSize: font.section, fontWeight: '700', color: c.ink },
   weakCard: {
     backgroundColor: c.paper,
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    padding: space.md,
-    gap: space.sm,
+    padding: S.md,
+    gap: S.sm,
   },
-  weakRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  weakRow: { flexDirection: 'row', alignItems: 'center', gap: S.sm },
   drillBtn: {
     backgroundColor: c.tealWash,
     borderRadius: 8,
-    paddingHorizontal: space.md,
+    paddingHorizontal: S.md,
     paddingVertical: 6,
   },
   drillText: { color: c.teal, fontWeight: '700', fontSize: font.label + 1 },
@@ -181,7 +182,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.border,
     borderRadius: radius,
-    padding: space.md,
+    padding: S.md,
     gap: 4,
   },
   itemTitle: { fontSize: font.body, fontWeight: '700', color: c.ink },
