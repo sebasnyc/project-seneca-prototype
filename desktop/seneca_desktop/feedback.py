@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QFileDialog, QLabel, QPlainTextEdit, QPushButton
 from . import __version__
 from .ui.components import Toast
 
-ISSUE = 'https://github.com/sebasnyc/project-seneca-downloads/issues/new'
+ISSUE = 'https://github.com/sebasnyc/project-seneca-prototype/issues/new'
 
 
 def draft_text(message, screenshot=False):

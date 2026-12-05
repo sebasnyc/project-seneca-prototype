@@ -10,7 +10,7 @@ import urllib.request
 from urllib.parse import urlsplit
 import zipfile
 
-REPO = 'sebasnyc/project-seneca-downloads'
+REPO = 'sebasnyc/project-seneca-prototype'
 MAX_BYTES = 512*1024*1024
 
 

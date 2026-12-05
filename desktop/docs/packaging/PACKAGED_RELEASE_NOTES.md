@@ -1,3 +1,9 @@
+# Seneca 0.16.7-beta.1
+
+- Added **Engineering Assistant** mode (**Projects** in Home, **Engineering** in Chat, and **Engineering assistant** in the companion menu & `Ctrl+K` palette) with 13 curated offline starter blueprints covering software, websites, APIs, embedded/IoT, PCB/hardware, robotics/mechatronics, CAD/mechanical, and civil/environmental projects.
+- Added the **AI Project Builder** tab connected directly to Seneca's active LLM connection (local or cloud with privacy redaction and send preview), allowing users to describe any project across engineering disciplines, generate a tailored Markdown guide, extract a build checklist, save it locally, or hand off to Chat.
+- Includes prerequisites, starter stacks, folder/system layouts, step-by-step build guides, pitfalls, curated official docs links, theme-aware guide rendering across all Appearance themes, and Markdown export.
+
 # Seneca 0.16.6
 
 - Desktop update checks and installer downloads now use the prototype repository. Install this version once to move an older copy to the new feed.

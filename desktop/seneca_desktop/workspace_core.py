@@ -20,7 +20,7 @@ def text(value,limit=160):
 class Workspace:
     def __init__(self,data=None):
         self.data=deepcopy(data) if isinstance(data,dict) else {}
-        for field in ('subjects','tasks','documents','decks'):
+        for field in ('subjects','tasks','documents','decks','engineering_projects'):
             if not isinstance(self.data.get(field),list):self.data[field]=[]
         if not isinstance(self.data.get('attempts'),list):self.data['attempts']=[]
         if not isinstance(self.data.get('earned'),list):self.data['earned']=[]

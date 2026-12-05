@@ -187,6 +187,7 @@ class StudyWindow(QDialog):
             actions.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
             menu = QMenu(actions)
             for name, action in [('AI connection', self.open_connections), ('Voice and speakers', self.open_voice),
+                                 ('Project guides & resources', parent.open_engineering if hasattr(parent, 'open_engineering') else self.new_chat),
                                  ('New chat', self.new_chat), ('Rename chat', self.rename_chat),
                                  ('Delete chat', self.delete_chat), ('Didn’t get it · Add to review', self.choose_reply_for_review),
                                  ('Sources from replies', self.show_sources)]:
@@ -313,6 +314,7 @@ class StudyWindow(QDialog):
             for label, mode, stem in [
                 ('Explain', 'Explain', ''), ('Quiz me', 'Guide me', 'Quiz me about '),
                 ('Check my work', 'Check my work', ''), ('I’ll explain it', 'Check my work', 'Here’s how I understand it: '),
+                ('Engineering', 'Engineering assistant', 'Help me plan and build '),
             ]:
                 chip = QPushButton(label)
                 chip.setAccessibleName(label)

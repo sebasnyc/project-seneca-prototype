@@ -225,6 +225,9 @@ def clean_workspace(raw):
             exam_records.append({'id':unique(record.get('id')),'subject':course,'started':started,'expires':expires,
                                  'questions':questions,'finished':finished})
         w.data['mock_exams']=exam_records
+    if 'engineering_projects' in raw:
+        from .engineering_core import clean_projects
+        w.data['engineering_projects']=clean_projects(raw['engineering_projects'],unique,refs,string,name,boolean,date)
     return w.data
 
 
@@ -250,8 +253,9 @@ def clean_chats(raw):
         state={'messages':messages,'entries':entries,'draft':string(s.get('draft','')),'mode':s.get('mode','Explain'),'minutes':number(s.get('minutes',25),1,120),'focus_left':left,
                'brain_note_id':s.get('brain_note_id'),'source_ids':[ident(v) for v in items(s.get('source_ids',[]),100)],'subject_id':s.get('subject_id'),'topic_id':s.get('topic_id'),
                'last_sources':[excerpt(e) for e in items(s.get('last_sources',[]),6)],'source_history':{}}
+        from .tutor_core import MODES
         if left>state['minutes']*60:raise ValueError('Paused focus time exceeds the saved session.')
-        if state['mode'] not in ('Explain','Guide me','Check my work'):raise ValueError('Invalid study mode.')
+        if state['mode'] not in MODES:raise ValueError('Invalid study mode.')
         for field in ('subject_id','topic_id','brain_note_id'):
             if state[field] is not None:ident(state[field])
         history=s.get('source_history',{})
@@ -377,7 +381,7 @@ def merge(existing,imported,*,sync=False):
         saved['solution_reveals'] = max(saved['solution_reveals'], imported['solution_reveals'])
         target.data['tutor_preferences'] = saved
     if 'school_preferences' not in target.data:target.data['school_preferences']=source.get('school_preferences',{})
-    for field in ('subjects','tasks','documents','decks','attempts','earned','sessions','resources','brain_notes','brain_boards','knowledge_links','school_classes','school_blocks','school_captures','student_memory','connection_dismissals','research_references','chat_reviews','topic_reviews','opportunities'):
+    for field in ('subjects','tasks','documents','decks','attempts','earned','sessions','resources','brain_notes','brain_boards','knowledge_links','school_classes','school_blocks','school_captures','student_memory','connection_dismissals','research_references','chat_reviews','topic_reviews','opportunities','engineering_projects'):
         target.data.setdefault(field,[]);target.data[field].extend(source.get(field,[]))
     if source.get('review_days'):
         target.data['review_days'] = sorted(set(target.data.get('review_days', [])+source['review_days']))

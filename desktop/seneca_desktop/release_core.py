@@ -11,7 +11,7 @@ REQUIRED.update({'THIRD_PARTY_LICENSES/cryptography-LICENSE','THIRD_PARTY_LICENS
 REQUIRED.update({'seneca_desktop/'+n+'.py' for n in ['brain_core','notes_page','board_window','school_core','calendar_page','personal_window','exchange_files','school_smoke']})
 REQUIRED.update({'THIRD_PARTY_LICENSES/JSON-Canvas-FORMAT-NOTICE.txt','THIRD_PARTY_LICENSES/tzdata-LICENSE','THIRD_PARTY_LICENSES/tzdata-LICENSE_APACHE'})
 REQUIRED.update({'seneca_desktop/'+name+'.py' for name in (
-    'app_commands','graph_layout','group_core','group_window','learning_core','learning_window',
+    'app_commands','engineering_core','engineering_window','graph_layout','group_core','group_window','learning_core','learning_window',
     'open_practice','practice_review','screen_context','teach_window','document_ocr','pilot_core','pilot_window','map_view')})
 REQUIRED.update({'docs/planning/RESEARCH_BASIS.md', 'seneca_desktop/tutor_guidance.py',
                  'seneca_desktop/tutor_cards.py', 'seneca_desktop/practice_learning.py',

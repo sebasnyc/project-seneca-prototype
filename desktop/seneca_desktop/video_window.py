@@ -37,7 +37,7 @@ class VideoWindow(QDialog):
         for attribute,value in [(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls,False),(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls,False),(QWebEngineSettings.WebAttribute.PlaybackRequiresUserGesture,True),(QWebEngineSettings.WebAttribute.FullScreenSupportEnabled,False)]:settings.setAttribute(attribute,value)
         self.page.featurePermissionRequested.connect(lambda origin,feature:self.page.setFeaturePermission(origin,feature,QWebEnginePage.PermissionPolicy.PermissionDeniedByUser))
         self.area.addWidget(self.web)
-        request=QWebEngineHttpRequest(QUrl(embed_url(self.identity)));request.setHeader(QByteArray(b'Referer'),QByteArray(b'https://github.com/sebasnyc/project-seneca-downloads'))
+        request=QWebEngineHttpRequest(QUrl(embed_url(self.identity)));request.setHeader(QByteArray(b'Referer'),QByteArray(b'https://github.com/sebasnyc/project-seneca-prototype'))
         self.web.load(request);self.play.setEnabled(False)
     def closeEvent(self,event):
         if self.web:self.web.setUrl(QUrl('about:blank'));self.web.stop();self.web.deleteLater();self.web=None
@@ -83,7 +83,7 @@ class VideoSearch(QDialog):
     def request(self,url,mode):
         if self.reply:self.status.setText('Wait for the current lookup.');return
         request=QNetworkRequest(QUrl(url));request.setTransferTimeout(20000);request.setAttribute(QNetworkRequest.Attribute.RedirectPolicyAttribute,QNetworkRequest.RedirectPolicy.ManualRedirectPolicy)
-        request.setRawHeader(QByteArray(b'User-Agent'),QByteArray(b'Seneca/0.10 (+https://github.com/sebasnyc/project-seneca-downloads)'))
+        request.setRawHeader(QByteArray(b'User-Agent'),QByteArray(b'Seneca/0.16 (+https://github.com/sebasnyc/project-seneca-prototype)'))
         request.setRawHeader(QByteArray(b'Accept-Language'),QByteArray(b'en-US,en;q=0.8'))
         self.mode=mode;self.body=bytearray();self.reply=self.manager.get(request);self.reply.readyRead.connect(self.read);self.reply.finished.connect(self.finish);self.timer.start(25000)
         self.status.setText('Searching YouTube’s public page…' if mode=='public' else 'Checking real video metadata…')

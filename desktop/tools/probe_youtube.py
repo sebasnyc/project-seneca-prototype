@@ -12,7 +12,7 @@ def probe(output):
             # Refuse redirects exactly as the app does.
             class NoRedirect(urllib.request.HTTPRedirectHandler):
                 def redirect_request(self,*args):return None
-            request=urllib.request.Request(url,headers={'User-Agent':'Seneca/0.10 (+https://github.com/sebasnyc/project-seneca-downloads)','Accept-Language':'en-US,en;q=0.8'})
+            request=urllib.request.Request(url,headers={'User-Agent':'Seneca/0.16 (+https://github.com/sebasnyc/project-seneca-prototype)','Accept-Language':'en-US,en;q=0.8'})
             with urllib.request.build_opener(NoRedirect).open(request,timeout=25) as response:
                 raw=response.read(limit+1)
                 if len(raw)>limit:raise ValueError('oversized')

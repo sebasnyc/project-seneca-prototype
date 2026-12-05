@@ -12,7 +12,7 @@ from .ui.tokens import SPACE
 
 
 class HomeWindow(QDialog):
-    destinations = ('Today', 'Classes', 'Chat', 'Calendar', 'Opportunities')
+    destinations = ('Today', 'Classes', 'Chat', 'Calendar', 'Projects', 'Opportunities')
 
     def __init__(self, owner):
         super().__init__(owner, WORK_WINDOW)

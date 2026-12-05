@@ -52,7 +52,7 @@ class CompanionWindow(QWidget):
         self.local_search=None;self.weekly=None;self.comfort=None;self.preferences=None;self.about=None;self.brain=None;self.school=None;self.personal=None;self.class_quiet=False
         from .perching import TaskbarReader
         self.taskbar_reader=TaskbarReader()
-        self.today=None;self.opportunities=None;self.syllabus=None;self.backups=None;self.global_help=None;self.teach=None;self.learning=None;self.group=None;self.pilot=None
+        self.today=None;self.opportunities=None;self.engineering=None;self.syllabus=None;self.backups=None;self.global_help=None;self.teach=None;self.learning=None;self.group=None;self.pilot=None
         self.home=None;self.quick=None;self.capture_strip=None;self.workspace_view=None;self.workspace_model=None;self.security=None;self.setup=None;self.focus_task=None;self.focus_context=None;self.setup_prompted=False
         self._restoring_profile=True
         self.ready = False
@@ -123,6 +123,7 @@ class CompanionWindow(QWidget):
         self.controls = QMenu(self)
         for title, action in [
             ('Open Seneca', self.open_home), ('Capture', self.open_capture),
+            ('Engineering assistant', self.open_engineering),
             ('Start study block', self.start_study_block), ('Quiet for 1 hour', self.quiet_for_hour),
             ('Send feedback', self.open_feedback), ('Quit', self.request_quit),
         ]:
@@ -293,6 +294,8 @@ class CompanionWindow(QWidget):
             self.open_school()
         elif section == 'Opportunities':
             self.open_opportunities()
+        elif section == 'Projects':
+            self.open_engineering()
         else:
             self.open_today()
 
@@ -306,6 +309,24 @@ class CompanionWindow(QWidget):
         if self.opportunities is None:self.opportunities=OpportunitiesPage(self)
         self.opportunities.refresh()
         self.home_window().show_page('Opportunities', self.opportunities)
+
+    def open_engineering(self, blueprint_id=None):
+        from .engineering_window import EngineeringPage
+        if self.engineering is None:
+            self.engineering = EngineeringPage(self)
+        self.engineering.refresh_connection()
+        self.engineering.refresh_projects()
+        if blueprint_id:
+            self.engineering.select_blueprint(blueprint_id)
+        self.home_window().show_page('Projects', self.engineering)
+
+    def open_engineering_chat(self, prompt_text=''):
+        study = self.ensure_study()
+        study.mode.setCurrentText('Engineering assistant')
+        if prompt_text:
+            study.input.setPlainText(prompt_text)
+        self.open_study()
+        study.input.setFocus()
 
     def open_teach(self):
         from .teach_window import TeachWindow
@@ -395,6 +416,7 @@ class CompanionWindow(QWidget):
         from .ui.typography import apply_theme
         name=apply_theme(QApplication.instance(),name)
         if self.brain:self.brain.apply_theme(name)
+        if self.engineering:self.engineering.apply_theme(name)
         if self.profile:self.profile.put('theme',name)
         self.apply_avatar_palette()
         return name
@@ -774,6 +796,8 @@ class CompanionWindow(QWidget):
         if self.study:
             self.study.stop_all()
             if self.study.voice:self.study.voice.disable()
+        if self.engineering:
+            self.engineering.cancel_work()
         self.reset_position()
         self.roam_action.setChecked(False);self.set_roaming(False)
         self.auto_action.setChecked(False);self.set_automatic(False)
@@ -1066,7 +1090,7 @@ class CompanionWindow(QWidget):
         self.next_teleport=time.monotonic()+random.uniform(25,50)
         if (self.quiet or getattr(self,'class_quiet',False) or not self.roaming or not self.ready or self.user_paused or self.focused
                 or self.student_activity in {'thinking','listening','speaking'} or self.perch or self.perch_pending
-                or any(panel and panel.isVisible() and not panel.isMinimized() for panel in (getattr(self,'home',None),getattr(self,'teach',None),getattr(self,'today',None),getattr(self,'syllabus',None),getattr(self,'backups',None),getattr(self,'course_view',None),getattr(self,'palette',None),getattr(self,'local_search',None),getattr(self,'preferences',None),getattr(self,'about',None),getattr(self,'brain',None),getattr(self,'school',None),getattr(self,'personal',None)))
+                or any(panel and panel.isVisible() and not panel.isMinimized() for panel in (getattr(self,'home',None),getattr(self,'teach',None),getattr(self,'today',None),getattr(self,'syllabus',None),getattr(self,'backups',None),getattr(self,'course_view',None),getattr(self,'palette',None),getattr(self,'local_search',None),getattr(self,'preferences',None),getattr(self,'about',None),getattr(self,'brain',None),getattr(self,'school',None),getattr(self,'personal',None),getattr(self,'engineering',None)))
                 or (self.controls.isVisible()) or (self.study and self.study.isVisible() and not self.study.isMinimized()) or (self.quick and self.quick.isVisible()) or (self.workspace_view and self.workspace_view.isVisible() and not self.workspace_view.isMinimized()) or (self.security and self.security.isVisible() and not self.security.isMinimized())
                 or self.menu.isVisible() or not self.isVisible()):return
         self.teleport_random()
@@ -1148,7 +1172,7 @@ class CompanionWindow(QWidget):
             if self.capture_strip.ocr_job:
                 self.capture_strip.ocr_job.kill()
             self.capture_strip.close()
-        for panel in (self.today,self.syllabus,self.backups,self.reports,self.privacy_panel,self.course_view,self.palette,self.local_search,self.weekly,self.comfort,self.preferences,self.about,self.brain,self.school,self.personal,self.teach,self.learning,self.group,self.pilot):
+        for panel in (self.today,self.syllabus,self.backups,self.reports,self.privacy_panel,self.course_view,self.palette,self.local_search,self.weekly,self.comfort,self.preferences,self.about,self.brain,self.school,self.personal,self.teach,self.learning,self.group,self.pilot,self.engineering):
             if panel:panel.close()
         self._quitting = True
         self.save_timer.stop();self.reminder_timer.stop();self.school_timer.stop()

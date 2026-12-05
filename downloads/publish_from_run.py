@@ -17,8 +17,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-REPO = 'sebasnyc/project-seneca-downloads'
-SOURCE = 'sebasnyc/project-seneca'
+REPO = 'sebasnyc/project-seneca-prototype'
+SOURCE = 'sebasnyc/project-seneca-prototype'
 WORKFLOW = 'Seneca desktop packages'
 MAX_BYTES = 512 * 1024 * 1024
 

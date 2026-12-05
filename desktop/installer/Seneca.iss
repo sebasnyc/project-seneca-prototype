@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.16.6"
+  #define AppVersion "0.16.7-beta.1"
 #endif
 
 [Setup]
@@ -7,7 +7,7 @@ AppId={{89A3D183-F635-46AE-9B56-7C997DC53CB0}
 AppName=Seneca
 AppVersion={#AppVersion}
 AppPublisher=Sebastian Canales
-AppPublisherURL=https://github.com/sebasnyc/project-seneca
+AppPublisherURL=https://github.com/sebasnyc/project-seneca-prototype
 DefaultDirName={localappdata}\Programs\Seneca
 DefaultGroupName=Seneca
 DisableProgramGroupPage=yes
