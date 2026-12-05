@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.7-beta.1",
+  "version": "0.16.7",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -716,8 +716,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 4908,
-      "sha256": "6a3459bacbe370adea16ed6aade87a428cab57c0a1bffad024ac4d7d5c8d6230"
+      "bytes": 4901,
+      "sha256": "efe535f8a4bd7924c7cbeefcf177086359861661fcb51538697a64e1956c27fe"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 6996,
@@ -764,12 +764,12 @@
       "sha256": "6d028b3a6f483c15aae722c81168ff938941a3e0a85a63547878243b5ed075ec"
     },
     "installer/Seneca.iss": {
-      "bytes": 2377,
-      "sha256": "6410aaef7f7cdc7f1e1f1bb4f8ee5027e0f849cedc4fec8b4688405f5fed9434"
+      "bytes": 2370,
+      "sha256": "11f80d59db7127a84d6d6e3c8755a5b0cb500993979314c7761d90c20e145de1"
     },
     "installer/version_info.txt": {
-      "bytes": 753,
-      "sha256": "51cedd7dd37fb8a76aca64614b63ac85b7b7b33ad32fc886654ec330926d6fdb"
+      "bytes": 739,
+      "sha256": "2d14f53b2fb257e49517520e671b8908192e1019ba6cc94f7bd96a0b72379576"
     },
     "LICENSE.md": {
       "bytes": 4975,
@@ -784,12 +784,12 @@
       "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
     },
     "package-lock.json": {
-      "bytes": 26813,
-      "sha256": "b2ea02482297ead341d09451328d60ed696135727586a72465fa6e73b1514917"
+      "bytes": 26799,
+      "sha256": "6039a326340624a1ab6c2a50d1ddb0bf49771ef4d6889b7fc083da6b69ba299d"
     },
     "package.json": {
-      "bytes": 1267,
-      "sha256": "9a1fe31ab67902504b740ec607e90f3700660e170cca3b006997f33f5597a129"
+      "bytes": 1260,
+      "sha256": "64117707ba33ec4617d632f92a4ce291b0a79e9e0cd72fddb7f4fb8d84b708f9"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2688,8 +2688,8 @@
       "sha256": "597325e54d368d8eba42bef12547aff6a30901d3a9025d7f2c0e432b743af0ad"
     },
     "seneca_desktop/__init__.py": {
-      "bytes": 96,
-      "sha256": "95719a93e3014112429cc1c397608546fee166b17590784fe9528ba8a09dd2b3"
+      "bytes": 89,
+      "sha256": "6d31b7d676bc19241f8515cd339042b4618722c8191efbc4e687e69c26f24e1a"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,

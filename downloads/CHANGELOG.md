@@ -4,7 +4,7 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-prototype/releases)**
 
-Seneca 0.16.7-beta.1 (built on 0.16.6) adds **Engineering Assistant** mode (`Projects` in Home, `Engineering` in Chat, and `Engineering assistant` in the companion menu & `Ctrl+K` palette) with 13 offline starter blueprints across software, web, hardware/PCB, robotics, CAD/mechanical, and civil/environmental engineering, plus an **AI Project Builder** tab connected to Seneca's LLM connection (with privacy redaction and cloud send preview), local project checklists/notes, theme-aware rendering, and Markdown export. [0.16.7-beta.1 release notes](release-notes/0.16.7-beta.1.md)
+Seneca 0.16.7 (built on 0.16.6) adds **Engineering Assistant** mode (`Projects` in Home, `Engineering` in Chat, and `Engineering assistant` in the companion menu & `Ctrl+K` palette) with 13 offline starter blueprints across software, web, hardware/PCB, robotics, CAD/mechanical, and civil/environmental engineering, plus an **AI Project Builder** tab connected to Seneca's LLM connection (with privacy redaction and cloud send preview), local project checklists/notes, theme-aware rendering, and Markdown export. [0.16.7 release notes](release-notes/0.16.7.md)
 
 Seneca 0.16.4 adds reviewed local tutor training and password-protected training exports. The optional trainer can use the approved examples to fine-tune a model on your device. [Stable 0.16.4 release notes](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.16.4)
 

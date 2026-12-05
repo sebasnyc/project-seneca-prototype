@@ -20,7 +20,7 @@ Choose the file for your device under **Assets**.
 
 Install 0.16.6 or newer once from the prototype repository to switch an older installation to the new release feed. After that, installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
-**Desktop preview:** [Seneca 0.16.5](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.5) includes Opportunities, Cloud Study and local tutor training in one app. [Release notes](release-notes/0.16.5.md) · [0.16.7-beta.1 Engineering Assistant notes](release-notes/0.16.7-beta.1.md). Starting with 0.16.6, the in-app updater checks the prototype repository for stable releases. [Desktop previews](https://github.com/sebasnyc/project-seneca-prototype/releases)
+**Desktop preview & releases:** [Seneca 0.16.5](https://github.com/sebasnyc/project-seneca-prototype/releases/tag/desktop-preview-0.16.5) includes Opportunities, Cloud Study and local tutor training in one app ([Release notes](release-notes/0.16.5.md)). [Seneca 0.16.7](release-notes/0.16.7.md) adds **Engineering Assistant** (`Projects` in Home, 13 starter guides, and the connected LLM **AI Project Builder**). Starting with 0.16.6, the in-app updater checks the prototype repository for stable releases. [Desktop releases](https://github.com/sebasnyc/project-seneca-prototype/releases)
 
 [Legacy releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
 
