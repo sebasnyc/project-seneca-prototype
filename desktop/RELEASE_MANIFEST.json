@@ -3444,8 +3444,8 @@
       "sha256": "95e0481088c296b099a5c0450e13bfd9df8d7c1b9319a01356319ed49d2f4f72"
     },
     "seneca_desktop/workspace_smoke.py": {
-      "bytes": 26954,
-      "sha256": "5bc6e7c2ac41cb7c5a2f4cf8250c5fdc7a6c7866223e4307c61e34ef86843deb"
+      "bytes": 27320,
+      "sha256": "97e120783789cadcdad00e6f45a73ced9277a7f9e3d159b780eafe5ca3e425f5"
     },
     "seneca_desktop/workspace_window.py": {
       "bytes": 40452,
