@@ -1,3 +1,8 @@
+# Seneca 0.16.9
+
+- Added the **Quiz Engine & FSRS** workflow across web and mobile (Supabase Edge Function generation, chunk-cited questions in `mcq`, `short`, `cloze`, and `true_false` formats, Weak Topics view, and full offline review sync).
+- Added the desktop **E2EE `phone_sync` client**, **Python FSRS scheduler**, and **BibTeX/RIS citation importer**.
+
 # Seneca 0.16.8
 
 - Use **Type** and **Hold mic** below the avatar to open quick chat or start push-to-talk. Click Seneca to see his dance.
