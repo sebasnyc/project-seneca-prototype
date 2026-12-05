@@ -2,7 +2,9 @@
 import time
 import random
 from datetime import datetime, timedelta
-from .nudge import NudgeEngine
+from .nudge import NudgeEngine, in_quiet_hours
+from .companion_hud import CompanionHud, CompanionMessage
+from PySide6.QtNetwork import QNetworkInformation
 from pathlib import Path
 from .ui.components import role
 from .perching import WindowsSurfaceReader, logical_bounds, perch_position, screen_index
@@ -42,7 +44,7 @@ class CompanionWindow(QWidget):
         self.usage = Usage(self)
         self.block_origin = 'manual'
         self.setAccessibleName('Seneca desktop companion')
-        self.web_accessible_name = 'Seneca avatar. Click to ask Seneca.'
+        self.web_accessible_name = 'Seneca avatar. Click to dance.'
         self.nudge_dot = QLabel('●', self)
         self.nudge_dot.setAccessibleName('Study suggestion waiting')
         self.nudge_dot.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
@@ -93,7 +95,7 @@ class CompanionWindow(QWidget):
                             | Qt.WindowType.WindowStaysOnTopHint)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
-        self.setFixedSize(200,256)
+        self.setFixedSize(200, 296)
         layout=QVBoxLayout(self);layout.setContentsMargins(0,0,0,0);layout.setSpacing(0)
         self.web=QWebEngineView();self.setAcceptDrops(True);self.web.setAcceptDrops(False)
         role(self.web, 'avatarRenderer')
@@ -103,7 +105,26 @@ class CompanionWindow(QWidget):
         self.web.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.web.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.web.customContextMenuRequested.connect(lambda point:self.open_controls(self.web.mapToGlobal(point)))
-        layout.addWidget(self.web)
+        layout.addWidget(self.web, 1)
+        self.hud = CompanionHud(self)
+        layout.addWidget(self.hud)
+        self.companion_message = CompanionMessage(self)
+        self.message_timeout = QTimer(self, singleShot=True, interval=9000)
+        self.message_timeout.timeout.connect(self.companion_message.hide)
+        self.check_in_due = time.monotonic() + 45 * 60
+        self.greeted = saved.get('companion_online_greeting') is True
+        self.connectivity = None
+        if profile and not self.greeted and QNetworkInformation.loadDefaultBackend():
+            self.connectivity = QNetworkInformation.instance()
+            if self.connectivity:
+                self.connectivity.reachabilityChanged.connect(lambda _: self.maybe_companion_message())
+        self.hud_voice = None
+        self.hud_voice_timer = QTimer(self, interval=150)
+        self.hud_voice_timer.timeout.connect(self.update_hud_mic)
+        self.presence_timer = QTimer(self, interval=30000)
+        self.presence_timer.timeout.connect(self.maybe_companion_message)
+        if profile:
+            self.presence_timer.start()
         self.state=QLabel('Waking up…')
         self.state.setTextFormat(Qt.TextFormat.PlainText)
         self.state.setAccessibleName('Companion status')
@@ -114,7 +135,7 @@ class CompanionWindow(QWidget):
         self.bridge.failure.connect(self._failed)
         self.bridge.drag.connect(self._start_drag)
         self.bridge.settings.connect(self.open_controls)
-        self.bridge.quickChat.connect(self.toggle_quick_chat)
+        self.bridge.avatar_clicked.connect(self.dance_on_click)
         self.page = configure_web(self.web, self.bridge)
         self.page.error.connect(self._failed)
         self.page.renderProcessTerminated.connect(lambda *_: self._failed('The avatar renderer stopped.', 'renderer_stopped'))
@@ -209,7 +230,7 @@ class CompanionWindow(QWidget):
     def eventFilter(self, watched, event):
         if watched is getattr(self, 'web', None) and event.type() == QEvent.Type.KeyPress:
             if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
-                self.toggle_quick_chat()
+                self.dance_on_click()
                 return True
             if event.key() == Qt.Key.Key_Menu:
                 self.open_controls()
@@ -221,10 +242,14 @@ class CompanionWindow(QWidget):
         if getattr(self,'ready',False):
             self.persist_preferences()
             if self.quick:self.quick.reposition()
+            if self.companion_message.isVisible():self.companion_message.reposition()
 
     def changeEvent(self,event):
         super().changeEvent(event)
         if event.type()==QEvent.Type.WindowStateChange and getattr(self,'ready',False):
+            if self.isMinimized():
+                self.companion_message.hide()
+                self.cancel_hud_capture()
             self.bridge.send('visible',value=not self.isMinimized())
             self.bridge.send('pause',value=self.user_paused or self.isMinimized())
 
@@ -532,6 +557,7 @@ class CompanionWindow(QWidget):
             box.setChecked(self.manual_quiet)
             box.blockSignals(False)
         if self.quiet:
+            self.companion_message.hide()
             self.cancel_teleport()
             self.bridge.send('gaze', x=0, y=0)
             self.suggestion = None
@@ -600,6 +626,7 @@ class CompanionWindow(QWidget):
         self.preferences.feedback.editor.setFocus()
 
     def open_quick_chat(self):
+        self.companion_message.hide()
         if self.profile:
             self.profile.put('last_study_place', 'conversation')
         self.check_reminders(announce=False)
@@ -635,9 +662,94 @@ class CompanionWindow(QWidget):
             self.open_brain(note.get('subject'))
             self.brain.open_note(identity)
 
-    def toggle_quick_chat(self):
-        if self.quick and self.quick.isVisible():self.quick.close()
-        else:self.open_quick_chat()
+    def dance_on_click(self):
+        if self.ready and not self.user_paused and not self.safe_mode and not self.teleport_target:
+            self.last_interaction = time.monotonic()
+            self.perform('dance')
+
+    def maybe_companion_message(self):
+        if (not self.profile or not self.ready or self._quitting or not self.isVisible()
+                or self.isMinimized() or self.user_paused or self.safe_mode or self.quiet
+                or self.class_quiet or self.focused or self.perch or self.teleport_target
+                or self.student_activity in {'thinking', 'listening', 'speaking'}
+                or in_quiet_hours(self.profile.data, datetime.now().astimezone().hour)
+                or QApplication.activeModalWidget()
+                or any(panel and panel.isVisible() for panel in (self.home, self.quick, self.preferences, self.setup))):
+            return
+
+        if not self.greeted:
+            if not self.connectivity or self.connectivity.reachability() != QNetworkInformation.Reachability.Online:
+                return
+            self.greeted = True
+            self.profile.put('companion_online_greeting', True)
+            self.companion_message.speak('Hi, I’m Seneca! Type a question or hold the mic when you’re ready to study.')
+            self.dance_on_click()
+        elif (self.profile.data.get('companion_check_ins') is False
+              or time.monotonic() < self.check_in_due):
+            return
+        else:
+            self.companion_message.speak(random.choice((
+                'Quick check-in. Want to pick one small thing to work on?',
+                'Time for a breather? Stretch for a moment if you need it.',
+                'Want to jot down one thing you learned?',
+            )))
+        self.check_in_due = time.monotonic() + 45 * 60
+        self.message_timeout.start()
+
+    def hold_hud_mic(self):
+        study = self.ensure_study()
+        if study.conversation.pending:
+            return
+        voice = study.make_voice()
+        if voice.config is None:
+            self.open_quick_chat()
+            self.quick.show_status('Set up transcription in More → Voice and speakers, then hold the mic.')
+            return
+        if voice.busy:
+            return
+        if voice.devices.count() == 0:
+            voice.refresh_devices()
+        if voice.devices.currentData() is None:
+            self.open_quick_chat()
+            self.quick.show_status('Choose a microphone in More → Voice and speakers, then hold the mic.')
+            return
+        self.activateWindow()
+        if self.hud_voice is not voice:
+            self.hud_voice = voice
+            voice.draftReady.connect(self.show_hud_transcript)
+        voice.quick_host = self.hud
+        voice.enabled.setChecked(True)
+        voice.press()
+        self.hud_voice_timer.start()
+
+    def release_hud_mic(self):
+        if self.hud_voice and self.hud_voice.quick_host is self.hud:
+            self.hud_voice.release()
+            if not self.hud_voice.busy and self.hud_voice.status.text():
+                self.companion_message.speak(self.hud_voice.status.text())
+                self.message_timeout.start()
+
+    def show_hud_transcript(self, _text):
+        if self.hud_voice and self.hud_voice.quick_host is self.hud:
+            self.open_quick_chat()
+
+    def cancel_hud_capture(self):
+        voice = self.hud_voice
+        if voice and voice.quick_host is self.hud and (voice.held or voice.capture.recording or voice.queued_clip):
+            voice.cancel()
+
+    def update_hud_mic(self):
+        voice = self.hud_voice
+        if voice.quick_host is self.hud and voice.capture.recording and not self.hud.isActiveWindow():
+            self.cancel_hud_capture()
+        recording = voice.quick_host is self.hud and voice.capture.recording
+        self.hud.mic.setText('Recording' if recording else 'Hold mic')
+        self.hud.mic.setToolTip(voice.indicator.text() if recording else voice.status.text())
+        if not voice.busy:
+            self.hud_voice_timer.stop()
+            if voice.quick_host is self.hud:
+                voice.quick_host = None
+                voice.enabled.setChecked(False)
 
     def notify_local(self,title,message):
         if self.tray.isVisible():self.tray.showMessage(title,message,QSystemTrayIcon.MessageIcon.Information,7000)
@@ -790,6 +902,7 @@ class CompanionWindow(QWidget):
 
     def enter_safe_mode(self):
         self.safe_mode=True
+        self.companion_message.hide()
         for panel in (self.workspace_view,self.syllabus):
             request=getattr(panel,'request',None)
             if request:request.cancel()
@@ -847,6 +960,8 @@ class CompanionWindow(QWidget):
             self.apply_personal_touches(self.profile.data.get('personal_touches', {}) if self.profile else {})
         self.refresh_class_quiet()
         self.gaze_timer.start()
+        if self.profile:
+            QTimer.singleShot(350, self.maybe_companion_message)
         if self.profile and not self.setup_prompted:
             self.setup_prompted=True
             if self.updater.just_updated:self.notify_local('Seneca updated',self.updater.status)
@@ -1153,6 +1268,8 @@ class CompanionWindow(QWidget):
         self.gaze_timer.stop()
         self.cancel_teleport()
         if self.quick:self.quick.hide()
+        self.companion_message.hide()
+        self.cancel_hud_capture()
         self.hide()
 
     def retry(self):
@@ -1176,6 +1293,10 @@ class CompanionWindow(QWidget):
             if panel:panel.close()
         self._quitting = True
         self.save_timer.stop();self.reminder_timer.stop();self.school_timer.stop()
+        self.presence_timer.stop()
+        self.message_timeout.stop()
+        self.hud_voice_timer.stop()
+        self.companion_message.hide()
         if self.quick:self.quick.close()
         if self.workspace_view:self.workspace_view.close()
         if self.security:self.security.close()

@@ -86,7 +86,8 @@ class SupportSmoke(QObject):
                 d=VoiceProviderDialog(parent=w);assert d.url.text()=='https://api.groq.com/openai/v1' and d.model.text()=='whisper-large-v3-turbo';d.close()
                 w.open_privacy();assert not w.privacy_panel.audio.isChecked();w.open_reports();assert not w.reports.approval.isChecked()
                 with patch('seneca_desktop.crash_window.QDesktopServices.openUrl') as open_url:w.reports.open_draft();open_url.assert_not_called()
-                assert w.size().width()==200 and w.size().height()==256
+                assert w.web.size().width()==200 and w.web.size().height()==256
+                assert w.hud.y() >= w.web.geometry().bottom() and w.hud.mic.isVisible()
                 self.report['checks'].append('Groq free-tier default requires separate key; cloud audio defaults off; public crash report requires explicit sharing; avatar is 20% smaller')
                 self.output.parent.mkdir(parents=True,exist_ok=True)
                 w.web.grab().save(str(self.output.with_name(self.output.stem+'-avatar.png')))

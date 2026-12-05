@@ -51,13 +51,13 @@ class ProviderDialog(QDialog):
         if index==2:
             self.url.setText(OPENROUTER_URL)
             if previous!=2 or not self.model.text().strip():self.model.setText(OPENROUTER_FREE_MODEL)
-            self.note.setText('Free cloud tutoring through OpenRouter. An account and API key are required. The default router selects an available free model; you can also enter a listed model ID ending in :free. This preset blocks paid models and does not fall back to them. Free capacity and usage quotas apply. Before sending, review the exact text shared with OpenRouter and its selected provider. Windows protects your saved connection, key and chat on this PC; provider privacy policies apply. Voice transcription is configured separately.')
+            self.note.setText('Free cloud tutoring through OpenRouter. An account and API key are required. The default router selects an available free model; you can also enter a listed model ID ending in :free. This preset blocks paid models and does not fall back to them. Free capacity and usage quotas apply. The cloud request review in Settings → AI shows what will be shared with OpenRouter and its selected provider. Windows protects your saved connection, key and chat on this PC; provider privacy policies apply. Voice transcription is configured separately.')
             return
         defaults={'','http://127.0.0.1:11434/v1','https://api.openai.com/v1',OPENROUTER_URL}
         if previous==2 or self.url.text().strip() in defaults:
             self.url.setText('http://127.0.0.1:11434/v1' if index==0 else 'https://api.openai.com/v1')
         if previous==2:self.model.clear()
-        self.note.setText('Local mode accepts loopback only. Start your model server separately. Model downloads are not automatic. Windows protects saved connection settings and keys on this PC.' if index==0 else 'Cloud mode requires HTTPS. Custom models may be paid. Before each send, you will see the destination and exact text context for approval. The API key stays in native-process memory; it is not displayed in the request preview. Windows protects it in your saved profile.')
+        self.note.setText('Local mode accepts loopback only. Start your model server separately. Model downloads are not automatic. Windows protects saved connection settings and keys on this PC.' if index==0 else 'Cloud mode requires HTTPS. Custom models may be paid. Cloud request review is on by default and can be changed in Settings → AI. The API key stays in native-process memory; it is not displayed in the request preview. Windows protects it in your saved profile.')
 
     def save(self):
         try:
@@ -886,7 +886,10 @@ class StudyWindow(QDialog):
                 terms=policy(self)['terms']+[self.config.api_key]
                 selected_sources=[replace(e,text=scrub(e.text,terms)[0],name=scrub(e.name,terms)[0]) for e in selected_sources]
         except ValueError as error:self.set_status(str(error));return
-        if self.config.kind=='cloud' and RequestPreview(self.config,turn,self).exec()!=QDialog.DialogCode.Accepted:
+        review_chat = not self.profile or self.profile.data.get('review_cloud_chat') is not False
+        review_context = bool(self.source_ids or selected_sources or self.selected_memory or private_kinds)
+        if (self.config.kind == 'cloud' and (review_chat or review_context)
+                and RequestPreview(self.config, turn, self).exec() != QDialog.DialogCode.Accepted):
             self.set_status('Cloud request not sent.');return
         self.pending_sources=selected_sources
         self.selected_memory=[]

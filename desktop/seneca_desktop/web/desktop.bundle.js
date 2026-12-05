@@ -32222,7 +32222,7 @@ void main() {
     canvas.addEventListener("pointerup", () => {
       if (down && !moving) {
         clearTimeout(clickTimer);
-        clickTimer = setTimeout(() => host?.openQuickChat(), 260);
+        clickTimer = setTimeout(() => host?.avatarClicked(), 260);
       }
       down = null;
       moving = false;

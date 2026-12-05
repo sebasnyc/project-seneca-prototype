@@ -1,3 +1,9 @@
+# Seneca 0.16.8
+
+- Use **Type** and **Hold mic** below the avatar to open quick chat or start push-to-talk. Click Seneca to see his dance.
+- Seneca greets you the first time the device comes online and can show occasional study check-ins. Change check-ins under **Settings → Notifications**.
+- **Settings → AI** lets you turn off the preview for regular cloud chat. Requests with selected sources, memory, or detected private text still show a preview. Audio still has its own review.
+
 # Seneca 0.16.7
 
 - Added **Engineering Assistant** mode (**Projects** in Home, **Engineering** in Chat, and **Engineering assistant** in the companion menu & `Ctrl+K` palette) with 13 curated offline starter blueprints covering software, websites, APIs, embedded/IoT, PCB/hardware, robotics/mechatronics, CAD/mechanical, and civil/environmental projects.

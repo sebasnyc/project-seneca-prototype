@@ -64,7 +64,7 @@ try{
   if(down&&event.buttons===1&&Math.hypot(event.clientX-down.x,event.clientY-down.y)>4&&!moving){moving=true;host?.startDrag()}
   else if(!host&&avatar)avatar.setGaze(event.clientX/innerWidth*2-1,1-event.clientY/innerHeight*2);
  });
- canvas.addEventListener('pointerup',()=>{if(down&&!moving){clearTimeout(clickTimer);clickTimer=setTimeout(()=>host?.openQuickChat(),260)}down=null;moving=false});canvas.addEventListener('pointercancel',()=>{clearTimeout(clickTimer);down=null;moving=false});
+ canvas.addEventListener('pointerup',()=>{if(down&&!moving){clearTimeout(clickTimer);clickTimer=setTimeout(()=>host?.avatarClicked(),260)}down=null;moving=false});canvas.addEventListener('pointercancel',()=>{clearTimeout(clickTimer);down=null;moving=false});
  canvas.style.transformOrigin='50% 80%';
  canvas.addEventListener('dblclick',()=>{clearTimeout(clickTimer);host?.openSettings()});
  addEventListener('contextmenu',event=>{event.preventDefault();host?.openSettings()});
