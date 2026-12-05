@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.9",
+  "version": "0.16.10",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -10,114 +10,6 @@
     ".gitattributes": {
       "bytes": 191,
       "sha256": "0e7c34c59f390c19eac1c66d43aaac2d1efaa6d05d36afb50e186910b0ad3020"
-    },
-    "LICENSE.md": {
-      "bytes": 4975,
-      "sha256": "9e6d505c4833bf521f6c54ad70e28b629473b7f35a87de66bc1253febd9a1b38"
-    },
-    "NOTICE.txt": {
-      "bytes": 411,
-      "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
-    },
-    "Seneca.spec": {
-      "bytes": 5253,
-      "sha256": "597325e54d368d8eba42bef12547aff6a30901d3a9025d7f2c0e432b743af0ad"
-    },
-    "THIRD_PARTY_LICENSES/AtkinsonHyperlegibleNext-OFL.txt": {
-      "bytes": 4430,
-      "sha256": "09636801ed3e868736cc359bb1c819c5ef76529cbb41473cb1f602ef166dad0a"
-    },
-    "THIRD_PARTY_LICENSES/DejaVu-LICENSE.txt": {
-      "bytes": 4816,
-      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
-    },
-    "THIRD_PARTY_LICENSES/JSON-Canvas-FORMAT-NOTICE.txt": {
-      "bytes": 1385,
-      "sha256": "cd52315996f3f908129b63ea6952b59ae766a38cc68a480957363beed4eb23ad"
-    },
-    "THIRD_PARTY_LICENSES/JetBrainsMono-OFL.txt": {
-      "bytes": 4399,
-      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
-    },
-    "THIRD_PARTY_LICENSES/KaTeX-Fonts-OFL.txt": {
-      "bytes": 4593,
-      "sha256": "1e2d793d882b74ab04e1d055909b7918f6dffc2190bd0af70e5ba051bf02faa7"
-    },
-    "THIRD_PARTY_LICENSES/Matplotlib-LICENSE.txt": {
-      "bytes": 4830,
-      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
-    },
-    "THIRD_PARTY_LICENSES/Minecraft-PROVENANCE.txt": {
-      "bytes": 368,
-      "sha256": "a4b4f38c927af4d5697f4e9e3dc2aa395d955df1658e9aa15c8fdf0e3f34fed8"
-    },
-    "THIRD_PARTY_LICENSES/Mistune-LICENSE.txt": {
-      "bytes": 1475,
-      "sha256": "539013fd8e19f744f8bf0e27a532bbff54cd689ecef7a800f56ae5dc824be870"
-    },
-    "THIRD_PARTY_LICENSES/Notebook-Web-LICENSES.txt": {
-      "bytes": 27296,
-      "sha256": "d460806e64aadff78706d1b907ed34b5fa116e6b9ed5d71f3c89a5c4a46b1cf7"
-    },
-    "THIRD_PARTY_LICENSES/Oxanium-OFL.txt": {
-      "bytes": 4384,
-      "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
-    },
-    "THIRD_PARTY_LICENSES/Roguepunk-PROVENANCE.txt": {
-      "bytes": 348,
-      "sha256": "2da74673edd2d6705c5265201a488f3b88f60b52cd982007fc646db94da10e22"
-    },
-    "THIRD_PARTY_LICENSES/STIX-LICENSE.txt": {
-      "bytes": 5476,
-      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
-    },
-    "THIRD_PARTY_LICENSES/cffi-LICENSE": {
-      "bytes": 1123,
-      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
-    },
-    "THIRD_PARTY_LICENSES/cryptography-LICENSE": {
-      "bytes": 197,
-      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
-    },
-    "THIRD_PARTY_LICENSES/cryptography-LICENSE.APACHE": {
-      "bytes": 11360,
-      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
-    },
-    "THIRD_PARTY_LICENSES/cryptography-LICENSE.BSD": {
-      "bytes": 1532,
-      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
-    },
-    "THIRD_PARTY_LICENSES/defusedxml-LICENSE.txt": {
-      "bytes": 2409,
-      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8"
-    },
-    "THIRD_PARTY_LICENSES/pycparser-LICENSE": {
-      "bytes": 1543,
-      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
-    },
-    "THIRD_PARTY_LICENSES/pylatexenc-LICENSE.txt": {
-      "bytes": 1086,
-      "sha256": "90b6f8fc23cb0328a9678562627fb2ebc5f9c871712fad698d781869eb02862c"
-    },
-    "THIRD_PARTY_LICENSES/pypdf-LICENSE.txt": {
-      "bytes": 1605,
-      "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
-    },
-    "THIRD_PARTY_LICENSES/three.txt": {
-      "bytes": 1081,
-      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
-    },
-    "THIRD_PARTY_LICENSES/tzdata-LICENSE": {
-      "bytes": 625,
-      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
-    },
-    "THIRD_PARTY_LICENSES/tzdata-LICENSE_APACHE": {
-      "bytes": 11357,
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-    },
-    "docs/README.md": {
-      "bytes": 520,
-      "sha256": "596d8a430a103d8a387ca30a61211cebac4d5a077c8580b08c00ef503a770d3e"
     },
     "docs/architecture/ARCHITECTURE.md": {
       "bytes": 42893,
@@ -671,14 +563,6 @@
       "bytes": 1710,
       "sha256": "3388d20f78bc2ccc42eadec011013ecb15b46c2e3f43614aa1f69a60a1125bdc"
     },
-    "docs/design/GRAPHICS_NOTES.md": {
-      "bytes": 1562,
-      "sha256": "38e8bb122406948be8c864f5094bce8a6f3ee64c4c80a2c30d4b5b07a97ca4dd"
-    },
-    "docs/design/REFERENCE_REVIEW.md": {
-      "bytes": 1418,
-      "sha256": "7ae2a65701891c120fb6e478b71a11a6e036c6397d3264bc33a90630a30363bb"
-    },
     "docs/design/design/class-calc-2.png": {
       "bytes": 86341,
       "sha256": "090786909ce4077d9221d71c8e96a7fa66b279f4b3fdbffef4df0c2bfa4bc445"
@@ -747,6 +631,10 @@
       "bytes": 33877,
       "sha256": "fcf527dc1314eb94a06a8bf905c20d18d9175fa758b05fcc4923af7d6bf1bbab"
     },
+    "docs/design/design/qa/themes/avatar-themes.png": {
+      "bytes": 145780,
+      "sha256": "59d1081d0685de9e95b2d45a8143c9b2d0a5eda6a62aa43331ef263c9be9f37c"
+    },
     "docs/design/design/qa/themes/Monochrome-HUD-settings.png": {
       "bytes": 33883,
       "sha256": "42a8a36d7b1c0351719364627a6e18835ac97f5e9abf00e0d34557f59aec7c93"
@@ -763,17 +651,13 @@
       "bytes": 33904,
       "sha256": "1a05748f04be5a8dc3abbafb86b16e30e5af1df1186681c3f36d16774a7b90f0"
     },
-    "docs/design/design/qa/themes/Terminal-Green-settings.png": {
-      "bytes": 33709,
-      "sha256": "298a851c5f4f086cf274286778f455755e5a9afe2c745d687f643f7abde447f9"
-    },
-    "docs/design/design/qa/themes/avatar-themes.png": {
-      "bytes": 145780,
-      "sha256": "59d1081d0685de9e95b2d45a8143c9b2d0a5eda6a62aa43331ef263c9be9f37c"
-    },
     "docs/design/design/qa/themes/settings-appearance.png": {
       "bytes": 66854,
       "sha256": "7659dcf2d2712073fbd7b6c8def2f63e51bbbd411c373e6c00ffab641a8623b7"
+    },
+    "docs/design/design/qa/themes/Terminal-Green-settings.png": {
+      "bytes": 33709,
+      "sha256": "298a851c5f4f086cf274286778f455755e5a9afe2c745d687f643f7abde447f9"
     },
     "docs/design/design/qa/themes/themes-classes.png": {
       "bytes": 312178,
@@ -782,6 +666,14 @@
     "docs/design/design/qa/themes/themes-today.png": {
       "bytes": 380262,
       "sha256": "b8ce433bf498bb5f2b89e130e0345ab1a13a84d3cc16d9f910553844382391ba"
+    },
+    "docs/design/GRAPHICS_NOTES.md": {
+      "bytes": 1562,
+      "sha256": "38e8bb122406948be8c864f5094bce8a6f3ee64c4c80a2c30d4b5b07a97ca4dd"
+    },
+    "docs/design/REFERENCE_REVIEW.md": {
+      "bytes": 1418,
+      "sha256": "7ae2a65701891c120fb6e478b71a11a6e036c6397d3264bc33a90630a30363bb"
     },
     "docs/guides/DESKTOP.md": {
       "bytes": 41673,
@@ -824,8 +716,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 5751,
-      "sha256": "712017d9fe2f7756396dd94a96a792b80437c0ba187a84093fb7e14166de4ca1"
+      "bytes": 6356,
+      "sha256": "3d5ebb3070e2651eca9f0de9e16a1eff6cbdff8821caacb0b90b737ce4524d28"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 6996,
@@ -846,6 +738,10 @@
     "docs/planning/SUMMARY.md": {
       "bytes": 5832,
       "sha256": "d968c3ab6109e99d59ad5c4bace94fcde8cb9f309ec65e7b97860cd04e9dde37"
+    },
+    "docs/README.md": {
+      "bytes": 520,
+      "sha256": "596d8a430a103d8a387ca30a61211cebac4d5a077c8580b08c00ef503a770d3e"
     },
     "docs/testing/BETA_READINESS.md": {
       "bytes": 3517,
@@ -868,24 +764,32 @@
       "sha256": "6d028b3a6f483c15aae722c81168ff938941a3e0a85a63547878243b5ed075ec"
     },
     "installer/Seneca.iss": {
-      "bytes": 2370,
-      "sha256": "5e31424f5273e1932c159c6b0c293941ffcfff7977f0b1e7aead86deac54026d"
+      "bytes": 2371,
+      "sha256": "7de1aa28fef7788efd6237540ad9698548251f2f41cb65239f3feefb17e91868"
     },
     "installer/version_info.txt": {
-      "bytes": 739,
-      "sha256": "a5f63d60abfcea5698e9e07f1532485702c4ad4c0de7b6fd1046a298afc85a31"
+      "bytes": 743,
+      "sha256": "ce390f33cfa6cbfa3c7c3fd1c75514a6508e9870f8bcb9c6c4e5b13513717b01"
+    },
+    "LICENSE.md": {
+      "bytes": 4975,
+      "sha256": "9e6d505c4833bf521f6c54ad70e28b629473b7f35a87de66bc1253febd9a1b38"
     },
     "native_entry.py": {
       "bytes": 162,
       "sha256": "b443664b56851ffaa3c7ff3351f4b7b5d828a380ee9901a9d7b34d430b9feebc"
     },
+    "NOTICE.txt": {
+      "bytes": 411,
+      "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
+    },
     "package-lock.json": {
-      "bytes": 26799,
-      "sha256": "fe98508e9cf64f60bbac230cdfba2b9b633cc22077c80bffabb53391e8eb96b8"
+      "bytes": 26801,
+      "sha256": "6f438dd1931058bd74af6c3912c597c2132921478d2b56cce38a8cf084b9b8b6"
     },
     "package.json": {
-      "bytes": 1260,
-      "sha256": "8c3b7bf32bbc781032d4aa7eafc31ece4e90dc16e311737863acb4e8ab221911"
+      "bytes": 1261,
+      "sha256": "359a84858519dac2c52882c3139354f05d1a98ef191b49336e8d997f792e5561"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2071,13 +1975,13 @@
       "bytes": 357,
       "sha256": "86f6d4b05225a9c18901d607ffce3191b032f75e0b669cc0792199c0fd3405e5"
     },
-    "qa/windows-package-verified/SHA256SUMS.txt": {
-      "bytes": 205,
-      "sha256": "493415c230b3f57cf7dd7bbdcb53a0b7ff698c517fcd301c15be2a17a04113de"
-    },
     "qa/windows-package-verified/build-info.json": {
       "bytes": 242,
       "sha256": "28335d5e66999b5c2aaa80e12dcbcb33f89d2b8f486988c2dd5f78aa0605d11d"
+    },
+    "qa/windows-package-verified/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "493415c230b3f57cf7dd7bbdcb53a0b7ff698c517fcd301c15be2a17a04113de"
     },
     "qa/windows-package-verified/windows-installed-package.json": {
       "bytes": 675,
@@ -2103,13 +2007,13 @@
       "bytes": 1116,
       "sha256": "4996b979369b28c1d27658e5c8865cab5cdd04ba5fc5603544321544dad3d6fc"
     },
-    "qa/windows-persistence-public-updater/SHA256SUMS.txt": {
-      "bytes": 205,
-      "sha256": "da6a186286c7ffe8d2b8c354537b757f2357129232f34335442a09cbe9684780"
-    },
     "qa/windows-persistence-public-updater/build-info.json": {
       "bytes": 242,
       "sha256": "18ea03e9d2909792bb8d255b4f0fbe146fe45d33f13cfec2e3a40b1ecddf8ec3"
+    },
+    "qa/windows-persistence-public-updater/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "da6a186286c7ffe8d2b8c354537b757f2357129232f34335442a09cbe9684780"
     },
     "qa/windows-persistence-public-updater/windows-baseline-package.json": {
       "bytes": 756,
@@ -2539,13 +2443,13 @@
       "bytes": 357,
       "sha256": "59207610cc3d069138e7c7dab95895471a5028df6255ca3030ce21f178fe3404"
     },
-    "qa/windows-updater-verified/SHA256SUMS.txt": {
-      "bytes": 205,
-      "sha256": "3d7987f144aebf54f9ef4607c2673fca81ef1a12fb63d84a0615121fb72693f4"
-    },
     "qa/windows-updater-verified/build-info.json": {
       "bytes": 242,
       "sha256": "a2eb9beee17430079a9e910ce8ba5ca3e6aa4ff8a4e1980877061e0524b99596"
+    },
+    "qa/windows-updater-verified/SHA256SUMS.txt": {
+      "bytes": 205,
+      "sha256": "3d7987f144aebf54f9ef4607c2673fca81ef1a12fb63d84a0615121fb72693f4"
     },
     "qa/windows-updater-verified/windows-baseline-package.json": {
       "bytes": 675,
@@ -2779,9 +2683,13 @@
       "bytes": 1388,
       "sha256": "6ff0b5abdffa37747d3a15e4a09ddcb2331a4ecbf3526f5b853f79bc416ff698"
     },
+    "Seneca.spec": {
+      "bytes": 5253,
+      "sha256": "597325e54d368d8eba42bef12547aff6a30901d3a9025d7f2c0e432b743af0ad"
+    },
     "seneca_desktop/__init__.py": {
-      "bytes": 89,
-      "sha256": "82032f95044169f6cc1b6383653f716d7fe6c3073e1b337a79cc287d5a282be3"
+      "bytes": 90,
+      "sha256": "164a159013fac3e6943891977073425c69bb5b225969ace94fb7289d7dacd167"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,
@@ -2792,8 +2700,8 @@
       "sha256": "070a0064fb6ff529e972782f4d4ee1cefe3a377a54b9663c625a7592ff15da8d"
     },
     "seneca_desktop/account_controller.py": {
-      "bytes": 8413,
-      "sha256": "6f1426e0d8a9100ac5cdae600817605c43dc6c85419e1ca387ac43dfba2022e8"
+      "bytes": 11172,
+      "sha256": "9376e4c6bf3cbac951e657e2c7bb55bb8bd5959f51804fce985f433eec8af576"
     },
     "seneca_desktop/app_commands.py": {
       "bytes": 5368,
@@ -3020,8 +2928,8 @@
       "sha256": "39d7f1b29233c38bfdc0426d5b9c6946a9598812675852e056b7a1783dfd0570"
     },
     "seneca_desktop/home_window.py": {
-      "bytes": 6476,
-      "sha256": "114b32c3eb894b4ce46c6dab0195e436107f59d3385c9630240ed31df1a9a9d0"
+      "bytes": 6487,
+      "sha256": "d07e459985a67d3cd7829af22450dd469db8fdd9c0dfee3f292e9f47cf1cdd93"
     },
     "seneca_desktop/learning_core.py": {
       "bytes": 9581,
@@ -3076,8 +2984,8 @@
       "sha256": "160d6d04ea5a3345c86d2807a8f3a2638ab9e1f8716ec20d7a681f8a50e94d7f"
     },
     "seneca_desktop/notes_page.py": {
-      "bytes": 60109,
-      "sha256": "777009a1f1d8170ed6f5dea55af60ae8c90d3f430350338f166ffc285363d7f0"
+      "bytes": 61930,
+      "sha256": "a2164b9e37be8b5bf9344ac2074d17a69e75aca2a6f87a12644f16dd889175d3"
     },
     "seneca_desktop/nudge.py": {
       "bytes": 6313,
@@ -3112,8 +3020,8 @@
       "sha256": "65073ff47954bab2dbab1783381c4c5d7e4066e8fd755a4219598cdc807beb93"
     },
     "seneca_desktop/phone_sync.py": {
-      "bytes": 7399,
-      "sha256": "58a5afa51916eb6f8a363036e862603ea85cb4baff9c9f3247147759ac269a10"
+      "bytes": 7861,
+      "sha256": "7015f2e39ae09134ab5b85a8340650a91e9ca9f1ebf755afab2b5a4a66084223"
     },
     "seneca_desktop/pilot_core.py": {
       "bytes": 10328,
@@ -3155,9 +3063,13 @@
       "bytes": 14985,
       "sha256": "4f9f1161d55daa476e19ae5319f00241e6202c22c96517718c1d409c8d69d661"
     },
+    "seneca_desktop/quizzes_page.py": {
+      "bytes": 22272,
+      "sha256": "749bfe7890cc3a4821dade737ba1a3df914d4bca5a9b90502359098b5966f31f"
+    },
     "seneca_desktop/release_core.py": {
-      "bytes": 9128,
-      "sha256": "16fba930635e5c5d941138496886c944180ee839ea6a0156c23a6fde1a24985a"
+      "bytes": 9289,
+      "sha256": "f6a56cac78506b5be9bbcfe3e87b2edbfdf645303e438d6c9cfae07bbebbeb79"
     },
     "seneca_desktop/response_format.py": {
       "bytes": 6022,
@@ -3272,8 +3184,8 @@
       "sha256": "8e048fc39d4735ac07b13ebc9a8654d6b169c2251d03c0cdcef8cc5b7ded0a12"
     },
     "seneca_desktop/today_page.py": {
-      "bytes": 14255,
-      "sha256": "e5cca3650eec30d8868a28660565d3340139c3ab8dbfcbcab7b2062a0b50f6a4"
+      "bytes": 15779,
+      "sha256": "f82ee589b7a0970af93e04905311f993c3ed0c80b0bc7df438d532a6398fcb45"
     },
     "seneca_desktop/tool_files.py": {
       "bytes": 9144,
@@ -3428,8 +3340,8 @@
       "sha256": "5dae888fd7ae91eaa6d996a7dcc6769462b506cd0404313a37f66e0ffb2db916"
     },
     "seneca_desktop/window.py": {
-      "bytes": 66204,
-      "sha256": "e440a9ada395de7d24ce984999383d175b10625e29afdd9cce1215dcd712ba14"
+      "bytes": 66809,
+      "sha256": "1a30ae14bd4fbbb9228895fe8c0a094db5e86cf73d2d13ba6663ed962c80ba9f"
     },
     "seneca_desktop/windows_identity.py": {
       "bytes": 1008,
@@ -3682,6 +3594,98 @@
     "tests/test_workspace.py": {
       "bytes": 4013,
       "sha256": "c7502ace0b99f3abb095d9d65942e5eb5b5b230ca682cdfa3869bb647d1c2c30"
+    },
+    "THIRD_PARTY_LICENSES/AtkinsonHyperlegibleNext-OFL.txt": {
+      "bytes": 4430,
+      "sha256": "09636801ed3e868736cc359bb1c819c5ef76529cbb41473cb1f602ef166dad0a"
+    },
+    "THIRD_PARTY_LICENSES/cffi-LICENSE": {
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE": {
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE.APACHE": {
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    "THIRD_PARTY_LICENSES/cryptography-LICENSE.BSD": {
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+    },
+    "THIRD_PARTY_LICENSES/defusedxml-LICENSE.txt": {
+      "bytes": 2409,
+      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8"
+    },
+    "THIRD_PARTY_LICENSES/DejaVu-LICENSE.txt": {
+      "bytes": 4816,
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    "THIRD_PARTY_LICENSES/JetBrainsMono-OFL.txt": {
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    "THIRD_PARTY_LICENSES/JSON-Canvas-FORMAT-NOTICE.txt": {
+      "bytes": 1385,
+      "sha256": "cd52315996f3f908129b63ea6952b59ae766a38cc68a480957363beed4eb23ad"
+    },
+    "THIRD_PARTY_LICENSES/KaTeX-Fonts-OFL.txt": {
+      "bytes": 4593,
+      "sha256": "1e2d793d882b74ab04e1d055909b7918f6dffc2190bd0af70e5ba051bf02faa7"
+    },
+    "THIRD_PARTY_LICENSES/Matplotlib-LICENSE.txt": {
+      "bytes": 4830,
+      "sha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "THIRD_PARTY_LICENSES/Minecraft-PROVENANCE.txt": {
+      "bytes": 368,
+      "sha256": "a4b4f38c927af4d5697f4e9e3dc2aa395d955df1658e9aa15c8fdf0e3f34fed8"
+    },
+    "THIRD_PARTY_LICENSES/Mistune-LICENSE.txt": {
+      "bytes": 1475,
+      "sha256": "539013fd8e19f744f8bf0e27a532bbff54cd689ecef7a800f56ae5dc824be870"
+    },
+    "THIRD_PARTY_LICENSES/Notebook-Web-LICENSES.txt": {
+      "bytes": 27296,
+      "sha256": "d460806e64aadff78706d1b907ed34b5fa116e6b9ed5d71f3c89a5c4a46b1cf7"
+    },
+    "THIRD_PARTY_LICENSES/Oxanium-OFL.txt": {
+      "bytes": 4384,
+      "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
+    },
+    "THIRD_PARTY_LICENSES/pycparser-LICENSE": {
+      "bytes": 1543,
+      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+    },
+    "THIRD_PARTY_LICENSES/pylatexenc-LICENSE.txt": {
+      "bytes": 1086,
+      "sha256": "90b6f8fc23cb0328a9678562627fb2ebc5f9c871712fad698d781869eb02862c"
+    },
+    "THIRD_PARTY_LICENSES/pypdf-LICENSE.txt": {
+      "bytes": 1605,
+      "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
+    },
+    "THIRD_PARTY_LICENSES/Roguepunk-PROVENANCE.txt": {
+      "bytes": 348,
+      "sha256": "2da74673edd2d6705c5265201a488f3b88f60b52cd982007fc646db94da10e22"
+    },
+    "THIRD_PARTY_LICENSES/STIX-LICENSE.txt": {
+      "bytes": 5476,
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    "THIRD_PARTY_LICENSES/three.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "THIRD_PARTY_LICENSES/tzdata-LICENSE": {
+      "bytes": 625,
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+    },
+    "THIRD_PARTY_LICENSES/tzdata-LICENSE_APACHE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     "tools/audit_macos_runtime.py": {
       "bytes": 1276,

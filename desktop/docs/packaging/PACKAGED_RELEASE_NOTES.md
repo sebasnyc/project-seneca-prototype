@@ -1,3 +1,10 @@
+# Seneca 0.16.10
+
+- Fixed **Start study block** so triggering a block from **Today** or the companion menu opens **Today**, reveals the live focus timer & active task card, and lets you pause/resume cleanly.
+- Wired **Quizzes** (FSRS queue, citation-grounded Edge Function quiz generator, Weak Topics drill, and offline review sync) into the Home sidebar.
+- Added **Import BibTeX / RIS citations…** in Second Brain notes and **Sync with Phone (E2EE Vault)** in **Settings → Account**.
+- Updated official release staging to attach built Android `.apk` packages alongside Windows and macOS installers.
+
 # Seneca 0.16.9
 
 - Added the **Quiz Engine & FSRS** workflow across web and mobile (Supabase Edge Function generation, chunk-cited questions in `mcq`, `short`, `cloze`, and `true_false` formats, Weak Topics view, and full offline review sync).

@@ -15,6 +15,10 @@ on:
         type: choice
         default: preview
         options: [preview, stable]
+      android_run:
+        description: Optional finished Android package run ID
+        required: false
+        type: string
 permissions:
   actions: read
   contents: write
@@ -85,5 +89,21 @@ jobs:
             (cd release && sha256sum "$archive") > "release/SHA256SUMS-macOS-$arch.txt"
             assets+=("release/$archive" "release/SHA256SUMS-macOS-$arch.txt")
           done
+          android_run="${{ inputs.android_run }}"
+          if [[ -z "$android_run" ]]; then
+            android_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow android-package.yml --commit "$sha" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)
+          fi
+          if [[ -z "$android_run" ]]; then
+            android_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow android-package.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)
+          fi
+          if [[ -n "$android_run" ]]; then
+            mkdir -p packages/android
+            if gh run download "$android_run" --repo "$GITHUB_REPOSITORY" --name seneca-android --dir packages/android; then
+              find packages/android -type f \( -name "Seneca-*-Android.apk" -o -name "Seneca-*-Android.apk.sha256" \) -exec cp --target-directory=release {} +
+              for f in release/Seneca-*-Android.apk release/Seneca-*-Android.apk.sha256; do
+                [[ -f "$f" ]] && assets+=("$f")
+              done
+            fi
+          fi
           gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft "${channel_args[@]}" \
             --title "$title" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."

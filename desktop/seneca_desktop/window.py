@@ -54,7 +54,7 @@ class CompanionWindow(QWidget):
         self.local_search=None;self.weekly=None;self.comfort=None;self.preferences=None;self.about=None;self.brain=None;self.school=None;self.personal=None;self.class_quiet=False
         from .perching import TaskbarReader
         self.taskbar_reader=TaskbarReader()
-        self.today=None;self.opportunities=None;self.engineering=None;self.syllabus=None;self.backups=None;self.global_help=None;self.teach=None;self.learning=None;self.group=None;self.pilot=None
+        self.today=None;self.quizzes=None;self.opportunities=None;self.engineering=None;self.syllabus=None;self.backups=None;self.global_help=None;self.teach=None;self.learning=None;self.group=None;self.pilot=None
         self.home=None;self.quick=None;self.capture_strip=None;self.workspace_view=None;self.workspace_model=None;self.security=None;self.setup=None;self.focus_task=None;self.focus_context=None;self.setup_prompted=False
         self._restoring_profile=True
         self.ready = False
@@ -313,6 +313,8 @@ class CompanionWindow(QWidget):
         section = section if section in home.destinations else home.section
         if section == 'Classes':
             self.open_courses()
+        elif section == 'Quizzes':
+            self.open_quizzes()
         elif section == 'Chat':
             self.open_study()
         elif section == 'Calendar':
@@ -328,6 +330,13 @@ class CompanionWindow(QWidget):
         from .today_page import TodayPage
         if self.today is None:self.today=TodayPage(self)
         self.home_window().show_page('Today', self.today)
+
+    def open_quizzes(self):
+        from .quizzes_page import QuizzesPage
+        if self.quizzes is None:
+            self.quizzes = QuizzesPage(self)
+        self.quizzes.refresh()
+        self.home_window().show_page('Quizzes', self.quizzes)
 
     def open_opportunities(self):
         from .opportunity_page import OpportunitiesPage
@@ -843,9 +852,13 @@ class CompanionWindow(QWidget):
         actions = {'calendar': self.open_school, 'capture': self.open_capture, 'class': self.add_class}
         actions.get(suggestion.action, self.open_today)()
 
-    def start_study_block(self, *, from_nudge=False):
+    def start_study_block(self, _checked=False, *, from_nudge=False):
         study = self.ensure_study()
         if study.focus.clock.started is not None:
+            self.open_today()
+            study.focus.show()
+            if self.today is not None:
+                self.today.refresh()
             return
         plan = self.workspace().daily_plan(25)
         block = plan[0] if plan else None
@@ -855,6 +868,10 @@ class CompanionWindow(QWidget):
             self.focus_task = {**block, 'id': key()}
         self.block_origin = 'nudge' if from_nudge else 'manual'
         study.focus.toggle()
+        self.open_today()
+        study.focus.show()
+        if self.today is not None:
+            self.today.refresh()
 
     def record_focus(self):
         if not self.study:return

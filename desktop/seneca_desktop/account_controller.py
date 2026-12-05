@@ -4,7 +4,7 @@ import sys
 
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QApplication, QLabel, QMessageBox, QPushButton
+from PySide6.QtWidgets import QApplication, QInputDialog, QLabel, QLineEdit, QMessageBox, QPushButton
 
 from .account_client import AccountClient, SessionEnded
 from .daily_extras import apply_scale
@@ -66,6 +66,10 @@ class AccountController(QObject):
         study = QPushButton('Cloud Study')
         study.clicked.connect(lambda: self.open_study(window))
         layout.addWidget(study)
+        phone_sync = QPushButton('Sync with Phone (E2EE Vault)')
+        phone_sync.setEnabled(self.store is not None)
+        phone_sync.clicked.connect(lambda: self.sync_phone_vault(window))
+        layout.addWidget(phone_sync)
         if self.client.site:
             manage = QPushButton('Manage account on the website')
             manage.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(self.client.site).resolved(QUrl('/account'))))
@@ -212,3 +216,54 @@ class AccountController(QObject):
                     self.study_status.emit('The item changed on another device and was kept.')
                 else:
                     self.study_status.emit('Cloud Study is up to date.')
+
+    def sync_phone_vault(self, window):
+        if not self.owner or not self.client.session:
+            QMessageBox.information(window, 'Phone Sync', 'Sign in to your Seneca account first.')
+            return
+        passphrase, ok = QInputDialog.getText(
+            window,
+            'Phone E2EE Sync Vault',
+            'Enter your sync passphrase (at least 10 characters; same passphrase as mobile):',
+            QLineEdit.EchoMode.Password,
+        )
+        if not ok or not passphrase:
+            return
+        try:
+            from .phone_sync import PhoneSyncClient
+            client = PhoneSyncClient(self.client, device_name='desktop-' + sys.platform)
+            key = client.ensure_vault(passphrase)
+            ws = (self.profile.data or {}).get('workspace', {})
+            records = []
+            for subj in ws.get('subjects', []):
+                records.append(('subject', subj['id'], {'id': subj['id'], 'name': subj['name']}, None))
+            for note in ws.get('brain_notes', []):
+                records.append(('note', note['id'], {
+                    'id': note['id'],
+                    'title': note.get('title', 'Untitled'),
+                    'body': note.get('body', ''),
+                    'subject': note.get('subject'),
+                    'topic': note.get('topic'),
+                    'tags': note.get('tags', []),
+                    'created_at': note.get('created_at', ''),
+                    'updated_at': note.get('updated_at', ''),
+                }, note.get('updated_at')))
+            for deck in ws.get('decks', []):
+                records.append(('deck', deck['id'], {
+                    'id': deck['id'],
+                    'name': deck.get('name', 'Deck'),
+                    'kind': deck.get('kind', 'flashcards'),
+                    'items': deck.get('items', []),
+                    'subject': deck.get('subject'),
+                    'topic': deck.get('topic'),
+                    'key_reviewed': bool(deck.get('key_reviewed', False)),
+                }, None))
+            pushed = client.sync_workspace_records(key, records)
+            pulled = client.pull_encrypted(since_seq=0, limit=200)
+            QMessageBox.information(
+                window,
+                'Phone E2EE Sync Complete',
+                f'Encrypted & pushed {pushed} record(s); {len(pulled)} encrypted vault record(s) on server.',
+            )
+        except Exception as exc:
+            QMessageBox.warning(window, 'Phone Sync Failed', str(exc))

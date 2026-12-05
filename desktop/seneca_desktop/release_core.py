@@ -24,7 +24,9 @@ REQUIRED.update({'docs/guides/SECOND_BRAIN.md', 'THIRD_PARTY_LICENSES/Notebook-W
                  'seneca_desktop/web/notebook/notebook.css'})
 REQUIRED.update({'seneca_desktop/opportunity_core.py', 'seneca_desktop/opportunity_page.py',
                  'seneca_desktop/account_client.py', 'seneca_desktop/account_controller.py',
-                 'seneca_desktop/sync_store.py', 'seneca_desktop/companion_hud.py'})
+                 'seneca_desktop/sync_store.py', 'seneca_desktop/companion_hud.py',
+                 'seneca_desktop/fsrs.py', 'seneca_desktop/phone_sync.py',
+                 'seneca_desktop/citations_bib.py', 'seneca_desktop/quizzes_page.py'})
 SKIP={'.venv','node_modules','__pycache__','.git','build','dist','.next','.vercel','.temp','.branches'}
 MANIFEST='RELEASE_MANIFEST.json'
 

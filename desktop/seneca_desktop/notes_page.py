@@ -179,6 +179,7 @@ class NotesPane(QWidget):
         self.menu_button(ll, 'Library actions', [
             ('Import Markdown files…', self.import_markdown),
             ('Import Obsidian vault…', self.import_vault),
+            ('Import BibTeX / RIS citations…', self.import_citations),
             ('Export Markdown ZIP…', self.export_vault),
             ('Encrypted sync…', lambda: self.owner.open_pilot(page=3)),
             ('Capture inbox', lambda: self.owner.open_learning('inbox', self.scope.currentData())),
@@ -274,6 +275,47 @@ class NotesPane(QWidget):
 
     def toggle_preview(self):
         self.preview_toggle.setText('Live preview' if self.body.toggle_preview() else 'Markdown')
+
+    def import_citations(self):
+        note = self.active_note()
+        if not note:
+            self.status.setText('Open or create a note first before importing citations.')
+            return
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            'Import BibTeX or RIS Citations',
+            '',
+            'Citation files (*.bib *.ris *.txt);;All files (*)',
+        )
+        if not path:
+            raw, ok = QInputDialog.getMultiLineText(
+                self,
+                'Paste BibTeX or RIS',
+                'Paste one or more BibTeX (@article{...}) or RIS (TY  - ...) entries:',
+            )
+            if not ok or not raw.strip():
+                return
+            source = raw
+        else:
+            source = Path(path).read_text(encoding='utf-8', errors='replace')
+        from .citations_bib import format_citation_ref, parse_bibtex, parse_ris
+        entries = parse_bibtex(source)
+        if not entries:
+            entries = parse_ris(source)
+        if not entries:
+            self.status.setText('No valid BibTeX or RIS citations found.')
+            return
+        refs = '\n'.join(format_citation_ref(e) for e in entries)
+        inline = ' '.join(format_citation_ref(e, style='inline') for e in entries)
+        current = self.body.toPlainText().rstrip()
+        addition = f'{inline}\n\n## References\n{refs}' if '## References' not in current else f'{inline}\n{refs}'
+        updated = (current + '\n\n' + addition).lstrip()
+        if len(updated) > 500000:
+            self.status.setText('Note is too large to append citations.')
+            return
+        self.body.setPlainText(updated)
+        self.save()
+        self.status.setText(f'Imported {len(entries)} citation(s).')
 
     def follow_wiki(self, title):
         note = self.active_note()

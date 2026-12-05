@@ -56,7 +56,19 @@ class TodayPage(QWidget):
         body.addLayout(actions)
         layout.addWidget(card)
 
-        card, body = workspace_card('Today’s timeline')
+        self.focus_card, focus_body = workspace_card('Active study block')
+        self.focus_status = self.label(focus_body)
+        focus_actions = QHBoxLayout()
+        self.focus_toggle_btn = PrimaryButton('Pause')
+        self.focus_toggle_btn.clicked.connect(lambda: self.owner.ensure_study().focus.toggle())
+        focus_actions.addWidget(self.focus_toggle_btn)
+        focus_reset_btn = QPushButton('End / Reset')
+        focus_reset_btn.clicked.connect(lambda: self.owner.ensure_study().focus.reset_clock())
+        focus_actions.addWidget(focus_reset_btn)
+        focus_actions.addStretch()
+        focus_body.addLayout(focus_actions)
+        layout.addWidget(self.focus_card)
+        self.focus_card.hide()
         self.timeline, self.timeline_empty = self.list_and_empty(body, 'Nothing scheduled today.')
         self.timeline.itemActivated.connect(self.open_timeline)
         layout.addWidget(card)
@@ -108,6 +120,8 @@ class TodayPage(QWidget):
         self.timer = QTimer(self)
         self.timer.setInterval(60000)
         self.timer.timeout.connect(self.refresh)
+        focus = owner.ensure_study().focus
+        focus.service.changed.connect(self.refresh_focus_banner)
 
     def label(self, layout, text=""):
         label = role(QLabel(text), 'reading')
@@ -242,10 +256,26 @@ class TodayPage(QWidget):
         self.captured.setVisible(bool(captures))
         self.captured_empty.setVisible(not captures)
 
+    def refresh_focus_banner(self):
+        focus = self.owner.ensure_study().focus
+        running = focus.clock.started is not None
+        secs = focus.seconds()
+        paused_mid = (not running) and (0 < secs < focus.clock.duration)
+        if not running and not paused_mid:
+            self.focus_card.hide()
+            return
+        task = getattr(self.owner, 'focus_task', None) or {}
+        label = task.get('name') or '25-minute focus block'
+        state_word = 'Running' if running else 'Paused'
+        self.focus_status.setText(f"{state_word} · {label} · {secs // 60:02d}:{secs % 60:02d} left")
+        self.focus_toggle_btn.setText('Pause' if running else 'Resume')
+        self.focus_card.show()
+
     def refresh(self):
         now = datetime.now().astimezone()
         data = self.owner.workspace().data
         self.summary.setText(now.strftime('%A, %B %d'))
+        self.refresh_focus_banner()
         self.owner.home_window().refresh_streak(now)
         from . import __version__
         profile = self.owner.profile

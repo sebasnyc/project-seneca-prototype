@@ -147,30 +147,34 @@ class PhoneSyncClient:
             raise RuntimeError("Sign in to sync.")
         return str(token)
 
+    def _request(self, path: str, data: Any = None, extra_headers: dict[str, str] | None = None) -> Any:
+        method = "POST" if data is not None else "GET"
+        try:
+            return self.account.request(path, data=data, method=method, token=self._token())
+        except TypeError:
+            # AccountClient.request(path, data=None, token=None, form=False) infers POST from non-None data.
+            return self.account.request(path, data=data, token=self._token())
+
     def get_vault(self) -> dict[str, Any] | None:
-        rows = self.account.request(
-            "/rest/v1/vaults?select=salt,kdf,check_nonce,check_ciphertext",
-            method="GET",
-            token=self._token(),
-        )
+        rows = self._request("/rest/v1/vaults?select=salt,kdf,check_nonce,check_ciphertext")
         if isinstance(rows, list) and rows:
             return rows[0]
         return None
 
     def create_vault(self, vault: VaultPayload) -> None:
-        self.account.request(
-            "/rest/v1/vaults",
-            data=vault.to_dict(),
-            method="POST",
-            token=self._token(),
-        )
+        self._request("/rest/v1/vaults", data=vault.to_dict())
 
     def ensure_vault(self, passphrase: str) -> bytes:
         existing = self.get_vault()
         if existing is not None:
             return unlock_vault(passphrase, existing)
         vault, key = create_vault(passphrase)
-        self.create_vault(vault)
+        try:
+            self.create_vault(vault)
+        except Exception:
+            # Empty 201 JSON parse on minimal response still creates vault on server; confirm via get_vault.
+            if self.get_vault() is None:
+                raise
         return key
 
     def push_encrypted(self, rows: list[dict[str, Any]]) -> None:
@@ -184,7 +188,7 @@ class PhoneSyncClient:
             f"?select=kind,id,updated_at,deleted,nonce,ciphertext,seq,device"
             f"&seq=gt.{int(since_seq)}&order=seq.asc&limit={int(limit)}"
         )
-        rows = self.account.request(path, method="GET", token=self._token())
+        rows = self._request(path)
         return list(rows or [])
 
     def sync_workspace_records(
