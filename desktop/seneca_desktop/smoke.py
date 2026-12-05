@@ -83,9 +83,9 @@ class NativeSmoke(QObject):
                     return
                 assert state['sound'] is False
                 assert render['transparent'] and render['calls'] > 0
-                assert self.window.layout().count()==1 and self.window.nudge_dot.isHidden()
-                assert not self.window.controls.isVisible()
-                self.mark('avatar-only transparent window; the companion menu and suggestion indicator start closed')
+                assert self.window.hud.isVisible() and self.window.hud.y() > self.window.web.geometry().bottom()
+                assert self.window.nudge_dot.isHidden() and not self.window.controls.isVisible()
+                self.mark('the transparent avatar has a separate HUD below it; the menu and suggestion indicator start closed')
                 self.window.set_attention(False)
                 assert state['automatic'] is True
                 self.window.set_focused(True)
