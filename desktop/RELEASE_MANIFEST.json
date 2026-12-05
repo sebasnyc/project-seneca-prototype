@@ -3244,8 +3244,8 @@
       "sha256": "73d1467eeeaa3d61e26b06572a953fb5b06e91ca564145cfff7bf7c42e5de2ae"
     },
     "seneca_desktop/support_smoke.py": {
-      "bytes": 10156,
-      "sha256": "0215d6034da563fd73e0c08abc54ed10861c8b8fc6cdc88a8e846fae862abaa4"
+      "bytes": 10195,
+      "sha256": "a404e08eaf20f21623b1b901230205098357df1cae584599c507bba6e74bbc37"
     },
     "seneca_desktop/syllabus_window.py": {
       "bytes": 10096,
