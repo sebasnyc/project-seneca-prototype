@@ -1,9 +1,9 @@
-# Seneca 0.16.10
+# Seneca 0.17.0
 
-- Fixed **Start study block** so triggering a block from **Today** or the companion menu opens **Today**, reveals the live focus timer & active task card, and lets you pause/resume cleanly.
-- Wired **Quizzes** (FSRS queue, citation-grounded Edge Function quiz generator, Weak Topics drill, and offline review sync) into the Home sidebar.
-- Added **Import BibTeX / RIS citations…** in Second Brain notes and **Sync with Phone (E2EE Vault)** in **Settings → Account**.
-- Updated official release staging to attach built Android `.apk` packages alongside Windows and macOS installers.
+- Clear **STEM notation rendering** across math, chemistry (`\ce{2H2 + O2 -> 2H2O}`, `\pu{9.8 m/s^2}`, ionic charges, equilibrium arrows), and physics (`\ket{\psi}`, `\bra`, `\braket`, `\hbar`, `\dv`, `\pdv`, `\vec`, `\nabla`, vectors, isotopes, stacked fractions) on desktop Chat, desktop Quizzes, mobile KaTeX, and web `/study`.
+- Fixed **Start study block** so triggering a block opens **Today** when needed, reveals the live **Active study block** banner, and keeps timer controls visible.
+- Wired **Quizzes** (FSRS queue, citation-grounded Edge Function quiz generator, Weak Topics drill, and offline sync) into Home, **Import BibTeX / RIS citations…** into Second Brain notes, and **Sync with Phone (E2EE Vault)** into **Settings → Account**.
+- Updated official release staging to attach the built Android `.apk` alongside Windows and macOS installers.
 
 # Seneca 0.16.9
 

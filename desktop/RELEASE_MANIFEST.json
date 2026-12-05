@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.10",
+  "version": "0.17.0",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -716,8 +716,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 6356,
-      "sha256": "3d5ebb3070e2651eca9f0de9e16a1eff6cbdff8821caacb0b90b737ce4524d28"
+      "bytes": 6632,
+      "sha256": "ea4698d5fb310399f23b46739d22c6468c0c37490f8f4eb2622b864dd39910af"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 6996,
@@ -764,12 +764,12 @@
       "sha256": "6d028b3a6f483c15aae722c81168ff938941a3e0a85a63547878243b5ed075ec"
     },
     "installer/Seneca.iss": {
-      "bytes": 2371,
-      "sha256": "7de1aa28fef7788efd6237540ad9698548251f2f41cb65239f3feefb17e91868"
+      "bytes": 2370,
+      "sha256": "e3fd951b94afcc6222f658a21f570e6c800c03b71bb6d2e3059fd1976731f7cd"
     },
     "installer/version_info.txt": {
-      "bytes": 743,
-      "sha256": "ce390f33cfa6cbfa3c7c3fd1c75514a6508e9870f8bcb9c6c4e5b13513717b01"
+      "bytes": 739,
+      "sha256": "13399e8e43bfc06c0af8189053dd31fef5e60a72e1c68d2de3f4e149bb745873"
     },
     "LICENSE.md": {
       "bytes": 4975,
@@ -784,12 +784,12 @@
       "sha256": "139e8f76cdebcf290846f1f98cbd62e683fb4d6245da8d9cf62d579e8b044534"
     },
     "package-lock.json": {
-      "bytes": 26801,
-      "sha256": "6f438dd1931058bd74af6c3912c597c2132921478d2b56cce38a8cf084b9b8b6"
+      "bytes": 26799,
+      "sha256": "d49017213405ae5a8ef8e41f67adf9de2a0a25ecaa5c1ad6da1556c5e5f3b4e1"
     },
     "package.json": {
-      "bytes": 1261,
-      "sha256": "359a84858519dac2c52882c3139354f05d1a98ef191b49336e8d997f792e5561"
+      "bytes": 1260,
+      "sha256": "77be6b3e59afdc4efd858f9692f68ec58838624953ad152b4de418f4e614346d"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2688,8 +2688,8 @@
       "sha256": "597325e54d368d8eba42bef12547aff6a30901d3a9025d7f2c0e432b743af0ad"
     },
     "seneca_desktop/__init__.py": {
-      "bytes": 90,
-      "sha256": "164a159013fac3e6943891977073425c69bb5b225969ace94fb7289d7dacd167"
+      "bytes": 89,
+      "sha256": "5c53847cc11efc49c4f6bd4a32f62062ca13a86995d1b6a46e4832109f227be1"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,
@@ -2960,8 +2960,8 @@
       "sha256": "7c918fe0f0f14276d9f84f712455b16ebc3896fa183107cd208ca33ee47af380"
     },
     "seneca_desktop/math_render.py": {
-      "bytes": 4004,
-      "sha256": "96b2ac95b58b28b2686676b068d149c722b6878fa51310f1a3d64dfe3ec4f503"
+      "bytes": 5392,
+      "sha256": "5e6dea5502e5ce0b8969bab0576fe50478b21bb00a66537eed2d36bf214c69b8"
     },
     "seneca_desktop/meeting_form.py": {
       "bytes": 3513,
@@ -3064,16 +3064,16 @@
       "sha256": "4f9f1161d55daa476e19ae5319f00241e6202c22c96517718c1d409c8d69d661"
     },
     "seneca_desktop/quizzes_page.py": {
-      "bytes": 22272,
-      "sha256": "749bfe7890cc3a4821dade737ba1a3df914d4bca5a9b90502359098b5966f31f"
+      "bytes": 22613,
+      "sha256": "96832a3fe5ab4eca821749a72c4d9be273ed9cf97581af3cbe5fe8a5b29dd095"
     },
     "seneca_desktop/release_core.py": {
       "bytes": 9289,
       "sha256": "f6a56cac78506b5be9bbcfe3e87b2edbfdf645303e438d6c9cfae07bbebbeb79"
     },
     "seneca_desktop/response_format.py": {
-      "bytes": 6022,
-      "sha256": "bc7883e448f7f2bf58609ffd2be5d90a5a88d6c9ac18d6ef1584448bc6093ef7"
+      "bytes": 10114,
+      "sha256": "8b6130611b16538624d6d2bd2da31a510ac2df9cd683ad00c794dcddf8b44688"
     },
     "seneca_desktop/saved_state.py": {
       "bytes": 2640,
@@ -3456,8 +3456,8 @@
       "sha256": "d1684c4b3a0c295add022e9f4d29166bc5273ee35410ffc065c3be058f8fe041"
     },
     "tests/test_math_render.py": {
-      "bytes": 3912,
-      "sha256": "9cf4a366e789d9fc2aec57345cea7e2c969969ad3a6ad1360e2f7e4cefe12de1"
+      "bytes": 4231,
+      "sha256": "fb7c1d2a97a7d6d8dd292991e7961b9dfbf2ab81e35dbf4d530b379f64e40786"
     },
     "tests/test_native_core.py": {
       "bytes": 4165,
@@ -3520,8 +3520,8 @@
       "sha256": "ad79d3c1a101e0886e08a6d942ac733dd78802bc528ab4c3f1fec8bacfdfb166"
     },
     "tests/test_response_format.py": {
-      "bytes": 2369,
-      "sha256": "2ca8873ecac6359c63987a0dc2fda3c5195b52662e8a66b2ff051561eb73e672"
+      "bytes": 2995,
+      "sha256": "9995a84b62fa216af9f3c2cbe2a75a19b3527f058f9964b2dae7368ee29faed2"
     },
     "tests/test_second_brain_school.py": {
       "bytes": 11010,

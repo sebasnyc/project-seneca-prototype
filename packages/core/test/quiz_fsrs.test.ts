@@ -258,3 +258,18 @@ test('End-to-end: pick 3 notes -> quiz generated -> played offline -> review que
 
   assert.equal(gradeQuizAnswer(bundle.questions[3], 'true'), true);
 });
+
+import { renderInline, renderNote } from '../src/index.ts';
+
+test('STEM rendering handles mathematics, chemistry \\ce/\\pu, and physics bra-ket cleanly', () => {
+  const chem = renderInline(r'Combustion: \ce{2H2 + O2 -> 2H2O}, equilibrium \ce{N2 + 3H2 <=> 2NH3}');
+  assert.ok(chem.includes('katex'), 'Expected KaTeX output for chemistry');
+  assert.ok(!chem.includes('\\ce{'), 'Raw \\ce should be expanded');
+
+  const phys = renderInline(r'State $\ket{\psi} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})$, $\dv{x}{t}$, $g = \pu{9.8 m/s^2}$');
+  assert.ok(phys.includes('katex'), 'Expected KaTeX output for physics');
+  assert.ok(!phys.includes('\\ket{'), 'Raw \\ket should be expanded by KaTeX macros');
+
+  const note = renderNote('# Schrodinger\n\n$$\ni\\hbar \\pdv{\\psi}{t} = \\hat{H}\\ket{\\psi}\n$$');
+  assert.ok(note.includes('katex-display'), 'Expected display math block');
+});

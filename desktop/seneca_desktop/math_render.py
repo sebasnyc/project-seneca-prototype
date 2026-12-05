@@ -21,6 +21,34 @@ class MathAsset:
     height: int
 
 
+def _normalize_mathtext(source):
+    tex = re.sub(r'\\boxed\b', r'\\mathdefault', source)
+    tex = re.sub(r'\\(?:tfrac|frac)\b', r'\\dfrac', tex)
+    tex = re.sub(r'\\(?:displaystyle|textstyle)\b', '', tex)
+    tex = re.sub(r'\\text\{([^{}]+)\}', r'\\mathrm{\1}', tex)
+    tex = re.sub(r'\\degree\b', r'^{\\circ}', tex)
+    tex = re.sub(r'\\(?:Angstrom|AA)\b', r'\\mathrm{A}', tex)
+    tex = re.sub(r'\\unit\{([^{}]+)\}', r'\\,\\mathrm{\1}', tex)
+    tex = re.sub(r'\\ket\{([^{}]+)\}', r'\\left|\1\\right\\rangle', tex)
+    tex = re.sub(r'\\bra\{([^{}]+)\}', r'\\left\\langle \1\\right|', tex)
+    tex = re.sub(r'\\braket\{([^{}]+)\}', r'\\left\\langle \1\\right\\rangle', tex)
+    tex = re.sub(r'\\dv\{([^{}]+)\}\{([^{}]+)\}', r'\\dfrac{\\mathrm{d}\1}{\\mathrm{d}\2}', tex)
+    tex = re.sub(r'\\pdv\{([^{}]+)\}\{([^{}]+)\}', r'\\dfrac{\\partial \1}{\\partial \2}', tex)
+
+    def _expand_ce(m):
+        body = m.group(1).strip()
+        body = body.replace('<=>', r' \leftrightarrow ').replace('<->', r' \leftrightarrow ')
+        body = body.replace('->', r' \rightarrow ').replace('<-', r' \leftarrow ')
+        body = re.sub(r'\s+\*\s+', r' \\cdot ', body)
+        body = re.sub(r'\^(\d*[+-])', r'^{\1}', body)
+        body = re.sub(r'([A-Za-z\])])(\d+)', r'\1_{\2}', body)
+        return re.sub(r'(?<![A-Za-z])([A-Z][a-z]?)', r'\\mathrm{\1}', body)
+
+    tex = re.sub(r'\\ce\{([^{}]+)\}', _expand_ce, tex)
+    tex = re.sub(r'\\pu\{([^{}]+)\}', lambda m: r'\mathrm{' + m.group(1).replace('*', r' \cdot ') + '}', tex)
+    return tex
+
+
 class MathImages:
     MAX_IMAGES=200
     MAX_BYTES=16*1024*1024
@@ -58,9 +86,7 @@ class MathImages:
                 self._prepare()
                 # Cosmetic TeX wrappers unsupported by MathText do not change
                 # the expression. Other unsupported notation uses text fallback.
-                tex=re.sub(r'\\boxed\b',r'\\mathdefault',source)
-                tex=re.sub(r'\\(?:tfrac|frac)\b',r'\\dfrac',tex)
-                tex=re.sub(r'\\(?:displaystyle|textstyle)\b','',tex)
+                tex = _normalize_mathtext(source)
                 vector=self._vector.parse('$'+tex+'$',dpi=144,prop=self._font)
                 if not all(math.isfinite(v) for v in [vector.width,vector.height]):return None
                 if not 0<vector.width<=self.MAX_WIDTH or not 0<vector.height<=self.MAX_HEIGHT:return None

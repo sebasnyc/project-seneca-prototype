@@ -6,7 +6,7 @@ import { renderNote, renderInline } from '@seneca/core';
 import { KATEX_CSS } from '../lib/katexCss.gen';
 import { c } from '../lib/theme';
 
-const HAS_MATH = /\$|\\\(|\\\[/;
+const HAS_MATH = /\$|\\\(|\\\[|\\(?:ce|pu)\{/;
 
 const page = (body: string, inline: boolean) => `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">

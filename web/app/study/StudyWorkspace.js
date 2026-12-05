@@ -5,10 +5,10 @@ import {
   computeWeakTopics,
   createInitialCardState,
   dailyQuizQueue,
-  formatMathDisplay,
   gradeQuizAnswer,
   parseBibtexQuick,
   scheduleFSRS,
+  splitStemSegments,
 } from '../../lib/quiz';
 
 const STORAGE_KEY = 'seneca_web_quiz_cache_v1';
@@ -30,21 +30,64 @@ function writeCache(state) {
   } catch {}
 }
 
-function MathRichText({ text }) {
-  const formatted = formatMathDisplay(text);
-  const parts = formatted.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+function StemAstNodes({ nodes }) {
   return (
-    <span>
-      {parts.map((part, idx) => {
-        if ((part.startsWith('$$') && part.endsWith('$$')) || (part.startsWith('$') && part.endsWith('$'))) {
-          const inner = part.replace(/^\$\$?|\$\$?$/g, '');
+    <>
+      {nodes.map((node, i) => {
+        if (node.type === 'text') return <React.Fragment key={i}>{node.value}</React.Fragment>;
+        if (node.type === 'sup') return <sup key={i} className="stem-sup"><StemAstNodes nodes={node.inner} /></sup>;
+        if (node.type === 'sub') return <sub key={i} className="stem-sub"><StemAstNodes nodes={node.inner} /></sub>;
+        if (node.type === 'frac') {
           return (
-            <code key={idx} className="math-pill">
-              {inner}
-            </code>
+            <span key={i} className="stem-frac">
+              <span className="stem-num"><StemAstNodes nodes={node.num} /></span>
+              <span className="stem-den"><StemAstNodes nodes={node.den} /></span>
+            </span>
           );
         }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
+        if (node.type === 'sqrt') {
+          return (
+            <span key={i} className="stem-sqrt">
+              <span aria-hidden="true">√</span>
+              <span className="stem-radicand"><StemAstNodes nodes={node.inner} /></span>
+            </span>
+          );
+        }
+        if (node.type === 'vec' || node.type === 'hat' || node.type === 'bar' || node.type === 'dot' || node.type === 'ddot') {
+          const mark = node.type === 'vec' ? '→' : node.type === 'hat' ? '^' : node.type === 'bar' ? '¯' : node.type === 'ddot' ? '¨' : '˙';
+          return (
+            <span key={i} className="stem-accent">
+              <span className="stem-accent-mark" aria-hidden="true">{mark}</span>
+              <span><StemAstNodes nodes={node.inner} /></span>
+            </span>
+          );
+        }
+        return null;
+      })}
+    </>
+  );
+}
+
+function MathRichText({ text }) {
+  const segments = splitStemSegments(text);
+  return (
+    <span className="stem-rich">
+      {segments.map((seg, idx) => {
+        if (seg.kind === 'display') {
+          return (
+            <span key={idx} className="math-block">
+              <StemAstNodes nodes={seg.ast} />
+            </span>
+          );
+        }
+        if (seg.kind === 'inline') {
+          return (
+            <span key={idx} className="math-pill">
+              <StemAstNodes nodes={seg.ast} />
+            </span>
+          );
+        }
+        return <React.Fragment key={idx}>{seg.value}</React.Fragment>;
       })}
     </span>
   );

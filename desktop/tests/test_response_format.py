@@ -36,3 +36,16 @@ class ResponseFormatTests(unittest.TestCase):
         self.assertIn(r'\unknowncommand',math_text(r'\unknowncommand{x}'))
         source='x'*6001;self.assertEqual(math_text(source),source)
         self.assertIn('last',response_html('$x$ '*150+'last'))
+
+    def test_chemistry_and_physics_notation(self):
+        from seneca_desktop.response_format import stem_rich_html
+        chem = response_html(r'Reaction: \ce{2H2 + O2 -> 2H2O} and \ce{SO4^2-}')
+        self.assertIn('2H₂ + O₂ → 2H₂O', chem)
+        self.assertIn('SO₄²⁻', chem)
+        self.assertNotIn(r'\ce{', chem)
+        phys = math_text(r'\ket{\psi}, \hbar \dv{x}{t}, \pu{9.8 m/s^2}')
+        self.assertIn('|ψ⟩', phys)
+        self.assertIn('ℏ', phys)
+        self.assertIn('9.8 m/s²', phys)
+        rich = stem_rich_html(r'$E = mc^{2} + x^{a+b}$')
+        self.assertIn('<sup>a+b</sup>', rich)

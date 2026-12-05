@@ -4,7 +4,7 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-prototype/releases)**
 
-Seneca 0.16.10 (built on 0.16.9) wires **Quizzes** (FSRS spaced-repetition player, Weak Topics drill, Edge Function generator, and offline review sync), **Import BibTeX / RIS citations…**, and **Sync with Phone (E2EE Vault)** directly into the desktop app UI, fixes **Start study block** so triggering a block opens **Today** with a live active timer banner, and attaches Android APKs to official releases. [0.16.10 release notes](release-notes/0.16.10.md)
+Seneca 0.17.0 adds unified **math, chemistry, and physics STEM notation** (fractions, exponents/subscripts, `\ce{...}` reaction equations, ionic charges, `\pu{...}` units, `\bra`/`\ket`, `\hbar`, derivatives, and vectors) across desktop, mobile, and web `/study`, fixes **Start study block**, wires **Quizzes** (FSRS + Edge Function + Weak Topics), **BibTeX/RIS import**, and **E2EE Phone Sync** directly into the desktop app UI, and attaches the Android APK (`Seneca-0.17.0-Android.apk`) to official releases. [0.17.0 release notes](release-notes/0.17.0.md)
 
 Seneca 0.16.9 (built on 0.16.8) adds the **Quiz Engine & FSRS spaced repetition** suite (server-side Edge Function generation with chunk citations, `mcq`/`short`/`cloze`/`true_false` offline player & review sync, Weak Topics drill, desktop E2EE `phone_sync` bridge, and BibTeX/RIS citation import). [0.16.9 release notes](release-notes/0.16.9.md)
 

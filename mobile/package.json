@@ -1,6 +1,6 @@
 {
   "name": "seneca-mobile",
-  "version": "0.17.0-beta.1",
+  "version": "0.17.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

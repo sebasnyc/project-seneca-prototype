@@ -585,3 +585,16 @@ body:has(.study-shell) header nav div > a { display: none; }
 .muted-meta { font-size: 0.85rem; opacity: 0.75; }
 .err-text { color: #b91c1c; font-weight: 600; }
 .sync-msg { font-size: 0.85rem; color: #0f766e; margin: 0.25rem 0; }
+
+/* STEM (Math, Chemistry, Physics) notation styling */
+.stem-rich { line-height: 1.65; }
+.math-pill { display: inline-block; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; padding: 0.08rem 0.35rem; border-radius: 5px; background: rgba(15, 118, 110, 0.09); margin: 0 0.08rem; vertical-align: baseline; }
+.math-block { display: block; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; text-align: center; padding: 0.65rem 0.9rem; margin: 0.55rem 0; border-radius: 8px; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(128,128,128,0.25); overflow-x: auto; }
+.stem-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.18rem; line-height: 1.1; font-size: 0.88em; }
+.stem-frac .stem-num { padding: 0 0.2rem 0.08rem; border-bottom: 1.5px solid currentColor; }
+.stem-frac .stem-den { padding: 0.08rem 0.2rem 0; }
+.stem-sup, .stem-sub { font-size: 0.74em; line-height: 0; }
+.stem-sqrt { display: inline-flex; align-items: baseline; }
+.stem-radicand { border-top: 1.4px solid currentColor; padding: 0 0.18rem; margin-left: 1px; }
+.stem-accent { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.9; vertical-align: baseline; }
+.stem-accent-mark { font-size: 0.68em; line-height: 0.75; }

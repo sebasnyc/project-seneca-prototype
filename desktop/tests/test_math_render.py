@@ -71,3 +71,10 @@ assert v.loadResource(2,QUrl('seneca-math:/1')) is None
 """
         result=subprocess.run([sys.executable,'-c',textwrap.dedent(code)],env={**os.environ,'QT_QPA_PLATFORM':('cocoa' if sys.platform=='darwin' else 'offscreen')},capture_output=True,text=True,timeout=90 if sys.platform=='darwin' else 30)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_chemistry_and_physics_render_to_images(self):
+        images=MathImages()
+        for expr in [r'\ce{2H2 + O2 -> 2H2O}', r'\ket{\psi}', r'i\hbar \pdv{\psi}{t}']:
+            rendered=images.render(expr)
+            self.assertIsNotNone(rendered, expr)
+            self.assertIn('seneca-math:/', rendered)

@@ -1,4 +1,4 @@
-// Shared client/server FSRS helpers, offline quiz grading, and BibTeX parser for SENECA web.
+// Shared client/server FSRS helpers, offline quiz grading, BibTeX parser, and STEM tokenizer for SENECA web.
 
 export const DEFAULT_FSRS_WEIGHTS = [
   0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031,
@@ -295,21 +295,209 @@ export function parseBibtexQuick(source) {
   return entries;
 }
 
-const GREEK = {
-  '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\delta': 'δ', '\\epsilon': 'ε',
-  '\\theta': 'θ', '\\lambda': 'λ', '\\mu': 'μ', '\\pi': 'π', '\\sigma': 'σ',
-  '\\phi': 'φ', '\\omega': 'ω', '\\Delta': 'Δ', '\\Sigma': 'Σ', '\\Omega': 'Ω',
-  '\\sum': '∑', '\\prod': '∏', '\\int': '∫', '\\infty': '∞', '\\approx': '≈',
-  '\\neq': '≠', '\\leq': '≤', '\\geq': '≥', '\\times': '×', '\\cdot': '·',
-  '\\rightarrow': '→', '\\to': '→', '\\Rightarrow': '⇒', '\\pm': '±', '\\partial': '∂',
+const STEM_SYMBOLS = {
+  '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\delta': 'δ', '\\epsilon': 'ε', '\\varepsilon': 'ε',
+  '\\zeta': 'ζ', '\\eta': 'η', '\\theta': 'θ', '\\iota': 'ι', '\\kappa': 'κ', '\\lambda': 'λ',
+  '\\mu': 'μ', '\\nu': 'ν', '\\xi': 'ξ', '\\pi': 'π', '\\rho': 'ρ', '\\sigma': 'σ',
+  '\\tau': 'τ', '\\upsilon': 'υ', '\\phi': 'φ', '\\varphi': 'φ', '\\chi': 'χ', '\\psi': 'ψ', '\\omega': 'ω',
+  '\\Gamma': 'Γ', '\\Delta': 'Δ', '\\Theta': 'Θ', '\\Lambda': 'Λ', '\\Xi': 'Ξ', '\\Pi': 'Π',
+  '\\Sigma': 'Σ', '\\Upsilon': 'Υ', '\\Phi': 'Φ', '\\Psi': 'Ψ', '\\Omega': 'Ω',
+  '\\hbar': 'ℏ', '\\nabla': '∇', '\\partial': '∂', '\\infty': '∞', '\\ell': 'ℓ',
+  '\\sum': '∑', '\\prod': '∏', '\\int': '∫', '\\oint': '∮', '\\iint': '∬',
+  '\\approx': '≈', '\\equiv': '≡', '\\propto': '∝', '\\sim': '∼', '\\neq': '≠', '\\ne': '≠',
+  '\\leq': '≤', '\\le': '≤', '\\geq': '≥', '\\ge': '≥', '\\ll': '≪', '\\gg': '≫',
+  '\\times': '×', '\\cdot': '·', '\\div': '÷', '\\pm': '±', '\\mp': '∓',
+  '\\rightarrow': '→', '\\to': '→', '\\leftarrow': '←', '\\leftrightarrow': '↔',
+  '\\rightleftharpoons': '⇌', '\\leftrightharpoons': '⇌',
+  '\\Rightarrow': '⇒', '\\Leftarrow': '⇐', '\\Leftrightarrow': '⇔',
+  '\\uparrow': '↑', '\\downarrow': '↓', '\\langle': '⟨', '\\rangle': '⟩',
+  '\\degree': '°', '\\circ': '°', '\\Angstrom': 'Å', '\\AA': 'Å', '\\ohm': 'Ω',
+  '\\in': '∈', '\\notin': '∉', '\\subset': '⊂', '\\subseteq': '⊆', '\\cup': '∪', '\\cap': '∩',
+  '\\forall': '∀', '\\exists': '∃', '\\neg': '¬', '\\land': '∧', '\\lor': '∨',
 };
 
-/** Converts inline LaTeX tokens into readable Unicode typography cleanly without raw HTML injection. */
+function readBracedArg(src, start) {
+  if (src[start] !== '{') {
+    return [src[start] ?? '', start + 1];
+  }
+  let depth = 0;
+  let i = start;
+  for (; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') {
+      depth--;
+      if (depth === 0) return [src.slice(start + 1, i), i + 1];
+    }
+  }
+  return [src.slice(start + 1), src.length];
+}
+
+function normalizeChemText(body) {
+  let out = String(body || '').trim();
+  out = out.replace(/<=>|<->/g, ' ⇌ ').replace(/->/g, ' → ').replace(/<-/g, ' ← ');
+  out = out.replace(/\s+\^\s+/g, ' ↑ ').replace(/\s+v(?=\s|$)/g, ' ↓ ').replace(/\s+\*\s+/g, '·');
+  out = out.replace(/([A-Za-z\])])(\d+)/g, '$1_{$2}');
+  out = out.replace(/\^(\d*[+-])/g, '^{$1}');
+  return out;
+}
+
+/**
+ * Parses a LaTeX math/chemistry/physics expression into an AST of nodes
+ * ({ type: 'text'|'sup'|'sub'|'frac'|'sqrt'|'vec'|'hat'|'bar'|'dot', ... })
+ * so React renders real fractions, exponents, subscripts, isotopes, and vectors safely.
+ */
+export function parseStemAst(input) {
+  let s = String(input ?? '').trim();
+  s = s.replace(/\\(?:left|right|bigl|bigr|displaystyle|textstyle)\b/g, '');
+  s = s.replace(/\\ce\{([^{}]+)\}/g, (_m, body) => normalizeChemText(body));
+  s = s.replace(/\\pu\{([^{}]+)\}/g, (_m, body) => normalizeChemText(body));
+
+  const nodes = [];
+  let i = 0;
+  const pushText = (t) => {
+    if (!t) return;
+    if (nodes.length && nodes[nodes.length - 1].type === 'text') nodes[nodes.length - 1].value += t;
+    else nodes.push({ type: 'text', value: t });
+  };
+
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === '\\') {
+      const m = s.slice(i).match(/^\\([A-Za-z]+)/);
+      if (m) {
+        const cmd = '\\' + m[1];
+        let nextIdx = i + cmd.length;
+        while (s[nextIdx] === ' ') nextIdx++;
+
+        if (cmd === '\\frac' || cmd === '\\dfrac' || cmd === '\\tfrac') {
+          const [num, i1] = readBracedArg(s, nextIdx);
+          let j = i1;
+          while (s[j] === ' ') j++;
+          const [den, i2] = readBracedArg(s, j);
+          nodes.push({ type: 'frac', num: parseStemAst(num), den: parseStemAst(den) });
+          i = i2;
+          continue;
+        }
+        if (cmd === '\\dv' || cmd === '\\pdv') {
+          const [num, i1] = readBracedArg(s, nextIdx);
+          let j = i1;
+          while (s[j] === ' ') j++;
+          const [den, i2] = readBracedArg(s, j);
+          const dSym = cmd === '\\pdv' ? '∂' : 'd';
+          nodes.push({ type: 'frac', num: parseStemAst(dSym + num), den: parseStemAst(dSym + den) });
+          i = i2;
+          continue;
+        }
+        if (cmd === '\\sqrt') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          nodes.push({ type: 'sqrt', inner: parseStemAst(inner) });
+          i = i1;
+          continue;
+        }
+        if (cmd === '\\bra') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          pushText('⟨');
+          nodes.push(...parseStemAst(inner));
+          pushText('|');
+          i = i1;
+          continue;
+        }
+        if (cmd === '\\ket') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          pushText('|');
+          nodes.push(...parseStemAst(inner));
+          pushText('⟩');
+          i = i1;
+          continue;
+        }
+        if (cmd === '\\braket') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          pushText('⟨');
+          nodes.push(...parseStemAst(inner));
+          pushText('⟩');
+          i = i1;
+          continue;
+        }
+        if (cmd === '\\vec' || cmd === '\\hat' || cmd === '\\bar' || cmd === '\\dot' || cmd === '\\ddot' || cmd === '\\overline') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          const kind = cmd === '\\overline' ? 'bar' : cmd.slice(1);
+          nodes.push({ type: kind, inner: parseStemAst(inner) });
+          i = i1;
+          continue;
+        }
+        if (cmd === '\\text' || cmd === '\\mathrm' || cmd === '\\mathbf' || cmd === '\\mathit' || cmd === '\\operatorname' || cmd === '\\boxed' || cmd === '\\unit') {
+          const [inner, i1] = readBracedArg(s, nextIdx);
+          if (cmd === '\\unit') pushText(' ');
+          nodes.push(...parseStemAst(inner));
+          i = i1;
+          continue;
+        }
+        if (STEM_SYMBOLS[cmd]) {
+          pushText(STEM_SYMBOLS[cmd]);
+          i += cmd.length;
+          continue;
+        }
+      }
+      if (s[i + 1] === ' ' || s[i + 1] === ',' || s[i + 1] === ';') {
+        pushText(' ');
+        i += 2;
+        continue;
+      }
+      pushText(s[i]);
+      i += 1;
+      continue;
+    }
+
+    if (ch === '^' || ch === '_') {
+      const [inner, i1] = readBracedArg(s, i + 1);
+      nodes.push({ type: ch === '^' ? 'sup' : 'sub', inner: parseStemAst(inner) });
+      i = i1;
+      continue;
+    }
+    if (ch === '{' || ch === '}') {
+      i += 1;
+      continue;
+    }
+    if (ch === '-' && s[i + 1] === '>') {
+      pushText('→');
+      i += 2;
+      continue;
+    }
+    pushText(ch);
+    i += 1;
+  }
+  return nodes;
+}
+
+const STEM_SPLIT_RE = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<![\\\w$])\$(?![\s$])[^$\n]+?(?<!\s)\$(?![\d$])|\\ce\{[^{}\n]+\}|\\pu\{[^{}\n]+\})/g;
+
+export function splitStemSegments(text) {
+  const raw = String(text ?? '');
+  return raw.split(STEM_SPLIT_RE).filter(Boolean).map((part) => {
+    if (part.startsWith('$$') && part.endsWith('$$')) {
+      return { kind: 'display', ast: parseStemAst(part.slice(2, -2)) };
+    }
+    if (part.startsWith('\\[') && part.endsWith('\\]')) {
+      return { kind: 'display', ast: parseStemAst(part.slice(2, -2)) };
+    }
+    if ((part.startsWith('$') && part.endsWith('$')) || (part.startsWith('\\(') && part.endsWith('\\)'))) {
+      const inner = part.startsWith('$') ? part.slice(1, -1) : part.slice(2, -2);
+      return { kind: 'inline', ast: parseStemAst(inner) };
+    }
+    if (part.startsWith('\\ce{') || part.startsWith('\\pu{')) {
+      return { kind: 'inline', ast: parseStemAst(part) };
+    }
+    return { kind: 'prose', value: part };
+  });
+}
+
 export function formatMathDisplay(text) {
   let out = String(text ?? '');
-  for (const [cmd, sym] of Object.entries(GREEK)) {
+  for (const [cmd, sym] of Object.entries(STEM_SYMBOLS)) {
     out = out.split(cmd).join(sym);
   }
+  out = out.replace(/\\ce\{([^{}]+)\}/g, (_m, b) => normalizeChemText(b));
+  out = out.replace(/\\pu\{([^{}]+)\}/g, (_m, b) => normalizeChemText(b));
   out = out.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)');
   out = out.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
   out = out.replace(/\\(?:text|mathrm|mathbf)\{([^}]+)\}/g, '$1');

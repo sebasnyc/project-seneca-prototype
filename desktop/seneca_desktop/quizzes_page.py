@@ -17,6 +17,7 @@ from .fsrs import (
     FSRSCardState, QuizQuestionRef, compute_weak_topics,
     create_initial_card_state, schedule_fsrs, daily_quiz_queue,
 )
+from .response_format import math_text, stem_rich_html
 from .theme import role, workspace_card
 from .ui.components import PrimaryButton, panel_layout
 
@@ -134,6 +135,7 @@ class QuizzesPage(QWidget):
         self.player_card, player_body = workspace_card('Quiz Player')
         self.player_meta = role(QLabel(), 'muted')
         self.player_stem = role(QLabel(), 'reading')
+        self.player_stem.setTextFormat(Qt.TextFormat.RichText)
         self.player_stem.setWordWrap(True)
         player_body.addWidget(self.player_meta)
         player_body.addWidget(self.player_stem)
@@ -149,6 +151,7 @@ class QuizzesPage(QWidget):
         player_body.addWidget(self.check_btn)
 
         self.feedback_label = role(QLabel(), 'reading')
+        self.feedback_label.setTextFormat(Qt.TextFormat.RichText)
         self.feedback_label.setWordWrap(True)
         player_body.addWidget(self.feedback_label)
 
@@ -159,6 +162,7 @@ class QuizzesPage(QWidget):
         cit_row.addStretch()
         player_body.addLayout(cit_row)
         self.citation_label = role(QLabel(), 'muted')
+        self.citation_label.setTextFormat(Qt.TextFormat.RichText)
         self.citation_label.setWordWrap(True)
         player_body.addWidget(self.citation_label)
 
@@ -358,7 +362,7 @@ class QuizzesPage(QWidget):
         q = self.active_questions[self.active_index]
         qtype = q.get('type', 'short')
         self.player_meta.setText(f"{self.active_index + 1} / {len(self.active_questions)} · {qtype.upper()} · {q.get('topic', 'General')} · D{q.get('difficulty', 3)}")
-        self.player_stem.setText(q.get('question', ''))
+        self.player_stem.setText(stem_rich_html(q.get('question', '')))
         answered = self.checked_result is not None
 
         self.feedback_label.setVisible(answered)
@@ -372,7 +376,7 @@ class QuizzesPage(QWidget):
                 self.answer_input.hide()
                 self.check_btn.hide()
                 for opt in q.get('options') or []:
-                    b = QPushButton(str(opt))
+                    b = QPushButton(math_text(str(opt)))
                     b.clicked.connect(lambda _=False, ans=str(opt): self._submit_answer(ans))
                     self.mcq_area.addWidget(b)
             elif qtype == 'true_false':
@@ -390,11 +394,12 @@ class QuizzesPage(QWidget):
             self.answer_input.hide()
             self.check_btn.hide()
             _, ok = self.checked_result
+            verdict = 'Correct' if ok else 'Needs review'
             self.feedback_label.setText(
-                f"{'Correct' if ok else 'Needs review'} — Expected: {q.get('answer', '')}\n\n{q.get('explanation', '')}"
+                stem_rich_html(f"**{verdict}** — Expected: {q.get('answer', '')}\n\n{q.get('explanation', '')}")
             )
             self.citation_btn.setText(('Hide' if self.show_citation else 'Show') + f" source citation ({q.get('source_chunk_id', 'source')})")
-            self.citation_label.setText(f"\"{q.get('citation_quote', '')}\"")
+            self.citation_label.setText(stem_rich_html(f"> {q.get('citation_quote', '')}"))
 
     def _submit_answer(self, given: str):
         if self.active_index >= len(self.active_questions):
