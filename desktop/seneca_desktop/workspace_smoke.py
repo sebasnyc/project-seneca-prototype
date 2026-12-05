@@ -143,6 +143,9 @@ class WorkspaceSmoke(QObject):
         view.tabs.setCurrentIndex(2);app.processEvents();assert view.grab().save(str(self.output.parent/(self.output.stem+'-planner.png')))
         view.tabs.setCurrentIndex(3);app.processEvents();assert view.grab().save(str(self.output.parent/(self.output.stem+'-practice.png')))
         view.hide();self.mark('native subject/topic activity, self-confidence, progress, deadline plan and reviewed quiz UI work with local fixtures')
+        # Hosted desktop runners can enable reduced motion, which starts the avatar paused.
+        self.window.show_companion()
+        self.window.set_paused(False)
         self.window.page.runJavaScript("const c=document.querySelector('canvas');c.dispatchEvent(new PointerEvent('pointerdown',{button:0,buttons:1,clientX:120,clientY:150}));c.dispatchEvent(new PointerEvent('pointerup',{button:0,buttons:0,clientX:120,clientY:150}));")
         self.stage='avatar-click'
     def prepare_quick(self):
