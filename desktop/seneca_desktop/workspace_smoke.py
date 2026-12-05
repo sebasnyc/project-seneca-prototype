@@ -38,6 +38,12 @@ class WorkspaceSmoke(QObject):
             if time.monotonic()-self.started>100:raise AssertionError('Workspace QA timed out at '+self.stage)
             if not self.window.ready:return
             if self.stage=='load':self.prepare()
+            elif self.stage=='avatar-click':
+                if self.window.snapshot.get('action') == 'dance':
+                    assert self.window.quick is None or not self.window.quick.isVisible()
+                    self.mark('a single click sends a native dance command without opening Quick Chat')
+                    self.window.hud.type.click()
+                    self.stage='quick'
             elif self.stage=='quick':
                 if self.window.quick is not None and self.window.quick.isVisible():self.prepare_quick()
             elif self.stage=='document':
@@ -138,10 +144,10 @@ class WorkspaceSmoke(QObject):
         view.tabs.setCurrentIndex(3);app.processEvents();assert view.grab().save(str(self.output.parent/(self.output.stem+'-practice.png')))
         view.hide();self.mark('native subject/topic activity, self-confidence, progress, deadline plan and reviewed quiz UI work with local fixtures')
         self.window.page.runJavaScript("const c=document.querySelector('canvas');c.dispatchEvent(new PointerEvent('pointerdown',{button:0,buttons:1,clientX:120,clientY:150}));c.dispatchEvent(new PointerEvent('pointerup',{button:0,buttons:0,clientX:120,clientY:150}));")
-        self.stage='quick'
+        self.stage='avatar-click'
     def prepare_quick(self):
         quick=self.window.quick
-        self.mark('avatar single-click crosses the zero-argument native bridge and opens quick chat without opening Mainframe')
+        self.mark('the companion HUD Type button opens quick chat without opening Mainframe')
         assert not self.study.isVisible()
         app=QApplication.instance()
         from PySide6.QtWidgets import QToolButton
