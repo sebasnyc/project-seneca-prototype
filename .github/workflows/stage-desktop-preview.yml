@@ -1,25 +1,23 @@
-name: Read failed desktop QA reports
+name: Check desktop renderer before packaging completes
 on: workflow_dispatch
 permissions:
-  actions: read
   contents: read
 jobs:
-  reports:
-    runs-on: ubuntu-latest
+  renderer:
+    runs-on: windows-2022
+    timeout-minutes: 7
+    env:
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 47538540315
-          pattern: '*-QA'
-          path: reports
-      - run: |
-          find reports -maxdepth 3 -name '*.json'
-          python - <<'PY'
-          from pathlib import Path
-          import json
-          for p in Path('reports').rglob('*.json'):
-              doc=json.loads(p.read_text(encoding='utf-8-sig'))
-              if isinstance(doc,dict) and doc.get('status') == 'failed':
-                  print(p, doc.get('error'), doc.get('trace'))
-          PY
+          ref: dd244d69b7a825226ddc6592288cc338d7cee2a9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m seneca_desktop.dev_main --software-rendering --smoke-test qa/renderer-preflight.json
