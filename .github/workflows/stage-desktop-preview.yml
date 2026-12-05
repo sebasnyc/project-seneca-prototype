@@ -1,86 +1,25 @@
-name: Stage desktop release
-on:
-  workflow_dispatch:
-    inputs:
-      build_run:
-        description: Finished Seneca desktop packages run ID
-        required: true
-        type: string
-      version:
-        description: Desktop version to stage
-        required: true
-        type: string
-      channel:
-        description: Release channel
-        type: choice
-        default: preview
-        options: [preview, stable]
+name: Read failed desktop QA reports
+on: workflow_dispatch
 permissions:
   actions: read
-  contents: write
+  contents: read
 jobs:
-  stage:
+  reports:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env:
-      GH_TOKEN: ${{ github.token }}
-      SENECA_BUILD_RUN: ${{ inputs.build_run }}
-      SENECA_VERSION: ${{ inputs.version }}
-      SENECA_CHANNEL: ${{ inputs.channel }}
     steps:
-      - name: Verify package run
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$SENECA_BUILD_RUN" =~ ^[0-9]+$ ]]
-          [[ "$SENECA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" |
-            jq -e '.path == ".github/workflows/windows-package.yml" and .head_branch == "main" and .status == "completed"'
-      - name: Download verified desktop packages
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.build_run }}
-          pattern: Seneca-*
-          path: packages
-      - name: Stage installer files as a draft
-        shell: bash
-        run: |
-          set -euo pipefail
-          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN/jobs")
-          passed() {
-            jq -e --arg package "$1" 'any(.jobs[]; (.name | endswith(", " + $package + ")")) and .conclusion == "success")' <<< "$jobs" >/dev/null
-          }
-          passed Seneca-Windows-x64
-          windows=packages/Seneca-Windows-x64
-          tag="desktop-preview-$SENECA_VERSION"
-          title="Seneca $SENECA_VERSION desktop preview"
-          channel_args=(--prerelease)
-          if [[ "$SENECA_CHANNEL" == stable ]]; then
-            passed Seneca-macOS-arm64
-            passed Seneca-macOS-x86_64
-            tag="v$SENECA_VERSION"
-            title="Seneca $SENECA_VERSION"
-            channel_args=()
-          fi
-          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SENECA_BUILD_RUN" --jq .head_sha)
-          mkdir release
-          find "$windows" -type f \( -name "Seneca-$SENECA_VERSION-Windows-*" -o -name SHA256SUMS.txt -o -name build-info.json \) -exec cp --target-directory=release {} +
-          jq -e --arg version "$SENECA_VERSION" --arg sha "$sha" '.version == $version and .commit == $sha' release/build-info.json
-          (cd release && sha256sum --check SHA256SUMS.txt)
-          assets=(release/Seneca-"$SENECA_VERSION"-Windows-* release/SHA256SUMS.txt release/build-info.json)
-          (( ${#assets[@]} == 5 ))
-          for arch in arm64 x86_64; do
-            if ! passed "Seneca-macOS-$arch"; then
-              printf 'Skipping %s because its platform checks did not pass.\n' "$arch"
-              continue
-            fi
-            archive="Seneca-$SENECA_VERSION-macOS-$arch.zip"
-            mac="packages/Seneca-macOS-$arch"
-            find "$mac" -type f -name "$archive" -exec cp --target-directory=release {} +
-            unzip -tq "release/$archive"
-            (cd release && sha256sum "$archive") > "release/SHA256SUMS-macOS-$arch.txt"
-            assets+=("release/$archive" "release/SHA256SUMS-macOS-$arch.txt")
-          done
-          gh release create "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft "${channel_args[@]}" \
-            --title "$title" --notes "Staged desktop packages from the verified build $SENECA_BUILD_RUN."
+          run-id: 47535767172
+          pattern: '*-QA'
+          path: reports
+      - run: |
+          find reports -maxdepth 3 -name '*.json'
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for p in Path('reports').rglob('*.json'):
+              doc=json.loads(p.read_text(encoding='utf-8-sig'))
+              if isinstance(doc,dict) and doc.get('status') == 'failed':
+                  print(p, doc.get('error'), doc.get('trace'))
+          PY
