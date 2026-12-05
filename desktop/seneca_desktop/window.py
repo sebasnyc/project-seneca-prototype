@@ -854,8 +854,10 @@ class CompanionWindow(QWidget):
 
     def start_study_block(self, _checked=False, *, from_nudge=False):
         study = self.ensure_study()
+        home_visible = bool(self.home and self.home.isVisible())
         if study.focus.clock.started is not None:
-            self.open_today()
+            if not home_visible:
+                self.open_today()
             study.focus.show()
             if self.today is not None:
                 self.today.refresh()
@@ -868,7 +870,8 @@ class CompanionWindow(QWidget):
             self.focus_task = {**block, 'id': key()}
         self.block_origin = 'nudge' if from_nudge else 'manual'
         study.focus.toggle()
-        self.open_today()
+        if not home_visible:
+            self.open_today()
         study.focus.show()
         if self.today is not None:
             self.today.refresh()

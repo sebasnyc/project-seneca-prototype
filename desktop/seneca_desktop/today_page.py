@@ -259,7 +259,7 @@ class TodayPage(QWidget):
     def refresh_focus_banner(self):
         focus = self.owner.ensure_study().focus
         running = focus.clock.started is not None
-        secs = focus.seconds()
+        secs = focus.service.seconds()
         paused_mid = (not running) and (0 < secs < focus.clock.duration)
         if not running and not paused_mid:
             self.focus_card.hide()
