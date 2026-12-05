@@ -44,7 +44,7 @@ export default async function Download() {
   const release = stable ?? (preview || null);
   const previewVersion = preview && preview.tag_name.replace('desktop-preview-', '');
   const packages = (release?.assets ?? []).filter(({ name, browser_download_url }) =>
-    /\.(exe|dmg|zip|7z|pkg)$/i.test(name) && browser_download_url.startsWith(releases + '/download/'));
+    /\.(exe|dmg|zip|7z|pkg|apk)$/i.test(name) && browser_download_url.startsWith(releases + '/download/'));
 
   const windowsAssets = packages.filter(({ name }) => /windows|setup\.exe/i.test(name));
   const winInstaller = windowsAssets.find(({ name }) => /setup\.exe$/i.test(name)) ?? windowsAssets[0];
@@ -53,7 +53,15 @@ export default async function Download() {
   const macAssets = packages.filter(({ name }) => /macos|darwin|\.dmg$/i.test(name));
   const macArm = macAssets.find(({ name }) => /arm64/i.test(name));
   const macIntel = macAssets.find(({ name }) => /x86_64|intel/i.test(name));
-  const otherAssets = packages.filter((asset) => !windowsAssets.includes(asset) && !macAssets.includes(asset));
+  const apkAssets = [
+    ...packages.filter(({ name }) => /\.apk$/i.test(name)),
+    ...(Array.isArray(recent) ? recent.flatMap(r => r?.assets ?? []) : []).filter(
+      ({ name, browser_download_url }) =>
+        /\.apk$/i.test(name) && browser_download_url?.startsWith('https://github.com/sebasnyc/'),
+    ),
+  ];
+  const androidApk = apkAssets[0] ?? null;
+  const otherAssets = packages.filter((asset) => !windowsAssets.includes(asset) && !macAssets.includes(asset) && !/\.apk$/i.test(asset.name));
 
   return <section className="download-page">
     <div className="download-head">
@@ -102,6 +110,23 @@ export default async function Download() {
           </a>)}
         </div>
         <p className="asset-meta">Not sure which Mac? Open <strong>Apple menu → About This Mac</strong>: “Apple M…” uses Apple Silicon; “Intel” uses x86_64.</p>
+      </article>
+
+      <article className="panel framed download-card">
+        <h2>Android (APK · Commute Mode)</h2>
+        <p>Take your E2EE notes and FSRS spaced-repetition quizzes offline. Reviews automatically sync back when you reconnect.</p>
+        <div className="download-actions">
+          {androidApk ? (
+            <a className="button primary" href={androidApk.browser_download_url}>
+              Download Android APK ({formatMb(androidApk.size)})
+            </a>
+          ) : (
+            <a className="button" href="https://github.com/sebasnyc/project-seneca-prototype/releases">
+              Check Prototype Releases for APK
+            </a>
+          )}
+        </div>
+        <p className="asset-meta">{androidApk ? androidApk.name : 'Built via GitHub Actions android-package workflow.'}</p>
       </article>
     </div> : <section className="panel framed">
       <h2>Installers on GitHub</h2>

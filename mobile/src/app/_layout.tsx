@@ -55,6 +55,8 @@ export default function Root() {
         <Stack.Screen name="login" options={{ headerShown: false }} />
         <Stack.Screen name="note/[id]" options={{ title: 'Note' }} />
         <Stack.Screen name="quiz/[id]" options={{ title: 'Practice' }} />
+        <Stack.Screen name="quiz/session" options={{ title: 'Quiz Session' }} />
+        <Stack.Screen name="quiz/generate" options={{ title: 'Generate Quiz' }} />
       </Stack>
     </SafeAreaProvider>
   );

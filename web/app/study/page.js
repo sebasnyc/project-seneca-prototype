@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import StudyWorkspace from './StudyWorkspace';
 import { auth } from '../../lib/auth';
 import SideMenu from '../side-menu';
 import { saveStudy } from './actions';
@@ -22,6 +23,20 @@ export default async function Study({ searchParams }) {
   if (!client) redirect('/login?status=unavailable&next=/study');
   const { data: { user } } = await client.auth.getUser();
   if (!user) redirect('/login?next=/study');
+  const [quizzesRes, quizQuestionsRes, quizStatesRes, quizReviewsRes, studyNotesRes] = await Promise.all([
+    client.from('quizzes').select('id,title,content_hash,source_note_ids,source_chunks,provider,model,created_at').order('created_at', { ascending: false }).limit(50),
+    client.from('quiz_questions').select('id,quiz_id,position,source_note_ids,source_chunk_id,citation_quote,type,question,options,answer,explanation,difficulty,topic').order('position', { ascending: true }).limit(600),
+    client.from('quiz_card_states').select('question_id,quiz_id,state,stability,difficulty,elapsed_days,scheduled_days,reps,lapses,due,last_review,updated_at').limit(600),
+    client.from('quiz_reviews').select('id,question_id,quiz_id,rating,correct,user_answer,elapsed_ms,reviewed_at,device,client_op_id').order('reviewed_at', { ascending: false }).limit(1000),
+    client.from('study_items').select('id,title,body,updated_at').eq('kind', 'note').eq('deleted', false).order('updated_at', { ascending: false }).limit(200),
+  ]);
+  const quizInitialData = {
+    quizzes: quizzesRes.data ?? [],
+    questions: quizQuestionsRes.data ?? [],
+    states: quizStatesRes.data ?? [],
+    reviews: quizReviewsRes.data ?? [],
+  };
+  const studyNotesList = studyNotesRes.data ?? [];
 
   const page = Math.max(1, Math.min(100000, parseInt(params.page, 10) || 1));
   const selected = typeof params.item === 'string' && /^[0-9a-f-]{36}$/i.test(params.item) ? params.item : '';
@@ -87,6 +102,7 @@ export default async function Study({ searchParams }) {
           </details>}
         </section>
       </div>}
+      <StudyWorkspace notes={studyNotesList} initialData={quizInitialData} />
     </div>
   </section>;
 }

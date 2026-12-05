@@ -6,3 +6,5 @@ export * from './ladder.ts';
 export * from './sync.ts';
 export * from './api.ts';
 export * from './markdown.ts';
+export * from './fsrs.ts';
+export * from './quiz.ts';

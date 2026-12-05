@@ -26,3 +26,33 @@ Run `python supabase/tests/isolation.py` from the repository root with `SENECA_S
 Run `python supabase/tests/shared_study.py` with the same disposable-project variables to check study isolation, offline edits, conflicting edits and deletion.
 
 For local web development, supply the web environment variables through the shell and run `npm ci` and `npm run dev` in `web/`. Run `npm run build` there for a production build.
+
+
+## Quiz Engine & FSRS Migration + Edge Function
+
+1. Push database migrations (including `202612040200_quiz_engine.sql`):
+   ```sh
+   supabase db push
+   ```
+2. Set Edge Function secrets for server-only quiz generation (never call the LLM from client code):
+   ```sh
+   supabase secrets set GEMINI_API_KEY=<your-key>
+   supabase secrets set SENECA_QUIZ_PROVIDER=gemini
+   supabase secrets set SENECA_QUIZ_MODEL=gemini-4-hydrogen
+   supabase secrets set SENECA_DAILY_QUIZ_CAP=15
+   ```
+   To swap providers to any OpenAI-compatible endpoint:
+   ```sh
+   supabase secrets set SENECA_QUIZ_PROVIDER=openai_compatible
+   supabase secrets set OPENAI_API_KEY=<your-key>
+   supabase secrets set SENECA_OPENAI_BASE_URL=https://api.openai.com/v1
+   supabase secrets set SENECA_QUIZ_MODEL=<model-id>
+   ```
+3. Deploy the quiz generator Edge Function:
+   ```sh
+   supabase functions deploy generate-quiz
+   ```
+4. Verify `@seneca/core` tests (includes the 3-note -> offline play -> FSRS queue update E2E flow):
+   ```sh
+   cd packages/core && npm test
+   ```
