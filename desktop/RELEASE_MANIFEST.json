@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.17.0",
+  "version": "0.18.0",
   "purpose": "Unsigned local integrity inventory, not proof of publisher authenticity",
   "files": {
     ".env.example": {
@@ -720,8 +720,8 @@
       "sha256": "7a362179bfe62cded83945c61f0eb55d176b52506ff195f2870f66c536e10a80"
     },
     "docs/packaging/PACKAGED_RELEASE_NOTES.md": {
-      "bytes": 6632,
-      "sha256": "ea4698d5fb310399f23b46739d22c6468c0c37490f8f4eb2622b864dd39910af"
+      "bytes": 7143,
+      "sha256": "b489e61c4bb56bb3cf23a5243085888814837d549f8de80b6193f3a19d23bf4d"
     },
     "docs/packaging/WINDOWS_PACKAGING.md": {
       "bytes": 6996,
@@ -769,11 +769,11 @@
     },
     "installer/Seneca.iss": {
       "bytes": 2370,
-      "sha256": "e3fd951b94afcc6222f658a21f570e6c800c03b71bb6d2e3059fd1976731f7cd"
+      "sha256": "0bf685e040dbeea3d9a116fd4489548d834438dd574cde4d7f54c360f9cce12e"
     },
     "installer/version_info.txt": {
       "bytes": 739,
-      "sha256": "13399e8e43bfc06c0af8189053dd31fef5e60a72e1c68d2de3f4e149bb745873"
+      "sha256": "49ca2398f7d66d773e040402d9178b8594cb7999f379b38a2a1d4349d173fcc3"
     },
     "LICENSE.md": {
       "bytes": 4975,
@@ -789,11 +789,11 @@
     },
     "package-lock.json": {
       "bytes": 26799,
-      "sha256": "d49017213405ae5a8ef8e41f67adf9de2a0a25ecaa5c1ad6da1556c5e5f3b4e1"
+      "sha256": "85cc70bfd54e22774557a7ffb03353a3a5f61ed4e3587fd5e96f807f4496ed91"
     },
     "package.json": {
       "bytes": 1260,
-      "sha256": "77be6b3e59afdc4efd858f9692f68ec58838624953ad152b4de418f4e614346d"
+      "sha256": "b776791138b1240304130c9c17962b6a8ba128f4afe8e2d10d65476466e21af0"
     },
     "production-cloud.json": {
       "bytes": 227,
@@ -2693,7 +2693,7 @@
     },
     "seneca_desktop/__init__.py": {
       "bytes": 89,
-      "sha256": "5c53847cc11efc49c4f6bd4a32f62062ca13a86995d1b6a46e4832109f227be1"
+      "sha256": "622ea146a50f57d64fc77bd91e5affe3735095e393e7e8b487f96dae4a315c94"
     },
     "seneca_desktop/__main__.py": {
       "bytes": 6051,

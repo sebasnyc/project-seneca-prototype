@@ -1,3 +1,8 @@
+# Seneca 0.18.0
+
+- Added **offline textbook packs**: install any of 59 free OpenStax books (64 titles, from Calculus and Chemistry to Psychology and U.S. History) from **Settings → Textbooks**, and Seneca adds the most relevant passages to tutor answers with citations like `[T1 p.42]` and each book's license. Search runs fully offline with no GPU or AI model needed.
+- Seneca now sizes textbook context to your computer and suggests a local model size (cloud, 3B, 7B or 14B) from its memory and CPU cores.
+
 # Seneca 0.17.0
 
 - Clear **STEM notation rendering** across math, chemistry (`\ce{2H2 + O2 -> 2H2O}`, `\pu{9.8 m/s^2}`, ionic charges, equilibrium arrows), and physics (`\ket{\psi}`, `\bra`, `\braket`, `\hbar`, `\dv`, `\pdv`, `\vec`, `\nabla`, vectors, isotopes, stacked fractions) on desktop Chat, desktop Quizzes, mobile KaTeX, and web `/study`.
