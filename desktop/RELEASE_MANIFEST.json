@@ -3172,8 +3172,8 @@
       "sha256": "41f1ce09fcf9a2b627c4e02d6cab4d90935c3d209ad653fc9d52661ea0e472bf"
     },
     "seneca_desktop/support_smoke.py": {
-      "bytes": 10195,
-      "sha256": "a404e08eaf20f21623b1b901230205098357df1cae584599c507bba6e74bbc37"
+      "bytes": 10207,
+      "sha256": "81427fe16194bec62354fb36d2f9aa73d45e1cb1f0c6489fdb847ac43ab4547d"
     },
     "seneca_desktop/syllabus_window.py": {
       "bytes": 10096,
@@ -3568,8 +3568,8 @@
       "sha256": "0c91b5c74935a403be045aec72d4704b19815a019a91e7d2c2a249ae3d37bfd3"
     },
     "tests/test_textbook_packs.py": {
-      "bytes": 13496,
-      "sha256": "081327c07341f7de9be8802f80ed01aae961b4b7a2e24ff7b709b81570680938"
+      "bytes": 14017,
+      "sha256": "8026a354f15c827719e3745fee2e26233a7b6fb41ff30a5cbbda78f05ad88b59"
     },
     "tests/test_themes.py": {
       "bytes": 2914,

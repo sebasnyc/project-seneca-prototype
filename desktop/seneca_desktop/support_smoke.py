@@ -29,7 +29,7 @@ class SupportSmoke(QObject):
             assert w.today and w.today.isVisible() and not w.controls.isVisible()
             w.home.close()
             w.open_preferences();prefs=w.preferences
-            assert [prefs.tabs.tabText(i).replace('&&','&') for i in range(prefs.tabs.count())]==['General','Appearance','Companion','Notifications','Study','AI','Voice','Privacy & backup','Updates','About & help']
+            assert [prefs.tabs.tabText(i).replace('&&','&') for i in range(prefs.tabs.count())]==['General','Appearance','Companion','Notifications','Study','AI','Textbooks','Voice','Privacy & backup','Updates','About & help']
             prefs.go_to('Appearance');prefs.resize(760,640);QApplication.processEvents()
             start=QApplication.instance().property('senecaTheme')
             commands = []
