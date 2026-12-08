@@ -235,3 +235,9 @@ The same student/companion code builds separate Apple Silicon and Intel app bund
 `mac_platform.py` owns the stable org.senecaproject.Seneca bundle identity and only its own current-user login LaunchAgent, available after moving the bundle into /Applications or ~/Applications. No shell, administrator service or Accessibility permission. Windows-only perch, security queries and global shortcut remain unavailable on Mac. Qt supplies native held-microphone permission and system voice; live hardware remains unverified.
 
 The updater accepts exact per-platform/per-processor asset names and fixed public repository URLs/digests. Mac verifies downloaded ZIP bytes and lets the user save a new file; replacing the app is manual. It never launches a Windows installer or automatically replaces a bundle. Windows installer/idle safeguards stay intact. Mac packaging includes local assets/notices and ad-hoc integrity signing; no Developer ID identity or notarization is claimed.
+
+## Offline textbook packs
+
+`pack_core.py` reads prebuilt SQLite FTS5 packs of openly licensed books. They're built on a developer machine with `tools/build_pack.py` and installed read-only under the data folder's `packs/` directory. Search is BM25 with no embedding model, GPU or network. `StudyWindow.with_textbooks` appends `T<n> p.<page>` excerpts after the student's own retrieved sources, and `merge` keeps the combined context within 13,500 characters without displacing student sources. Cloud review still previews the full payload.
+
+`hardware_tier.py` reads only total memory and logical CPU count to choose how many passages to send and to suggest a local model size. Pack files are untrusted: they're opened read-only and immutable, in SQLite defensive mode with `trusted_schema=OFF`, and their schema and licenses are validated. Install adds `quick_check` and copies atomically. See the [textbook pack guide](../guides/TEXTBOOK_PACKS.md).

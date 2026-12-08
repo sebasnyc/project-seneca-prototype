@@ -51,7 +51,7 @@ def date(value):
 def excerpt(e):
     if not isinstance(e,dict):raise ValueError('Invalid source excerpt.')
     c=string(e.get('citation'),60)
-    if not re.fullmatch(r'(?:S[1-9][0-9]*|D[0-9a-f]{8}) p\.[1-9][0-9]*',c):raise ValueError('Invalid source label.')
+    if not re.fullmatch(r'(?:[ST][1-9][0-9]*|D[0-9a-f]{8}) p\.[1-9][0-9]*',c):raise ValueError('Invalid source label.')
     return {'citation':c,'document':ident(e.get('document')),'name':string(e.get('name'),255),
             'page':number(e.get('page'),1),'label':string(e.get('label'),255),'text':string(e.get('text'))}
 

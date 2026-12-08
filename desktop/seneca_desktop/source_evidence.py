@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import re
 
-SOURCE_LABEL = r'(?:S[1-9][0-9]*|D[0-9a-f]{8}) p\.[1-9][0-9]*'
+SOURCE_LABEL = r'(?:[ST][1-9][0-9]*|D[0-9a-f]{8}) p\.[1-9][0-9]*'
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,}|\$\$)')
 CITATION = re.compile(r'\[(' + SOURCE_LABEL + r')\]')
 QUOTE = re.compile(r'^Source:\s*\[(' + SOURCE_LABEL + r')\]\s*(?:"([^"\n]{1,400})"|“([^”\n]{1,400})”)\s*$', re.M)
