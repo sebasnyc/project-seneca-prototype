@@ -39,14 +39,21 @@ def source(file, licence='cc-by-4.0', **extra):
 class PackTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)  # cleanups run last-in-first-out: packs close before the folder goes
         self.root = Path(self.temp.name)
+        self.addCleanup(self.no_open_files)
         self.folder = self.root / 'src'
         self.folder.mkdir()
         (self.folder / 'chem.md').write_text(CHEM, 'utf-8')
         (self.folder / 'nuclear.md').write_text(NUCLEAR, 'utf-8')
 
-    def tearDown(self):
-        self.temp.cleanup()
+    def no_open_files(self):
+        """Windows cannot delete open files; catch leaked handles on any platform that can list them."""
+        fds = Path('/proc/self/fd')
+        if fds.is_dir():
+            root = str(self.root.resolve())
+            leaked = [str(p.resolve()) for p in fds.iterdir() if str(p.resolve(strict=False)).startswith(root)]
+            self.assertEqual(leaked, [], 'pack files left open')
 
     def library(self):
         library = PackLibrary(self.root)
