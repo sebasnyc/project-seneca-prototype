@@ -34,7 +34,12 @@ NEEDS_CREDIT = {'cc-by-4.0', 'cc-by-sa-4.0', 'cc-by-nc-4.0', 'cc-by-nc-sa-4.0'}
 PACK_ID = re.compile(r'[a-z0-9][a-z0-9-]{2,63}')
 STOP = frozenset('the and for are but not you your what why how does did this that with from have has was were can could '
                  'would should will about into than then them they their there here when where which who whom explain '
-                 'please help tell show give find mean means meaning define definition example examples question'.split())
+                 'please help tell show give find use using used mean means meaning define definition example examples question '
+                 'of to in is it an as at be by do if me my no on or so up we am go he us'.split())
+ALIASES = {'trig': 'trigonometric', 'ibp': 'integration by parts', 'usub': 'u substitution', 'u-sub': 'u substitution',
+           'rxn': 'reaction', 'eqn': 'equation', 'deriv': 'derivative', 'derivs': 'derivatives', 'orgo': 'organic',
+           'em': 'electromagnetic', 'emf': 'electromotive force', 'ode': 'differential equation', 'odes': 'differential equations'}
+ALIAS = re.compile(r'(?<![\w-])(' + '|'.join(map(re.escape, sorted(ALIASES, key=len, reverse=True))) + r')(?![\w-])')
 SCHEMA = '''
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE sources(id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL, license TEXT NOT NULL,
@@ -185,6 +190,7 @@ def build_pack(folder, output):
             raise ValueError('The pack is larger than 512 MiB. Split it into smaller subject packs.')
         if output.exists():
             raise ValueError('That pack file already exists. Choose a new name.')
+        os.chmod(temporary, 0o644)
         os.replace(temporary, output)
     finally:
         db.close()
@@ -265,15 +271,13 @@ class Pack:
             raise ValueError('This pack file failed its integrity check.')
 
     def search(self, question, limit):
-        words = [w for w in re.findall(r'[^\W_]{3,}', question.casefold()) if w not in STOP]
-        words = list(dict.fromkeys(words))[:24]
-        if not words or limit < 1:
+        query = fts_query(question)
+        if not query or limit < 1:
             return []
-        query = ' OR '.join(f'"{w}"' for w in words)
         try:
             rows = self.db.execute(
-                'SELECT bm25(search,1.0,2.0),p.source,p.kind,p.ordinal,p.section,p.text FROM search '
-                'JOIN passages p ON p.id=search.rowid WHERE search MATCH ? ORDER BY bm25(search,1.0,2.0) LIMIT ?',
+                'SELECT bm25(search,1.0,3.0),p.source,p.kind,p.ordinal,p.section,p.text FROM search '
+                'JOIN passages p ON p.id=search.rowid WHERE search MATCH ? ORDER BY bm25(search,1.0,3.0) LIMIT ?',
                 (query, limit)).fetchall()
         except sqlite3.Error:
             return []
@@ -281,6 +285,17 @@ class Pack:
 
     def close(self):
         self.db.close()
+
+
+def fts_query(question):
+    """OR-query of content words plus quoted phrases, so exact wording ranks first."""
+    text = ALIAS.sub(lambda m: ALIASES[m[1]], question.casefold())
+    tokens = re.findall(r'[^\W_]+', text)[:64]
+    content = [i for i, t in enumerate(tokens) if len(t) >= 2 and t not in STOP]
+    words = list(dict.fromkeys(tokens[i] for i in content))[:24]
+    phrases = [' '.join(tokens[a:b + 1]) for a, b in zip(content, content[1:]) if b - a <= 2][:8]
+    terms = list(dict.fromkeys(phrases + words))
+    return ' OR '.join(f'"{t}"' for t in terms)
 
 
 def _trim(text, chars):

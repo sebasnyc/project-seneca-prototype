@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from seneca_desktop import hardware_tier
 from seneca_desktop.backup_core import excerpt as backup_excerpt
 from seneca_desktop.document_core import Excerpt, citation_check, context
-from seneca_desktop.pack_core import Pack, PackLibrary, build_pack, chunk_markdown, merge
+from seneca_desktop.pack_core import Pack, PackLibrary, build_pack, chunk_markdown, fts_query, merge
 from seneca_desktop.source_evidence import CITATION
 from tests.test_documents import pdf_fixture
 
@@ -120,6 +120,14 @@ class PackTests(unittest.TestCase):
         library.install(self.root / 'chem.senecapack', replace=True)
         with self.assertRaises(ValueError):
             library.install(junk)
+
+    def test_query_keeps_phrases_short_terms_and_student_shorthand(self):
+        self.assertEqual(fts_query('When should I use integration by parts?'),
+                         '"integration by parts" OR "integration" OR "parts"')
+        self.assertIn('"trigonometric substitution"', fts_query('trig substitution'))
+        self.assertIn('"ka"', fts_query('How do I find Ka from pH?'))
+        self.assertEqual(fts_query('what is the'), '')
+        self.assertNotIn('""', fts_query('"quoted" sn2 "'))
 
     def test_merge_keeps_student_sources_within_budget(self):
         mine = [Excerpt(f'S{i} p.1', 'a' * 32, 'Notes', 1, 'PDF page 1', 'x' * 1800) for i in range(1, 7)]

@@ -42,6 +42,30 @@ python tools/build_pack.py search "half-life of a first-order reaction"
 
 Installed packs live in `<Seneca data folder>/packs/`. That's `%LOCALAPPDATA%\Seneca\packs` on Windows and `~/Library/Application Support/Seneca/packs` on macOS.
 
+## OpenStax packs
+
+`tools/openstax_pack.py` converts OpenStax's own book source into a pack folder. That source is the CNXML at `github.com/openstax/osbooks-*`. Figures become their captions and MathML becomes linear text (`∫_a^(b)f(x)dx`). Worked examples, summaries, key equations and glossaries are kept. End-of-chapter exercises are dropped.
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/openstax/osbooks-calculus-bundle calc
+(cd calc && git sparse-checkout set collections modules)
+python tools/openstax_pack.py calc/collections/calculus-volume-{1,2,3}.collection.xml \
+    --id openstax-calculus --title "Calculus (OpenStax)" --subject Calculus --out packs-src/calculus
+python tools/build_pack.py build packs-src/calculus openstax-calculus.senecapack
+```
+
+| Pack | Books | Source repo | Size |
+| --- | --- | --- | --- |
+| `openstax-chemistry` | Chemistry 2e | `osbooks-chemistry-bundle` | 3.2 MB |
+| `openstax-organic-chemistry` | Organic Chemistry | `osbooks-organic-chemistry` | 2.3 MB |
+| `openstax-calculus` | Calculus Volumes 1–3 | `osbooks-calculus-bundle` | 4.6 MB |
+| `openstax-university-physics` | University Physics Volumes 1–3 | `osbooks-university-physics-bundle` | 6.3 MB |
+| `openstax-precalculus` | Precalculus 2e | `osbooks-college-algebra-bundle` | 2.7 MB |
+
+All five books are currently CC BY-NC-SA 4.0. The converter reads each book's license from its collection file. Built packs are binaries, so they belong in a release and not in git.
+
+Search matches words, not meaning. Exact phrases ("integration by parts") rank first, short terms such as `Ka`, `pH` and `E2` are kept, and common student shorthand (`trig`, `u-sub`, `ibp`, `rxn`, `orgo`) is expanded. It misses questions phrased very differently from the book, such as "derivative of ln x". That's the case hybrid embedding search would cover.
+
 ## How a request uses packs
 
 1. The student's selected documents and note excerpts are retrieved first.
