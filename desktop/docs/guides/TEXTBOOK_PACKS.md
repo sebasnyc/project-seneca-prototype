@@ -44,27 +44,45 @@ Installed packs live in `<Seneca data folder>/packs/`. That's `%LOCALAPPDATA%\Se
 
 ## OpenStax packs
 
-`tools/openstax_pack.py` converts OpenStax's own book source into a pack folder. That source is the CNXML at `github.com/openstax/osbooks-*`. Figures become their captions and MathML becomes linear text (`∫_a^(b)f(x)dx`). Worked examples, summaries, key equations and glossaries are kept. End-of-chapter exercises are dropped.
+Students install packs from **Settings → Textbooks**:
 
-```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/openstax/osbooks-calculus-bundle calc
-(cd calc && git sparse-checkout set collections modules)
-python tools/openstax_pack.py calc/collections/calculus-volume-{1,2,3}.collection.xml \
-    --id openstax-calculus --title "Calculus (OpenStax)" --subject Calculus --out packs-src/calculus
-python tools/build_pack.py build packs-src/calculus openstax-calculus.senecapack
-```
+- They choose **Check catalog**, filter by subject, select packs and choose **Install selected**.
+- Seneca downloads `catalog.json` from the fixed `textbook-packs-v1` release.
+- It follows redirects only to GitHub's release hosts.
+- It checks each pack's exact size and SHA-256, then installs atomically.
+- The same page removes packs and turns textbook use on or off.
 
-| Pack | Books | Source repo | Size |
-| --- | --- | --- | --- |
-| `openstax-chemistry` | Chemistry 2e | `osbooks-chemistry-bundle` | 3.2 MB |
-| `openstax-organic-chemistry` | Organic Chemistry | `osbooks-organic-chemistry` | 2.3 MB |
-| `openstax-calculus` | Calculus Volumes 1–3 | `osbooks-calculus-bundle` | 4.6 MB |
-| `openstax-university-physics` | University Physics Volumes 1–3 | `osbooks-university-physics-bundle` | 6.3 MB |
-| `openstax-precalculus` | Precalculus 2e | `osbooks-college-algebra-bundle` | 2.7 MB |
+### Publishing the packs
 
-All five books are currently CC BY-NC-SA 4.0. The converter reads each book's license from its collection file. Built packs are binaries, so they belong in a release and not in git.
+The **Textbook packs** workflow (`.github/workflows/textbook-packs.yml`, run manually) does the whole job:
 
-Search matches words, not meaning. Exact phrases ("integration by parts") rank first, short terms such as `Ka`, `pH` and `E2` are kept, and common student shorthand (`trig`, `u-sub`, `ibp`, `rxn`, `orgo`) is expanded. It misses questions phrased very differently from the book, such as "derivative of ln x". That's the case hybrid embedding search would cover.
+1. Sparse-clones every repo in `tools/openstax_books.txt`.
+2. Builds one pack per book with `tools/openstax_catalog.py`. Multi-volume series such as Calculus, University Physics and World History become one pack each.
+3. Verifies every pack against the catalog.
+4. Publishes everything as a **pre-release that is never marked latest**. The desktop updater reads `releases/latest`, and so does the website's download page, so a packs release must never become latest.
+
+Rerun the workflow to pick up OpenStax corrections. It replaces the assets in place, and installed packs then show **Update available**.
+
+The current run covers 64 OpenStax books in 59 packs (about 165 MB in total, 0.5–6 MB each). Nearly all are CC BY-NC-SA 4.0. *Physics*, *Statistics* and *Introduction to Intellectual Property* are CC BY 4.0. The converter reads each book's license from its own collection file.
+
+`tools/openstax_pack.py` converts single books by hand. Figures become their captions and MathML becomes linear text (`∫_a^(b)f(x)dx`). Worked examples, summaries, key equations and glossaries are kept, and end-of-chapter exercises are dropped.
+
+### Ranking across many books
+
+Each pack's own BM25 ranking is only used to shortlist about 24 passages per pack. Final ranking uses statistics from the whole installed library:
+
+- **Shared word rarity.** How rare a word is gets counted across every installed passage. A word that's rare in one book but common in the library therefore can't win on its own. "Ka" is the Egyptian soul in World History and an acid constant in Chemistry.
+- **Phrase and title bonuses.** Exact phrases add half their words' weight. Section-title matches add three quarters.
+- **Topic boost.** A book gets up to 1.6× when the question's terms are at least three times more concentrated in it than in the library.
+- **Relevance floor.** Passages scoring below 60% of the best match are dropped.
+
+Results with all 59 packs installed:
+
+- **Tuning set:** the right book ranked first for 37 of 39 questions. Before this ranking it was 22.
+- **Held-out set:** 25 of 25 questions that were not used for tuning.
+- **Speed:** about 110 ms per question with everything installed, and far less with the few packs a student actually takes.
+
+Search still matches words, not meaning. Exact phrases ("integration by parts") rank first, short terms such as `Ka`, `pH` and `E2` are kept, and student shorthand (`trig`, `u-sub`, `ibp`, `rxn`, `orgo`) is expanded. Questions worded very differently from the book can still miss.
 
 ## How a request uses packs
 
@@ -73,7 +91,7 @@ Search matches words, not meaning. Exact phrases ("integration by parts") rank f
 3. `merge` adds textbook passages only while the source context stays within 13,500 characters. Student sources are never dropped to make room.
 4. Cloud requests still show the full preview, textbook passages included, before anything is sent.
 
-To turn packs off, set the profile key `textbook_packs` to `false`. There is no settings toggle yet.
+Settings → Textbooks has the on/off switch, which is stored as the profile key `textbook_packs`.
 
 ## Hardware tiers
 
@@ -103,7 +121,6 @@ Damaged packs are skipped and reported, never deleted.
 
 ## Not done yet
 
-- A Settings page to install, list and remove packs. For now, use the CLI.
-- A settings toggle for `textbook_packs`.
-- Signed pack manifests for downloading packs from the website.
+- Signed catalogs. Today trust rests on HTTPS to the fixed GitHub release, plus per-pack SHA-256 values taken from that catalog.
 - Optional hybrid retrieval (BM25 plus a small embedding model) for the medium and large tiers.
+- Choosing packs automatically from the student's enrolled classes.

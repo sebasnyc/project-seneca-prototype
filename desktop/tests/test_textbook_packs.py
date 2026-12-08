@@ -5,9 +5,14 @@ from types import SimpleNamespace
 from seneca_desktop import hardware_tier
 from seneca_desktop.backup_core import excerpt as backup_excerpt
 from seneca_desktop.document_core import Excerpt, citation_check, context
-from seneca_desktop.pack_core import Pack, PackLibrary, build_pack, chunk_markdown, fts_query, merge
+from seneca_desktop import pack_core
+from seneca_desktop.pack_core import (Pack, PackLibrary, PackSet, build_pack, chunk_markdown, fts_query, merge,
+                                       parse_catalog, status)
 from seneca_desktop.source_evidence import CITATION
 from tests.test_documents import pdf_fixture
+from PySide6.QtWidgets import QApplication
+
+app = QApplication.instance() or QApplication([])
 
 CHEM = '''# Kinetics
 
@@ -147,6 +152,89 @@ class PackTests(unittest.TestCase):
         self.assertTrue(added and added[0].citation.startswith('T'))
         window.profile = SimpleNamespace(data={'textbook_packs': False})
         self.assertEqual(StudyWindow.with_textbooks(window, [], 'ligands'), [])
+
+
+    def two_packs(self):
+        chem = self.root / 'c'
+        hist = self.root / 'h'
+        for folder in (chem, hist):
+            folder.mkdir()
+        (chem / 'acids.md').write_text('# Weak acids\n\nThe acid ionization constant Ka relates to pH through the equilibrium concentrations.\n\n'
+                                       + '\n\n'.join(f'# Topic {i}\n\nKa and pH and buffers appear in acid problem {i}.' for i in range(30)), 'utf-8')
+        (hist / 'egypt.md').write_text('# Egypt\n\nThe ka was the life force of a person in Egyptian belief.\n\n'
+                                       + '\n\n'.join(f'# Dynasty {i}\n\nPharaohs built temples and tombs in dynasty {i}.' for i in range(30)), 'utf-8')
+        packs = []
+        for folder, ident in ((chem, 'chem'), (hist, 'hist')):
+            (folder / 'pack.json').write_text(json.dumps({'id': ident, 'title': ident, 'subject': ident,
+                                                          'sources': [{'file': next(folder.glob('*.md')).name, 'title': ident,
+                                                                       'license': 'cc0-1.0'}]}), 'utf-8')
+            build_pack(folder, self.root / f'{ident}.senecapack')
+            packs.append(Pack(self.root / f'{ident}.senecapack'))
+            self.addCleanup(packs[-1].close)
+        return packs
+
+    def test_library_wide_ranking_beats_a_word_rare_in_one_book(self):
+        packs = self.two_packs()
+        top = PackSet(packs).search('How do I find Ka from pH?', 3)
+        self.assertEqual(top[0].pack, 'chem')
+        self.assertTrue(all(hit.pack == 'chem' for hit in top))
+
+    def test_catalog_validation_status_and_removal(self):
+        self.pack()
+        digest = pack_core.sha256(self.root / 'chem.senecapack')
+        row = {'id': 'chem-2', 'title': 'Chemistry 2', 'subject': 'Chemistry', 'books': ['Chemistry 2e'],
+               'license': 'CC BY-NC-SA 4.0', 'size': (self.root / 'chem.senecapack').stat().st_size, 'sha256': digest,
+               'url': f'{pack_core.RELEASE_BASE}/chem-2.senecapack'}
+        raw = lambda rows: json.dumps({'format': pack_core.CATALOG_FORMAT, 'version': 1, 'packs': rows}).encode()
+        [entry] = parse_catalog(raw([row]))
+        self.assertEqual((entry.id, entry.books), ('chem-2', ('Chemistry 2e',)))
+        bad = [{**row, 'url': 'https://example.com/chem-2.senecapack'}, {**row, 'sha256': 'x' * 64}, {**row, 'license': 'GPL'},
+               {**row, 'size': 0}, {**row, 'id': '../x'}, {**row, 'books': []}]
+        for case in bad:
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                parse_catalog(raw([case]))
+        with self.assertRaises(ValueError):
+            parse_catalog(raw([row, row]))
+        with self.assertRaises(ValueError):
+            parse_catalog(b'{"format":"other","version":1,"packs":[]}')
+        library = self.library()
+        self.assertEqual(status(entry, library.installed()), 'Available')
+        library.install(self.root / 'chem.senecapack')
+        self.assertEqual(status(entry, library.installed()), 'Installed')
+        self.assertEqual(status(pack_core.CatalogEntry(*[*entry.__dict__.values()][:6], 'f' * 64, entry.url),
+                                library.installed()), 'Update available')
+        library.remove('chem-2')
+        self.assertEqual((library.packs, list(library.folder.iterdir())), ([], []))
+        with self.assertRaises(ValueError):
+            library.remove('../../etc')
+
+    def test_settings_page_lists_installs_and_removes(self):
+        from seneca_desktop.packs_page import PacksPage
+        self.pack()
+        digest = pack_core.sha256(self.root / 'chem.senecapack')
+        entry = pack_core.CatalogEntry('chem-2', 'Chemistry 2', 'Chemistry', ('Chemistry 2e',), 'CC BY-NC-SA 4.0',
+                                       (self.root / 'chem.senecapack').stat().st_size, digest, f'{pack_core.RELEASE_BASE}/chem-2.senecapack')
+        study = SimpleNamespace(packs=self.library())
+        page = PacksPage(SimpleNamespace(profile=None, study=study), root=self.root / 'data')
+        self.addCleanup(page.shutdown)
+        page.show_catalog([entry])
+        self.assertEqual(page.table.item(0, 4).text(), 'Available')
+        page.table.selectRow(0)
+        self.assertTrue(page.install_button.isEnabled())
+        self.assertFalse(page.remove_button.isEnabled())
+        download = self.root / 'download.senecapack'
+        download.write_bytes((self.root / 'chem.senecapack').read_bytes())
+        page.install(entry, str(download))
+        self.assertIsNone(study.packs)
+        self.assertEqual(page.table.item(0, 4).text(), 'Installed')
+        self.assertIn('Installed Chemistry 2', page.state.text())
+        page.table.selectRow(0)
+        page.remove_selected()
+        self.assertEqual(page.table.item(0, 4).text(), 'Available')
+        self.assertEqual(list((self.root / 'data' / 'packs').iterdir()), [])
+        page.failed('Could not reach the Seneca pack release.')
+        self.assertTrue(page.refresh.isEnabled())
+        app.processEvents()
 
 
 class TierTests(unittest.TestCase):

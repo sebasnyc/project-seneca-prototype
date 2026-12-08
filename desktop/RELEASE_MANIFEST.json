@@ -12,8 +12,8 @@
       "sha256": "0e7c34c59f390c19eac1c66d43aaac2d1efaa6d05d36afb50e186910b0ad3020"
     },
     "docs/architecture/ARCHITECTURE.md": {
-      "bytes": 43844,
-      "sha256": "e44a555da4270af1e9cf45fe3a8f5e337adeaad8e3348a2ce9b17433cf1f8e1a"
+      "bytes": 44443,
+      "sha256": "1e7f8f8d9f2e893430cf19bd4f9d7974d8e02f254c9f5a57f41d53af2aa38967"
     },
     "docs/architecture/PROTOTYPE_SCOPE.md": {
       "bytes": 9816,
@@ -692,8 +692,8 @@
       "sha256": "9b85eb9e9a538ad50592ab3de1a76f607429f77cb137856dda913ee7bd5e9582"
     },
     "docs/guides/TEXTBOOK_PACKS.md": {
-      "bytes": 5945,
-      "sha256": "9c392120dff94ea985644eca40cfddd259007ab1f829ed8d3cf81003314bc0bd"
+      "bytes": 7203,
+      "sha256": "de28a8759c8ba14e89d274a6bf3429e2268f6c98d1c7473e9fcfad13eeca7cd6"
     },
     "docs/guides/TOOLS_GUIDE.md": {
       "bytes": 4832,
@@ -2824,8 +2824,8 @@
       "sha256": "5d77c0e1b9db1f690c04112479dd90315c795c165cede6c8ea3afcb0834a9d9c"
     },
     "seneca_desktop/controls.py": {
-      "bytes": 18424,
-      "sha256": "6d9f2e386a05ba2d1c72627214325181d928bb8d09c54fb88771ba0229c64a2e"
+      "bytes": 18565,
+      "sha256": "dd2ac63f6ee4e9d5b45f523eda8e700fa30d979f89572c65e41266f51a330d24"
     },
     "seneca_desktop/conversation_view.py": {
       "bytes": 5792,
@@ -3016,12 +3016,16 @@
       "sha256": "1d5cde77dd77f9653820ea8a403eb3cbeffa2362c3f4c7b0bb14c12cbcba80ba"
     },
     "seneca_desktop/pack_core.py": {
-      "bytes": 17105,
-      "sha256": "0f8c342bd6665c09656da0f3ddd294c1ebfb7b59b3a4763dbff15470652f4906"
+      "bytes": 23961,
+      "sha256": "742e2fe8c3cf50e096ae44d9500c0806510218d6a8e6167dc1b1902eeb4fa38f"
     },
     "seneca_desktop/package_smoke.py": {
       "bytes": 7938,
       "sha256": "189e3b1e7e04c95321f5493359a57089d6da0675ca33d45e58186578ff044d62"
+    },
+    "seneca_desktop/packs_page.py": {
+      "bytes": 13812,
+      "sha256": "e9df4e0d117516cc7d2ecddb4c16fdc2d5b8ca39d4879ae9c667c4586d388333"
     },
     "seneca_desktop/perching.py": {
       "bytes": 8105,
@@ -3564,8 +3568,8 @@
       "sha256": "0c91b5c74935a403be045aec72d4704b19815a019a91e7d2c2a249ae3d37bfd3"
     },
     "tests/test_textbook_packs.py": {
-      "bytes": 8235,
-      "sha256": "d90805957dd74b483edeb94437f4e681290613cd1380cbb7a9a48ced759bdf75"
+      "bytes": 13496,
+      "sha256": "081327c07341f7de9be8802f80ed01aae961b4b7a2e24ff7b709b81570680938"
     },
     "tests/test_themes.py": {
       "bytes": 2914,
@@ -3734,6 +3738,14 @@
     "tools/local_tutor.py": {
       "bytes": 10169,
       "sha256": "c860bfecf7891d11ef5cc09a402bd23e20012e2a0d69460af939f8a0ea034a53"
+    },
+    "tools/openstax_books.txt": {
+      "bytes": 1350,
+      "sha256": "e1482185394888a4523cb6b5d57b3a26aec594b59de2c780d20ac94b8f1b6404"
+    },
+    "tools/openstax_catalog.py": {
+      "bytes": 6191,
+      "sha256": "ba4f97f9d315e0435c946d4d64708c9f1ae13dd2b3cfb457e82ffdc652e5fa90"
     },
     "tools/openstax_pack.py": {
       "bytes": 10382,

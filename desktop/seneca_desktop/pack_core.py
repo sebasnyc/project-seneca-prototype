@@ -6,6 +6,7 @@ Search is lexical BM25, so a school laptop needs no embedding model, GPU or netw
 from dataclasses import dataclass
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -26,6 +27,14 @@ MAX_MANIFEST = 256 * 1024
 MAX_PASSAGE = 4000
 CHUNK = 1100
 CONTEXT_BUDGET = 13500
+RELEVANCE = 0.6
+TOPICAL = 3
+REPOSITORY = 'sebasnyc/project-seneca-prototype'
+CATALOG_TAG = 'textbook-packs-v1'
+RELEASE_BASE = f'https://github.com/{REPOSITORY}/releases/download/{CATALOG_TAG}'
+CATALOG_URL = f'{RELEASE_BASE}/catalog.json'
+CATALOG_FORMAT = 'seneca-pack-catalog'
+MAX_CATALOG = 1024 * 1024
 LICENSES = {
     'cc-by-4.0': 'CC BY 4.0', 'cc-by-sa-4.0': 'CC BY-SA 4.0', 'cc-by-nc-4.0': 'CC BY-NC 4.0',
     'cc-by-nc-sa-4.0': 'CC BY-NC-SA 4.0', 'cc0-1.0': 'CC0 1.0', 'public-domain': 'Public domain',
@@ -253,6 +262,8 @@ class Pack:
                                        'attribution': _text(credit, 'attribution', 1000, required=False)}
             if not 1 <= len(self.sources) <= 500:
                 raise ValueError('This pack lists no sources.')
+            self.size = self.db.execute('SELECT count(*) FROM passages').fetchone()[0]
+            self.counts = {}
         except (sqlite3.Error, TypeError) as error:
             self.db.close()
             raise ValueError('This pack file is damaged.') from error
@@ -270,32 +281,59 @@ class Pack:
         if not ok:
             raise ValueError('This pack file failed its integrity check.')
 
-    def search(self, question, limit):
-        query = fts_query(question)
-        if not query or limit < 1:
-            return []
+    def candidates(self, query, limit):
+        """Top passages by this pack's own BM25 (used only to shortlist)."""
         try:
-            rows = self.db.execute(
-                'SELECT bm25(search,1.0,3.0),p.source,p.kind,p.ordinal,p.section,p.text FROM search '
-                'JOIN passages p ON p.id=search.rowid WHERE search MATCH ? ORDER BY bm25(search,1.0,3.0) LIMIT ?',
-                (query, limit)).fetchall()
+            return self.db.execute(
+                'SELECT p.id,p.source,p.kind,p.ordinal,p.section,p.text FROM search JOIN passages p ON p.id=search.rowid '
+                'WHERE search MATCH ? ORDER BY bm25(search,1.0,3.0) LIMIT ?', (query, limit)).fetchall()
         except sqlite3.Error:
             return []
-        return [Hit(score, self.id, *row) for score, *row in rows if row[0] in self.sources]
+
+    def frequency(self, term):
+        """Passages containing a term or phrase, cached per pack."""
+        if term not in self.counts:
+            try:
+                self.counts[term] = self.db.execute('SELECT count(*) FROM search WHERE search MATCH ?', (f'"{term}"',)).fetchone()[0]
+            except sqlite3.Error:
+                self.counts[term] = 0
+            if len(self.counts) > 4096:
+                self.counts.clear()
+        return self.counts[term]
+
+    def matching(self, term, ids, column=None):
+        if not ids:
+            return set()
+        query = f'{column} : "{term}"' if column else f'"{term}"'
+        marks = ','.join('?' * len(ids))
+        try:
+            return {row[0] for row in self.db.execute(
+                f'SELECT rowid FROM search WHERE search MATCH ? AND rowid IN ({marks})', (query, *ids))}
+        except sqlite3.Error:
+            return set()
+
+    def search(self, question, limit):
+        """Single-pack search, ranked on this pack's statistics."""
+        return PackSet([self]).search(question, limit)
 
     def close(self):
         self.db.close()
 
 
-def fts_query(question):
-    """OR-query of content words plus quoted phrases, so exact wording ranks first."""
+def query_terms(question):
+    """Quoted adjacent phrases first, then content words. Hyphenated words (z-score) become phrases."""
     text = ALIAS.sub(lambda m: ALIASES[m[1]], question.casefold())
+    hyphenated = [m.replace('-', ' ') for m in re.findall(r'[^\W_]+(?:-[^\W_]+)+', text)]
     tokens = re.findall(r'[^\W_]+', text)[:64]
     content = [i for i, t in enumerate(tokens) if len(t) >= 2 and t not in STOP]
     words = list(dict.fromkeys(tokens[i] for i in content))[:24]
-    phrases = [' '.join(tokens[a:b + 1]) for a, b in zip(content, content[1:]) if b - a <= 2][:8]
-    terms = list(dict.fromkeys(phrases + words))
-    return ' OR '.join(f'"{t}"' for t in terms)
+    phrases = hyphenated + [' '.join(tokens[a:b + 1]) for a, b in zip(content, content[1:]) if b - a <= 2]
+    return list(dict.fromkeys(phrases[:8] + words))
+
+
+def fts_query(question):
+    """OR-query of content words plus quoted phrases."""
+    return ' OR '.join(f'"{t}"' for t in query_terms(question))
 
 
 def _trim(text, chars):
@@ -303,6 +341,53 @@ def _trim(text, chars):
         return text
     cut = text.rfind(' ', chars // 2, chars)
     return text[:cut if cut > 0 else chars].rstrip() + ' …'
+
+
+class PackSet:
+    """Rank passages from several packs on one scale: IDF over all installed passages, so a word
+    that is rare in one book but common across the library (Ka, loop) cannot dominate."""
+
+    def __init__(self, packs):
+        self.packs = list(packs)
+
+    def search(self, question, limit, per_pack=24):
+        terms = query_terms(question)
+        if not terms or limit < 1 or not self.packs:
+            return []
+        query = ' OR '.join(f'"{t}"' for t in terms)
+        total = sum(pack.size for pack in self.packs) or 1
+        weight = {}
+        for term in (t for t in terms if ' ' not in t):
+            df = sum(pack.frequency(term) for pack in self.packs)
+            weight[term] = math.log(1 + (total - df + 0.5) / (df + 0.5)) if df else 0.0
+        for term in (t for t in terms if ' ' in t):
+            # A phrase adds a bonus on top of its words; its own rarity would let chance word pairs dominate.
+            parts = [weight.get(word, 0.0) for word in term.split() if word in weight]
+            weight[term] = 0.5 * sum(parts) if parts and any(p.frequency(term) for p in self.packs) else 0.0
+        hits, mass = [], sum(w for t, w in weight.items() if ' ' not in t) or 1.0
+        for pack in self.packs:
+            # Topicality: share of the question's weight carried by terms concentrated in this book.
+            focus = sum(w for t, w in weight.items() if w and ' ' not in t and pack.frequency(t) * total
+                        >= TOPICAL * pack.size * max(1, sum(p.frequency(t) for p in self.packs)))
+            boost = 1 + 0.6 * focus / mass
+            rows = pack.candidates(query, per_pack)
+            ids = [row[0] for row in rows]
+            score = dict.fromkeys(ids, 0.0)
+            for term in terms:
+                if not weight[term]:
+                    continue
+                for ident in pack.matching(term, ids):
+                    score[ident] += weight[term]
+                for ident in pack.matching(term, ids, 'section'):
+                    score[ident] += weight[term] * 0.75
+            for ident, source, kind, ordinal, section, text in rows:
+                if source in pack.sources and score[ident] > 0:
+                    length = 1 + 0.15 * max(0.0, len(text) / CHUNK - 1)
+                    hits.append(Hit(score[ident] * boost / length, pack.id, source, kind, ordinal, section, text))
+        hits.sort(key=lambda hit: -hit.score)
+        if hits:
+            hits = [hit for hit in hits if hit.score >= hits[0].score * RELEVANCE]
+        return hits[:limit]
 
 
 class PackLibrary:
@@ -328,6 +413,22 @@ class PackLibrary:
                 self.packs.append(Pack(path))
             except (OSError, ValueError):
                 self.problems.append(path.name)
+
+    def installed(self):
+        """Map installed pack id to its file digest."""
+        return {pack.id: sha256(pack.path) for pack in self.packs}
+
+    def remove(self, ident):
+        if not PACK_ID.fullmatch(ident):
+            raise ValueError('Unknown pack.')
+        target = self.folder / (ident + SUFFIX)
+        self.close()
+        try:
+            target.unlink()
+        except FileNotFoundError:
+            pass
+        finally:
+            self.reload()
 
     def install(self, source, *, replace=False):
         candidate = Pack(source)
@@ -359,7 +460,7 @@ class PackLibrary:
         """Best passages across packs as citable excerpts labelled T<n> p.<page or passage>."""
         if limit < 1 or not self.packs:
             return []
-        hits = sorted((hit for pack in self.packs for hit in pack.search(question, limit)), key=lambda h: h.score)[:limit]
+        hits = PackSet(self.packs).search(question, limit)
         by_id = {pack.id: pack for pack in self.packs}
         numbers, result = {}, []
         for hit in hits:
@@ -370,6 +471,61 @@ class PackLibrary:
                                   f'{source["title"]} ({source["license"]})', hit.ordinal,
                                   f'Textbook · {hit.section} · {hit.kind} {hit.ordinal}', _trim(hit.text, chars)))
         return result
+
+
+@dataclass(frozen=True)
+class CatalogEntry:
+    id: str
+    title: str
+    subject: str
+    books: tuple
+    license: str
+    size: int
+    sha256: str
+    url: str
+
+
+def parse_catalog(raw):
+    """Validate a downloaded catalog. Every URL must be the fixed release asset for its pack id."""
+    if len(raw) > MAX_CATALOG:
+        raise ValueError('The pack catalog is too large.')
+    data = json.loads(raw.decode('utf-8'))
+    if not isinstance(data, dict) or data.get('format') != CATALOG_FORMAT or data.get('version') != 1:
+        raise ValueError('This is not a Seneca pack catalog.')
+    rows = data.get('packs')
+    if not isinstance(rows, list) or len(rows) > 500:
+        raise ValueError('The pack catalog is invalid.')
+    result, seen = [], set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError('The pack catalog is invalid.')
+        ident = row.get('id')
+        if not isinstance(ident, str) or not PACK_ID.fullmatch(ident) or ident in seen:
+            raise ValueError('The pack catalog lists an invalid pack id.')
+        seen.add(ident)
+        books = row.get('books')
+        if not isinstance(books, list) or not 1 <= len(books) <= 20:
+            raise ValueError(f'{ident}: invalid book list.')
+        size, digest = row.get('size'), row.get('sha256')
+        if type(size) is not int or not 0 < size <= MAX_PACK:
+            raise ValueError(f'{ident}: invalid size.')
+        if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
+            raise ValueError(f'{ident}: invalid checksum.')
+        licence = row.get('license')
+        if licence not in LICENSES.values():
+            raise ValueError(f'{ident}: unsupported license.')
+        url = f'{RELEASE_BASE}/{ident}{SUFFIX}'
+        if row.get('url') != url:
+            raise ValueError(f'{ident}: download is outside the Seneca pack release.')
+        result.append(CatalogEntry(ident, _text(row.get('title'), 'title', 120), _text(row.get('subject'), 'subject', 60),
+                                   tuple(_text(b, 'book', 160) for b in books), licence, size, digest, url))
+    return result
+
+
+def status(entry, installed):
+    if entry.id not in installed:
+        return 'Available'
+    return 'Installed' if installed[entry.id] == entry.sha256 else 'Update available'
 
 
 def merge(selected, textbook, budget=CONTEXT_BUDGET):
