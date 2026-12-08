@@ -4,6 +4,8 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-prototype/releases)**
 
+Seneca 0.18.0 adds **offline textbook packs**: 59 free OpenStax packs (64 books) installable from **Settings → Textbooks**, searched fully offline and cited in tutor answers as `[T1 p.42]` with each book's license, plus context and local-model sizing based on your computer. [0.18.0 release notes](release-notes/0.18.0.md)
+
 Seneca 0.17.0 adds unified **math, chemistry, and physics STEM notation** (fractions, exponents/subscripts, `\ce{...}` reaction equations, ionic charges, `\pu{...}` units, `\bra`/`\ket`, `\hbar`, derivatives, and vectors) across desktop, mobile, and web `/study`, fixes **Start study block**, wires **Quizzes** (FSRS + Edge Function + Weak Topics), **BibTeX/RIS import**, and **E2EE Phone Sync** directly into the desktop app UI, and attaches the Android APK (`Seneca-0.17.0-Android.apk`) to official releases. [0.17.0 release notes](release-notes/0.17.0.md)
 
 Seneca 0.16.9 (built on 0.16.8) adds the **Quiz Engine & FSRS spaced repetition** suite (server-side Edge Function generation with chunk citations, `mcq`/`short`/`cloze`/`true_false` offline player & review sync, Weak Topics drill, desktop E2EE `phone_sync` bridge, and BibTeX/RIS citation import). [0.16.9 release notes](release-notes/0.16.9.md)

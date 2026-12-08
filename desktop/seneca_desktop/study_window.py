@@ -159,6 +159,7 @@ class StudyWindow(QDialog):
         from .chat_history import ChatLibrary
         self.library=ChatLibrary(profile.data if profile else {})
         self.saved_config=None;self.latest_sources=[];self.pending_sources=[];self.source_history={};self.source_ids=[];self.selected_memory=[];self.subject_id=None;self.topic_id=None;self.brain_note_id=None
+        self.packs=None;self.tier=None
         self.connection_manager=None
         self.voice=None;self.tools=None
         self.help_action = 'guide'
@@ -863,6 +864,7 @@ class StudyWindow(QDialog):
                 draft_source = draft_note_excerpt(note, self.input.toPlainText())
                 if draft_source is not None:
                     selected_sources = selected_sources[:5]
+            selected_sources = self.with_textbooks(selected_sources, self.input.toPlainText())
             extra = context(selected_sources)
             if draft_source is not None:
                 selected_sources = [draft_source, *selected_sources]
@@ -899,6 +901,20 @@ class StudyWindow(QDialog):
         self.set_status('Waiting for '+self.config.destination+'…');self.activity.emit('thinking')
         try:self.transport.send(self.config,turn)
         except ValueError as error:self.failure(turn.token,str(error))
+
+    def with_textbooks(self, selected, question):
+        """Add installed textbook-pack passages after the student's own selected sources."""
+        if self.profile and self.profile.data.get('textbook_packs') is False:
+            return selected
+        try:
+            from .pack_core import PackLibrary, default_root, merge
+            from .hardware_tier import detect
+            if self.packs is None:
+                self.packs, self.tier = PackLibrary(default_root()), detect()
+            found = self.packs.search(question, self.tier.pack_excerpts, self.tier.excerpt_chars)
+        except (OSError, ValueError, ImportError):
+            return selected
+        return merge(selected, found)
 
     def success(self,token,answer):
         pending = self.conversation.pending

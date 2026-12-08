@@ -232,6 +232,9 @@ class PreferencesWindow(QDialog):
         tutor_form.addRow(self.english_terms)
         ai.addLayout(tutor_form)
         ai.addStretch()
+        from .packs_page import PacksPage
+        self.textbooks = PacksPage(owner)
+        self.page('Textbooks').addWidget(self.textbooks)
         voice = self.page('Voice')
         button(voice, 'Microphone, transcription and speakers', lambda: owner.ensure_study().open_voice())
         voice.addStretch()
